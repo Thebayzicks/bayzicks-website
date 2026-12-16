@@ -38,6 +38,23 @@ th{background:var(--forest);color:var(--parchment);font-weight:700}
 li{margin:4px 0}
 main h3{font-size:1.3rem;margin:34px 0 8px}
 main h4{font-family:'Karla',sans-serif;font-size:1.08rem;margin:22px 0 6px;color:var(--forest)}
+
+details.role{border:1px solid rgba(22,48,43,.18);border-radius:12px;margin:10px 0;background:#fff}
+details.role summary{cursor:pointer;padding:14px 18px;font-weight:700;color:var(--forest);font-size:1.05rem;list-style:none;display:flex;align-items:center;gap:8px}
+details.role summary::-webkit-details-marker{display:none}
+details.role summary::after{content:"+";margin-left:auto;font-size:1.4rem;color:var(--amber-deep)}
+details.role[open] summary::after{content:"\2212"}
+details.role .role-body{padding:0 18px 12px}
+table.sell{width:100%;min-width:0;border-collapse:separate;border-spacing:0;border-radius:14px;overflow:hidden;font-size:1.02rem}
+table.sell th,table.sell td{border:none;padding:10px 18px;text-align:left !important}
+table.sell th{text-align:center !important}
+table.sell.amber tr:last-child td{text-align:center !important}
+table.sell th{text-align:center;font-weight:800;font-size:1.1rem}
+table.sell.amber th,table.sell.amber tr:last-child td{background:var(--amber);color:var(--forest-deep);text-align:center}
+table.sell.amber td{background:#FBE7BE}
+table.sell.amber tr:last-child td a{font-weight:800;font-size:1.15rem;color:var(--forest-deep)}
+table.sell.green th{background:var(--sage);color:#fff}
+table.sell.green td{background:#E3EFE6}
 .gem{display:inline-block;background:var(--amber);color:var(--forest-deep);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:6px;vertical-align:middle}
 .cta-box{background:var(--forest);color:var(--parchment);border-radius:18px;padding:30px 26px;margin:44px 0 10px;text-align:center}
 .cta-box h2{color:var(--parchment);border:0;margin:0 0 10px;padding:0}
@@ -71,7 +88,7 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <p><strong>The one rule: pick ONE role first.</strong> Not "anything remote." One job title you can explain in one sentence, like "virtual assistant" or "social media manager". Every tool in this guide works better once you know the role you want.</p>
 <h2>02. Where to find remote jobs open to Nigeria</h2>
 <p>The best job site is one that <strong>can actually hire you from Nigeria</strong>. Many big boards are US-only, so check the location line before you apply.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table class="">
 <thead>
 <tr>
 <th>Pick</th>
@@ -110,7 +127,7 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <p><strong>Tip:</strong> don't sign up everywhere. Pick 2 sites that fit your role and go deep on them.</p>
 <h2>03. How to get paid in dollars</h2>
 <p>Set this up <strong>before</strong> you land your first gig. Most global platforms won't pay dollars straight into a Nigerian bank account, so you need a USD account in your own name.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table class="">
 <thead>
 <tr>
 <th>Pick</th>
@@ -143,7 +160,7 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <p><strong>Upwork users, watch your fees.</strong> Withdrawing to a US bank account costs $2.99 per transfer if your tax address is outside the US. Weekly withdrawals add up to about $155 a year. Monthly cuts that to about $36. (<a href="https://daya.co/blog/withdraw-money-from-upwork-nigeria" target="_blank" rel="noopener">source</a>)</p>
 <h2>04. Your profiles and portfolio</h2>
 <p>Recruiters check your profile before they read your CV. You need three things, all free.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table class="">
 <thead>
 <tr>
 <th>Pick</th>
@@ -172,7 +189,7 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <p><strong>No experience yet?</strong> Make a sample project. For example, a virtual assistant can build a sample weekly calendar and inbox system for a made-up client. A sample you made beats a long list of certificates.</p>
 <h2>05. Free AI tools for your role</h2>
 <p>AI won't do the job for you, but it makes a beginner work faster. Use the free plans first.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table class="">
 <thead>
 <tr>
 <th>Pick</th>
@@ -206,7 +223,7 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <p><strong>Pro tip:</strong> paste a real job post into Claude or ChatGPT and ask, "What tasks would I do every day in this job?" Then practise those exact tasks.</p>
 <h2>06. Free learning</h2>
 <p>You don't need to pay for a course to start. These are free, and several come with a certificate.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table class="">
 <thead>
 <tr>
 <th>Pick</th>
@@ -289,9 +306,11 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 </ul>
 <p>Don't try to learn all 29. Read through, pick the one or two that fit you best, and go deep. A good rule: pick the career you'd enjoy practising for 90 days even before anyone pays you.</p>
 <p>Careers marked <strong>Hidden gem</strong> are in demand worldwide but rarely discussed in Nigeria, which means less competition for you.</p>
+<p><strong>New to this? Read this first.</strong> Most jobs with "Manager" or "Executive" in the title want 2 or more years of experience. So open each role and look for <strong>Start here (entry level)</strong>. Those are the beginner job titles to search first. Tip: add words like "junior", "assistant", "entry level" or "intern" to your search.</p>
 <h3>1. Partnerships &amp; Growth</h3>
 <p>These roles grow a company's revenue through other people's audiences. They're the least talked-about careers in this guide, and a strong fit if you already do affiliate marketing.</p>
-<h4>Affiliate Manager <span class="gem">Hidden gem</span></h4>
+<details class="role"><summary>Affiliate Manager <span class="gem">Hidden gem</span></summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Run a company's affiliate program: recruit affiliates, give them what they need to promote, track their sales and pay commissions.</li>
 <li><strong>Skills:</strong> Partner outreach, relationship management, commission setup, performance reporting, persuasive copy.</li>
@@ -299,7 +318,10 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Become an affiliate yourself first and track your own results. Then learn how programs are run through the free guides and webinars these affiliate platforms publish.</li>
 <li><strong>Job titles to search:</strong> Affiliate Manager, Affiliate Marketing Specialist, Affiliate Program Coordinator.</li>
 </ul>
-<h4>Partnerships Manager <span class="gem">Hidden gem</span></h4>
+<p><strong>Start here (entry level):</strong> Affiliate Marketing Assistant, Affiliate Coordinator, Partnerships Intern.</p>
+</div></details>
+<details class="role"><summary>Partnerships Manager <span class="gem">Hidden gem</span></summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Build and manage relationships with other businesses, creators and affiliates who bring the company customers. Broader than affiliate management.</li>
 <li><strong>Skills:</strong> Negotiation, partner recruitment, co-marketing campaigns, partner enablement, revenue reporting.</li>
@@ -307,7 +329,10 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> HubSpot Academy's free sales and marketing courses, then real practice pitching partnerships for your own products or a friend's business.</li>
 <li><strong>Job titles to search:</strong> Partnerships Manager, Partner Marketing Manager, Channel Partnerships Associate.</li>
 </ul>
-<h4>Creator Partnerships Manager <span class="gem">Hidden gem</span></h4>
+<p><strong>Start here (entry level):</strong> Partnerships Coordinator, Partnerships Associate, Business Development Associate.</p>
+</div></details>
+<details class="role"><summary>Creator Partnerships Manager <span class="gem">Hidden gem</span></summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Find influencers and creators for a brand, negotiate deals, brief them on content and measure results.</li>
 <li><strong>Skills:</strong> Creator outreach, rate negotiation, writing content briefs, judging what content converts.</li>
@@ -315,7 +340,10 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Study what top creators post, practise writing briefs, and offer to manage creator outreach for a small brand to build proof.</li>
 <li><strong>Job titles to search:</strong> Influencer Marketing Manager, Creator Partnerships Manager, Influencer Marketing Coordinator.</li>
 </ul>
-<h4>Growth Marketer</h4>
+<p><strong>Start here (entry level):</strong> Influencer Marketing Assistant, Influencer Outreach Coordinator, Creator Partnerships Intern.</p>
+</div></details>
+<details class="role"><summary>Growth Marketer</summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Own a number (signups, sales, users) and run fast experiments across channels to grow it.</li>
 <li><strong>Skills:</strong> Experimentation, funnel thinking, basic data analysis, landing pages, email.</li>
@@ -323,7 +351,10 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Google's free Analytics training on Skillshop, then run small experiments on your own funnel and document the results.</li>
 <li><strong>Job titles to search:</strong> Growth Marketer, Growth Marketing Associate, Marketing Associate (Growth).</li>
 </ul>
-<h4>Email &amp; Lifecycle Marketer</h4>
+<p><strong>Start here (entry level):</strong> Marketing Assistant, Junior Marketing Associate, Growth Marketing Intern.</p>
+</div></details>
+<details class="role"><summary>Email &amp; Lifecycle Marketer</summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Write and automate the emails that turn subscribers into buyers and buyers into repeat customers.</li>
 <li><strong>Skills:</strong> Email copywriting, automation sequences, list segmentation, A/B testing.</li>
@@ -331,9 +362,12 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Klaviyo and HubSpot both offer free email marketing courses. Build a welcome sequence for your own list as a portfolio piece.</li>
 <li><strong>Job titles to search:</strong> Email Marketing Specialist, Lifecycle Marketing Manager, Retention Marketer.</li>
 </ul>
+<p><strong>Start here (entry level):</strong> Email Marketing Assistant, Email Marketing Coordinator, Junior Email Marketer.</p>
+</div></details>
 <h3>2. Sales</h3>
 <p>If you can talk to people and handle rejection, remote sales roles often pay a base salary plus commission, so strong performers can earn well above the base.</p>
-<h4>Sales Development Representative (SDR)</h4>
+<details class="role"><summary>Sales Development Representative (SDR)</summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Reach out to potential customers by email, LinkedIn and calls, qualify them, and book meetings for the sales team.</li>
 <li><strong>Skills:</strong> Cold outreach, prospecting, objection handling, follow-up discipline, CRM hygiene.</li>
@@ -341,7 +375,10 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> HubSpot Academy's free inbound sales course and Salesforce Trailhead's free sales modules. Practise writing 10 cold emails a week.</li>
 <li><strong>Job titles to search:</strong> Sales Development Representative, Business Development Representative, Outbound SDR.</li>
 </ul>
-<h4>Tech Sales Account Executive</h4>
+<p><strong>Start here (entry level):</strong> This one is already entry level. Also search: Junior SDR, Appointment Setter, Lead Generation Specialist.</p>
+</div></details>
+<details class="role"><summary>Tech Sales Account Executive</summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Take qualified leads through demos and negotiation to a signed deal for a software (SaaS) company.</li>
 <li><strong>Skills:</strong> Product demos, discovery calls, negotiation, closing, pipeline management.</li>
@@ -349,7 +386,10 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Most AEs start as SDRs. Learn the SaaS sales cycle and practise discovery questions with mock calls.</li>
 <li><strong>Job titles to search:</strong> Account Executive, SaaS Sales Executive, Inside Sales Representative.</li>
 </ul>
-<h4>Customer Success Manager</h4>
+<p><strong>Start here (entry level):</strong> Most people start as an SDR first (see above). Also search: Junior Account Executive, Inside Sales Associate.</p>
+</div></details>
+<details class="role"><summary>Customer Success Manager</summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Keep existing customers happy and successful so they renew and upgrade. Part relationship builder, part problem solver.</li>
 <li><strong>Skills:</strong> Onboarding customers, relationship management, spotting upsell chances, reducing churn.</li>
@@ -357,7 +397,10 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Many people move into this from customer support. Free customer success courses are available on HubSpot Academy.</li>
 <li><strong>Job titles to search:</strong> Customer Success Manager, Customer Success Associate, Account Manager.</li>
 </ul>
-<h4>High-Ticket Closer <span class="gem">Hidden gem</span></h4>
+<p><strong>Start here (entry level):</strong> Customer Support Representative, Customer Success Associate, Onboarding Specialist.</p>
+</div></details>
+<details class="role"><summary>High-Ticket Closer <span class="gem">Hidden gem</span></summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Take sales calls for coaches, course creators and agencies selling expensive offers, usually paid by commission per sale.</li>
 <li><strong>Skills:</strong> Consultative selling, active listening, handling objections, confidence on calls.</li>
@@ -365,10 +408,13 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Study consultative sales frameworks, record practice calls and review them. Start with smaller offers to build a track record.</li>
 <li><strong>Job titles to search:</strong> Remote Closer, High-Ticket Sales Closer, Sales Consultant (Commission).</li>
 </ul>
+<p><strong>Start here (entry level):</strong> Appointment Setter (you book calls for the closer), Junior Sales Rep.</p>
 <p><strong>Watch out:</strong> some "closer" roles are commission-only. That's normal in this niche, but never pay to join a closer program or "academy" to get placed.</p>
+</div></details>
 <h3>3. Content &amp; Marketing</h3>
 <p>The most popular entry point into digital work. Competition is higher here, so a portfolio of real results matters more than certificates.</p>
-<h4>Social Media Manager</h4>
+<details class="role"><summary>Social Media Manager</summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Plan, create and schedule content for a brand's social pages, engage the community and report on growth.</li>
 <li><strong>Skills:</strong> Content planning, short-form video, caption writing, analytics, trend awareness.</li>
@@ -376,7 +422,10 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Meta Blueprint's free courses, then grow one account (yours or a small business's) and document the before and after.</li>
 <li><strong>Job titles to search:</strong> Social Media Manager, Social Media Coordinator, Content &amp; Community Associate.</li>
 </ul>
-<h4>UGC Creator <span class="gem">Hidden gem</span></h4>
+<p><strong>Start here (entry level):</strong> Social Media Assistant, Junior Social Media Coordinator, Social Media Intern.</p>
+</div></details>
+<details class="role"><summary>UGC Creator <span class="gem">Hidden gem</span></summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Brands pay you to make authentic-looking videos about their products for their ads and pages. You don't need a big following.</li>
 <li><strong>Skills:</strong> On-camera confidence, hooks and scripting, basic editing, understanding what makes an ad convert.</li>
@@ -384,7 +433,10 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Make 3 to 5 sample videos for products you already own, build a portfolio, then pitch brands directly.</li>
 <li><strong>Job titles to search:</strong> UGC Creator, Content Creator (Contract), Video Content Creator.</li>
 </ul>
-<h4>Copywriter</h4>
+<p><strong>Start here (entry level):</strong> This one is beginner friendly. Start with small one-off paid videos for small brands, then raise your price as your portfolio grows.</p>
+</div></details>
+<details class="role"><summary>Copywriter</summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Write words that sell: sales pages, ads, emails and product descriptions.</li>
 <li><strong>Skills:</strong> Persuasion, research, clear writing, understanding customer pain points.</li>
@@ -392,7 +444,10 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Study classic direct-response copy, rewrite real sales pages for practice, and build a portfolio of 3 to 5 samples.</li>
 <li><strong>Job titles to search:</strong> Copywriter, Conversion Copywriter, Content Writer.</li>
 </ul>
-<h4>SEO Specialist</h4>
+<p><strong>Start here (entry level):</strong> Junior Copywriter, Content Writer, Copywriting Assistant.</p>
+</div></details>
+<details class="role"><summary>SEO Specialist</summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Help websites rank on Google so they get free, steady traffic.</li>
 <li><strong>Skills:</strong> Keyword research, on-page SEO, content briefs, link building, reading analytics.</li>
@@ -400,7 +455,10 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Semrush Academy and Google's free Search Console training. Rank a small site of your own as proof.</li>
 <li><strong>Job titles to search:</strong> SEO Specialist, SEO Content Strategist, SEO Analyst.</li>
 </ul>
-<h4>Paid Ads Specialist</h4>
+<p><strong>Start here (entry level):</strong> SEO Assistant, Junior SEO Specialist, SEO Content Writer.</p>
+</div></details>
+<details class="role"><summary>Paid Ads Specialist</summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Run and optimise paid ads on Meta, Google and TikTok so every naira or dollar spent brings back more.</li>
 <li><strong>Skills:</strong> Campaign setup, audience targeting, ad creative testing, budget management, ROAS tracking.</li>
@@ -408,9 +466,12 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Google Skillshop (free Google Ads certifications) and Meta Blueprint. Start with a small budget on your own offer.</li>
 <li><strong>Job titles to search:</strong> Paid Media Specialist, Performance Marketer, Media Buyer.</li>
 </ul>
+<p><strong>Start here (entry level):</strong> Paid Media Assistant, Junior Media Buyer, Paid Social Coordinator.</p>
+</div></details>
 <h3>4. Online Business &amp; E-commerce</h3>
 <p>Thousands of online businesses need people to run their stores, launches and communities behind the scenes. Organised, reliable people do very well here.</p>
-<h4>Amazon &amp; E-commerce Specialist</h4>
+<details class="role"><summary>Amazon &amp; E-commerce Specialist</summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Help online sellers run their stores: product listings, Amazon PPC ads, inventory, launches and FBA (Fulfilled by Amazon) operations.</li>
 <li><strong>Skills:</strong> Listing optimisation, PPC campaign management, product research, basic reporting.</li>
@@ -418,7 +479,10 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Amazon Seller University (free videos from Amazon), then practise with mock listings and PPC case studies.</li>
 <li><strong>Job titles to search:</strong> Amazon Virtual Assistant, Amazon PPC Specialist, E-commerce Specialist, Shopify Store Manager.</li>
 </ul>
-<h4>Online Business Manager <span class="gem">Hidden gem</span></h4>
+<p><strong>Start here (entry level):</strong> Amazon Virtual Assistant, E-commerce Assistant, Shopify Virtual Assistant.</p>
+</div></details>
+<details class="role"><summary>Online Business Manager <span class="gem">Hidden gem</span></summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> The right hand of a business owner. You manage projects, team members and systems so the business runs smoothly. A step up from a virtual assistant.</li>
 <li><strong>Skills:</strong> Project management, team coordination, process documentation, reporting, problem solving.</li>
@@ -426,7 +490,10 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Start as a virtual assistant or executive assistant, learn one project management tool deeply, and document every process you run.</li>
 <li><strong>Job titles to search:</strong> Online Business Manager, Executive Assistant, Operations Coordinator, Chief of Staff (small business).</li>
 </ul>
-<h4>Course Launch Manager <span class="gem">Hidden gem</span></h4>
+<p><strong>Start here (entry level):</strong> Virtual Assistant, Executive Assistant, Operations Assistant. Online Business Manager is the next step up.</p>
+</div></details>
+<details class="role"><summary>Course Launch Manager <span class="gem">Hidden gem</span></summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Run the launch of an online course or digital product for a creator: the funnel, emails, content calendar, affiliates and launch-day support.</li>
 <li><strong>Skills:</strong> Funnel building, email marketing, project timelines, affiliate coordination, sales page basics.</li>
@@ -434,7 +501,10 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Launch a small digital product of your own first. That one launch becomes your case study.</li>
 <li><strong>Job titles to search:</strong> Launch Manager, Launch Strategist, Course Operations Manager.</li>
 </ul>
-<h4>Community Manager</h4>
+<p><strong>Start here (entry level):</strong> Launch Assistant, Course Support Assistant, Funnel Assistant.</p>
+</div></details>
+<details class="role"><summary>Community Manager</summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Grow and look after a brand's online community on platforms like Discord, Slack, Skool or WhatsApp. You run events, answer questions and keep members active.</li>
 <li><strong>Skills:</strong> Moderation, event planning, engagement ideas, member feedback, warm communication.</li>
@@ -442,9 +512,12 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Volunteer to moderate or grow a community you're already in, then document your results.</li>
 <li><strong>Job titles to search:</strong> Community Manager, Community Coordinator, Community Engagement Specialist.</li>
 </ul>
+<p><strong>Start here (entry level):</strong> Community Moderator, Community Assistant, Discord Moderator.</p>
+</div></details>
 <h3>5. AI &amp; Data</h3>
 <p>AI is creating new roles faster than schools can teach them. None of these require you to code.</p>
-<h4>AI Trainer <span class="gem">Hidden gem</span></h4>
+<details class="role"><summary>AI Trainer <span class="gem">Hidden gem</span></summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Help train AI models by writing example answers, rating AI responses and checking facts. Often flexible, project-based contract work.</li>
 <li><strong>Skills:</strong> Clear writing, attention to detail, fact-checking, following detailed guidelines. Subject expertise (law, health, finance, a language) often pays more.</li>
@@ -452,8 +525,11 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Apply directly to established AI training companies through their official websites. Pass their skill tests carefully, because quality scores decide how much work you get.</li>
 <li><strong>Job titles to search:</strong> AI Trainer, AI Writing Evaluator, Data Annotation Specialist, Language Specialist (Yoruba, Igbo, Hausa, Pidgin).</li>
 </ul>
+<p><strong>Start here (entry level):</strong> This one is beginner friendly. Search: AI Trainer (Generalist), Data Annotator, Data Labeler.</p>
 <p><strong>Watch out:</strong> this field attracts scams. A real AI training company never asks you to pay a fee or buy a "starter kit."</p>
-<h4>No-Code Data Analyst</h4>
+</div></details>
+<details class="role"><summary>No-Code Data Analyst</summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Turn a company's raw numbers into clear reports and dashboards that help them decide what to do.</li>
 <li><strong>Skills:</strong> Spreadsheets, data cleaning, charts and dashboards, basic SQL, explaining insights simply.</li>
@@ -461,7 +537,10 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> The Google Data Analytics Certificate on Coursera (financial aid is available), then build 3 dashboards from free public datasets.</li>
 <li><strong>Job titles to search:</strong> Data Analyst, Junior Data Analyst, Reporting Analyst, Marketing Analyst.</li>
 </ul>
-<h4>Automation Specialist <span class="gem">Hidden gem</span></h4>
+<p><strong>Start here (entry level):</strong> Junior Data Analyst, Reporting Assistant, Data Analyst Intern.</p>
+</div></details>
+<details class="role"><summary>Automation Specialist <span class="gem">Hidden gem</span></summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Connect a business's apps so repetitive work happens automatically, for example new leads going straight into a CRM with a welcome email sent.</li>
 <li><strong>Skills:</strong> Process mapping, logical thinking, workflow design, troubleshooting, basic AI tool use.</li>
@@ -469,9 +548,12 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Zapier's and Make's free learning centres. Automate 3 tasks in your own business and record a short walkthrough of each.</li>
 <li><strong>Job titles to search:</strong> Automation Specialist, Zapier Expert, No-Code Automation Consultant, AI Automation Specialist.</li>
 </ul>
+<p><strong>Start here (entry level):</strong> Junior Automation Specialist, No-Code Assistant, Operations Assistant (Automation).</p>
+</div></details>
 <h3>6. Design, Product &amp; Video</h3>
 <p>Creative and problem-solving roles where your portfolio does most of the talking.</p>
-<h4>UI/UX Designer</h4>
+<details class="role"><summary>UI/UX Designer</summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Design how apps and websites look and feel so they're easy and pleasant to use.</li>
 <li><strong>Skills:</strong> User research, wireframing, prototyping, visual design, usability testing.</li>
@@ -479,7 +561,10 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> The Google UX Design Certificate on Coursera (financial aid available), then 3 portfolio case studies showing the problem, your process and the result.</li>
 <li><strong>Job titles to search:</strong> UI/UX Designer, Product Designer, UX Researcher.</li>
 </ul>
-<h4>Product Operations Specialist <span class="gem">Hidden gem</span></h4>
+<p><strong>Start here (entry level):</strong> Junior UI/UX Designer, UX Design Intern, Junior Product Designer.</p>
+</div></details>
+<details class="role"><summary>Product Operations Specialist <span class="gem">Hidden gem</span></summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Support product teams by organising feedback, tracking launches, writing documentation and keeping teams aligned. A non-coding route into tech product work.</li>
 <li><strong>Skills:</strong> Organisation, documentation, stakeholder communication, basic data, process improvement.</li>
@@ -487,7 +572,10 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Free product management content from Product School and similar communities. Write a mock product spec for an app you use daily.</li>
 <li><strong>Job titles to search:</strong> Product Operations Specialist, Product Operations Associate, Associate Product Manager.</li>
 </ul>
-<h4>Video Editor</h4>
+<p><strong>Start here (entry level):</strong> Product Support Specialist, Product Operations Intern, Associate Product Manager (graduate programs).</p>
+</div></details>
+<details class="role"><summary>Video Editor</summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Edit short-form and long-form videos for creators, brands and YouTube channels.</li>
 <li><strong>Skills:</strong> Pacing and storytelling, captions, sound design, thumbnails, keeping viewers watching.</li>
@@ -495,9 +583,12 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> DaVinci Resolve's free official training. Re-edit popular videos as practice and build a reel.</li>
 <li><strong>Job titles to search:</strong> Video Editor, Short-Form Video Editor, YouTube Editor.</li>
 </ul>
+<p><strong>Start here (entry level):</strong> Junior Video Editor, Video Editing Assistant, Short-Form Video Editor (freelance).</p>
+</div></details>
 <h3>7. Security</h3>
 <p>The least technical way into cybersecurity, which is one of the best-paid fields in tech.</p>
-<h4>Cybersecurity GRC Analyst <span class="gem">Hidden gem</span></h4>
+<details class="role"><summary>Cybersecurity GRC Analyst <span class="gem">Hidden gem</span></summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> GRC means Governance, Risk and Compliance. You help companies follow security rules and standards, assess risks and prepare for audits. It's the least technical door into cybersecurity.</li>
 <li><strong>Skills:</strong> Risk assessment, policy writing, understanding security frameworks like ISO 27001 and SOC 2, audit preparation, attention to detail.</li>
@@ -505,9 +596,12 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> The Google Cybersecurity Certificate on Coursera, then ISC2's entry-level Certified in Cybersecurity (CC). Learn the basics of ISO 27001.</li>
 <li><strong>Job titles to search:</strong> GRC Analyst, Compliance Analyst, IT Risk Analyst, Security Compliance Associate.</li>
 </ul>
+<p><strong>Start here (entry level):</strong> Junior GRC Analyst, Compliance Assistant, GRC Intern.</p>
+</div></details>
 <h3>8. More paths</h3>
 <p>Four more common ways into digital work.</p>
-<h4>Freelancer (service-based work)</h4>
+<details class="role"><summary>Freelancer (service-based work)</summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Sell a skill you already have directly to clients online. The starting point for most people getting into digital work.</li>
 <li><strong>Skills:</strong> Picking one clear, sellable skill to start with; writing a simple offer that says what you do and for whom; basic client communication and scope-setting; pricing your first few projects without underselling.</li>
@@ -515,7 +609,10 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Pick one skill you can already do reasonably well. Create 2 to 3 sample pieces of work if you have no portfolio yet. Set up one profile on a freelance platform and one direct outreach channel. Take your first paid project, even at a low price, to build proof.</li>
 <li><strong>Job titles to search:</strong> Freelance [your skill], Specialist freelancer, Productized service provider.</li>
 </ul>
-<h4>Virtual Assistant</h4>
+<p><strong>Start here (entry level):</strong> This one is beginner friendly. Start with small fixed-price jobs to get your first reviews.</p>
+</div></details>
+<details class="role"><summary>Virtual Assistant</summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Support a business owner or executive remotely with the day-to-day tasks that keep things running.</li>
 <li><strong>Skills:</strong> Calendar and inbox management; spreadsheets and project boards; clear written communication across time zones; following a process without constant supervision.</li>
@@ -523,7 +620,10 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Learn the core tools through free tutorials (1 to 2 weeks). Offer to help a friend's small business first. Build a simple one-page CV focused on being organised and quick to respond. Apply to VA job boards and freelance platforms.</li>
 <li><strong>Job titles to search:</strong> Virtual Assistant (VA), Executive Assistant (EA), Social Media VA, E-commerce or Operations VA.</li>
 </ul>
-<h4>Project Coordinator or Manager</h4>
+<p><strong>Start here (entry level):</strong> This one is beginner friendly. Search: General Virtual Assistant, Admin Assistant, Data Entry Assistant.</p>
+</div></details>
+<details class="role"><summary>Project Coordinator or Manager</summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Keep remote teams and projects organised, on schedule and actually shipping.</li>
 <li><strong>Skills:</strong> Breaking a project into clear tasks and deadlines; running a simple, effective meeting; basic project frameworks (Agile, Kanban); keeping people accountable without micromanaging.</li>
@@ -531,7 +631,10 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Learn one framework (Agile or Kanban basics) for free online. Volunteer to coordinate a small project as practice. Get comfortable with one project management tool end to end. Apply to coordinator roles before Project Manager titles.</li>
 <li><strong>Job titles to search:</strong> Project Coordinator, Project Manager, Scrum Master, Operations Manager.</li>
 </ul>
-<h4>Software or Web Developer</h4>
+<p><strong>Start here (entry level):</strong> Project Assistant, Junior Project Coordinator, Project Management Intern.</p>
+</div></details>
+<details class="role"><summary>Software or Web Developer</summary>
+<div class="role-body">
 <ul>
 <li><strong>The role:</strong> Build the websites, apps and systems that everything else runs on.</li>
 <li><strong>Skills:</strong> Breaking big problems into small steps; one programming language, learned deeply; reading documentation and error messages calmly; Git basics.</li>
@@ -539,20 +642,71 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--ink-soft);font-size:
 <li><strong>Learning path:</strong> Pick one path: coding or no-code. Finish one free curriculum from start to finish. Build 3 to 5 real projects, not just tutorial copies. Apply to junior roles or take small freelance projects.</li>
 <li><strong>Job titles to search:</strong> Front-End Developer, Back-End Developer, Full-Stack Developer, No-Code Developer.</li>
 </ul>
-<h3>Want all 524?</h3>
-<p>These 29 careers are a starting point. Our full brochure, <strong>524 Remote Skills, Careers &amp; Online Businesses: How to Start Each One</strong>, covers every one in plain English for Nigerians, with beginner ratings, estimated earnings in naira and dollars, first steps and where to find work. <a href="https://selar.com/d816r9bb39" target="_blank" rel="noopener">Get the full brochure</a>.</p>
+<p><strong>Start here (entry level):</strong> Junior Front-End Developer, Junior Web Developer, Web Developer Intern.</p>
+</div></details>
+<hr />
+<h2>Still can't find the one that suits you?</h2>
+<p><strong>Worried that none of these jobs is for you?</strong> Don't give up yet. I've got something even more detailed for you.</p>
+<div class="table-wrap"><table class="sell amber">
+<thead>
+<tr>
+<th style="text-align: center;"><strong>The full brochure: 524 Remote Skills, Careers &amp; Online Businesses, and How to Start Each One</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">✓ 524 remote roles, skills and online businesses in one place</td>
+</tr>
+<tr>
+<td style="text-align: center;">✓ Plain English, made for Nigerians</td>
+</tr>
+<tr>
+<td style="text-align: center;">✓ A beginner rating for every one</td>
+</tr>
+<tr>
+<td style="text-align: center;">✓ Estimated earnings in naira and dollars</td>
+</tr>
+<tr>
+<td style="text-align: center;">✓ Your first steps, and where to find work</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong><a href="https://selar.com/d816r9bb39" target="_blank" rel="noopener">→ Get the full brochure now</a></strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
 <h2>Want it done with you?</h2>
-<p>If you'd rather skip the weeks of figuring it out, book a <strong>Remote-Ready Setup</strong>. In one video call, we set up your remote-work kit with you:</p>
-<ul>
-<li>A clean LinkedIn profile for your ONE role</li>
-<li>A job-site profile (Upwork, Wellfound or OpenTrain)</li>
-<li>A USD account to get paid</li>
-<li>A simple one-page portfolio</li>
-<li>The AI tools for your role</li>
-</ul>
-<p>You leave with a written handover sheet, so you know what to do next.</p>
-<p>Every setup is different, so send us a message about your role and where you're stuck. We'll reply with a plan and a quote.</p>
-<p><strong>DM <a href="https://www.instagram.com/bayzicks/" target="_blank" rel="noopener">@bayzicks</a> on Instagram or email hello@bayzicks.com.</strong></p>
+<p><strong>Tired of figuring it out alone? Let's do it together.</strong></p>
+<p>Book a <strong>Remote-Ready Setup</strong>. In one video call, we set up your whole remote-work kit with you, so you're ready to start applying.</p>
+<div class="table-wrap"><table class="sell green">
+<thead>
+<tr>
+<th style="text-align: center;"><strong>What we set up together</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">✓ A clean LinkedIn profile for your ONE role</td>
+</tr>
+<tr>
+<td style="text-align: center;">✓ A job-site profile (Upwork, Wellfound or OpenTrain)</td>
+</tr>
+<tr>
+<td style="text-align: center;">✓ A USD account to get paid</td>
+</tr>
+<tr>
+<td style="text-align: center;">✓ A simple one-page portfolio</td>
+</tr>
+<tr>
+<td style="text-align: center;">✓ The AI tools for your role</td>
+</tr>
+<tr>
+<td style="text-align: center;">✓ A written handover sheet, so you know exactly what to do next</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every setup is different. Tell us your role and where you're stuck, and we'll reply with a plan and a quote.</p>
+<p><strong>→ DM <a href="https://www.instagram.com/bayzicks/" target="_blank" rel="noopener">@bayzicks</a> on Instagram or email hello@bayzicks.com to book your spot.</strong></p>
 <div class="cta-box">
 <h2>Not sure which role fits you?</h2>
 <p>Answer a few quick questions and see the careers that match you. Free.</p>
