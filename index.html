@@ -378,8 +378,14 @@
     font-size: 0.88rem;
     text-decoration: none;
   }
+  .nav-toggle { display: none; background: none; border: 1.5px solid var(--parchment); color: var(--parchment); border-radius: 4px; padding: 7px 12px; font: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
   @media (max-width: 640px) {
     .nav-links a.hide-mobile { display: none; }
+    .nav-links a[href="kit.html"] { display: none; }
+    .nav-toggle { display: inline-block; }
+    .site-nav.open .nav-links { position: absolute; top: 100%; left: 0; right: 0; background: var(--forest-deep); flex-direction: column; align-items: stretch; padding: 12px 20px 20px; gap: 4px; }
+    .site-nav.open .nav-links a, .site-nav.open .nav-links a.hide-mobile, .site-nav.open .nav-links a[href="kit.html"] { display: block; padding: 12px 4px; }
+    .site-nav.open .nav-links a.nav-cta { text-align: center; margin-top: 8px; }
   }
 
   /* CONTACT / COLLAB */
@@ -418,13 +424,14 @@
 
   <nav class="site-nav">
     <div class="nav-inner">
-      <a href="#" class="nav-logo" aria-label="Bayzicks home"><img src="logo-light.png" alt="Bayzicks" height="30" style="display:block;height:30px;width:auto;"></a>
+      <a href="/" class="nav-logo" aria-label="Bayzicks home"><img src="logo-light.png" alt="Bayzicks" height="30" style="display:block;height:30px;width:auto;"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" onclick="var n=this.closest('.site-nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'));this.textContent=n.classList.contains('open')?'Close':'Menu'">Menu</button>
       <div class="nav-links">
-        <a href="#offers" class="hide-mobile">Offers</a>
+        <a href="offers.html" class="hide-mobile">Offers</a>
         <a href="kit.html">Remote-Ready Kit</a>
         <a href="learn.html" class="hide-mobile">Free reading</a>
-        <a href="#contact" class="hide-mobile" data-tab="contact">Contact</a>
-        <a href="#contact" class="hide-mobile" data-tab="collab">Collaborate</a>
+        <a href="contact.html" class="hide-mobile">Contact</a>
+        <a href="contact.html?tab=collab" class="hide-mobile">Collaborate</a>
         <a href="find-your-path.html" class="nav-cta">Find your path</a>
       </div>
     </div>
@@ -465,43 +472,6 @@
         <h2>We start where the jargon usually starts, and stop there until it makes sense.</h2>
         <p>Every "how to get into digital work" resource assumes you already speak the language. We don't. We break remote work, digital marketing, and tech down to the plain, un-scary version first, the same starting point we'd want if we were beginners again, then build up from there, one real step at a time.</p>
         <p>No fifth course. No sixty-tab rabbit hole. Just a clear next move, explained by someone who remembers what it felt like to be a total beginner with no structured path.</p>
-      </div>
-    </section>
-
-    <!-- OFFERS -->
-    <section class="offers waypoint" id="offers">
-      <div class="wide-wrap">
-        <span class="waypoint-label">Pick your way in</span>
-        <h2>However you learn best, there's a door in.</h2>
-        <p style="color:#C9BFA4; max-width:480px; margin-bottom:32px; font-size:1rem;">The Remote-Ready Kit, free reading and the community are free. Want someone to guide you? Book a 1-on-1 session.</p>
-        <div class="offer-grid">
-          <div class="offer-card">
-            <h3>1-on-1 session + roadmap <span class="free-tag">&#8358;5,000</span></h3>
-            <p>A 30-minute video call with Sherry, a personal roadmap made for you, and mentorship until you land your first job.</p>
-            <a href="https://selar.com/w1s276212u" class="link" target="_blank" rel="noopener">Book your session &rarr;</a>
-          </div>
-          <div class="offer-card">
-            <h3>Recommended tool</h3>
-            <p>A tool we personally recommend for niching down and turning what you know into something you can sell. <span style="opacity:0.7; font-size:0.85rem;">(Affiliate link, we may earn a commission at no extra cost to you.)</span></p>
-            <a href="https://monetize.adeifeadeoye.com/?ref=SHERRY902" class="link">See the tool →</a>
-          </div>
-          <div class="offer-card">
-            <h3>The Remote-Ready Kit 2027 <span class="free-tag">Free</span></h3>
-            <p>Where to find remote jobs open to Nigeria, how to get paid in dollars, a 4-week plan and 29 careers to pick from.</p>
-            <a href="kit.html" class="link">Read it free &rarr;</a>
-          </div>
-          <div class="offer-card">
-            <h3>Free reading <span class="free-tag">Free</span></h3>
-            <p>Pick a path, like digital marketing or AI. See the free courses to start with and how to practise.</p>
-            <a href="learn.html" class="link">Start reading &rarr;</a>
-          </div>
-          <div class="offer-card">
-            <h3>Community <span class="free-tag">Free</span></h3>
-            <p>A place to ask the "basic" questions without judgment, alongside people on the same path. Hosted on Nestuge.</p>
-            <a href="#" class="link">Join on Nestuge →</a>
-          </div>
-        </div>
-        <p style="margin-top:22px; color:#9FB3A9; font-size:0.9rem;">Our own templates and tools are in the works, coming soon.</p>
       </div>
     </section>
 
@@ -549,55 +519,6 @@
       </div>
     </section>
 
-    <!-- CONTACT / BRAND COLLABORATION -->
-    <section class="contact-section waypoint" id="contact">
-      <div class="wrap">
-        <span class="waypoint-label">Get in touch</span>
-        <h2>Questions, ideas, or a brand you think belongs here?</h2>
-        <p class="lead">Pick the tab that fits and send us a note. We read everything.</p>
-
-        <div class="tabs" role="tablist" aria-label="Contact options">
-          <button class="tab-btn" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="true">Contact</button>
-          <button class="tab-btn" role="tab" id="tab-collab" aria-controls="panel-collab" aria-selected="false">Brand collaboration</button>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact">
-          <form class="mail-form" data-subject="Bayzicks contact message" novalidate>
-            <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" type="text" required></div>
-            <div class="field"><label for="c-email">Your email</label><input id="c-email" name="email" type="email" required></div>
-            <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required placeholder="What's on your mind?"></textarea></div>
-            <button type="submit" class="btn btn-primary" style="background:var(--forest);color:var(--parchment);">Send message</button>
-            <p class="contact-note" role="status"></p>
-          </form>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="panel-collab" aria-labelledby="tab-collab" hidden>
-          <ul class="collab-types">
-            <li><strong>Sponsored &amp; affiliate partnerships</strong>Tools, platforms, or services beginners genuinely need.</li>
-            <li><strong>Product reviews</strong>Honest walk-throughs in plain language.</li>
-            <li><strong>Co-created resources</strong>Guides, templates, or workshops built together.</li>
-            <li><strong>Community &amp; newsletter features</strong>Get in front of people starting their digital journey.</li>
-          </ul>
-          <form class="mail-form" data-subject="Bayzicks brand collaboration inquiry" novalidate>
-            <div class="field"><label for="b-name">Your name</label><input id="b-name" name="name" type="text" required></div>
-            <div class="field"><label for="b-brand">Brand or company</label><input id="b-brand" name="brand" type="text" required></div>
-            <div class="field"><label for="b-email">Your email</label><input id="b-email" name="email" type="email" required></div>
-            <div class="field"><label for="b-type">Collaboration type</label>
-              <select id="b-type" name="type">
-                <option>Sponsored / affiliate partnership</option>
-                <option>Product review</option>
-                <option>Co-created resource</option>
-                <option>Community or newsletter feature</option>
-                <option>Something else</option>
-              </select></div>
-            <div class="field"><label for="b-msg">Tell us about the idea</label><textarea id="b-msg" name="message" required placeholder="What you offer, who it's for, and what you have in mind."></textarea></div>
-            <button type="submit" class="btn btn-primary" style="background:var(--forest);color:var(--parchment);">Send inquiry</button>
-            <p class="contact-note" role="status"></p>
-          </form>
-        </div>
-      </div>
-    </section>
-
   </div>
 
   <!-- FINAL CTA -->
@@ -605,7 +526,7 @@
     <h2>Ready to stop guessing?</h2>
     <p>Pick the path that fits, or just get the free basics first. Either way, you don't have to figure this out alone.</p>
     <div class="cta-row">
-      <a href="#offers" class="btn btn-primary">Explore your options</a>
+      <a href="offers.html" class="btn btn-primary">Explore your options</a>
       <a href="kit.html" class="btn btn-ghost">Get the free Remote-Ready Kit</a>
     </div>
   </section>
@@ -682,43 +603,5 @@
 </script>
 
 
-<script>
-  // TODO: replace with your real contact email
-  const CONTACT_EMAIL = "thebayzicks@gmail.com";
-
-  function showTab(name) {
-    ['contact','collab'].forEach(function(n){
-      const on = n === name;
-      document.getElementById('tab-'+n).setAttribute('aria-selected', on ? 'true' : 'false');
-      document.getElementById('panel-'+n).hidden = !on;
-    });
-  }
-  document.getElementById('tab-contact').addEventListener('click', function(){ showTab('contact'); });
-  document.getElementById('tab-collab').addEventListener('click', function(){ showTab('collab'); });
-  document.querySelectorAll('[data-tab]').forEach(function(a){
-    a.addEventListener('click', function(){ showTab(a.getAttribute('data-tab')); });
-  });
-
-  document.querySelectorAll('.mail-form').forEach(function(form){
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      const note = form.querySelector('.contact-note');
-      const data = new FormData(form);
-      if (!data.get('name') || !data.get('email') || !data.get('message')) {
-        note.textContent = 'Please fill in your name, email, and message.';
-        note.classList.add('show');
-        return;
-      }
-      let body = '';
-      data.forEach(function(v, k){ body += k.charAt(0).toUpperCase() + k.slice(1) + ': ' + v + '\n\n'; });
-      const href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(form.dataset.subject) + '&body=' + encodeURIComponent(body);
-      const a = document.createElement('a');
-      a.href = href; a.target = '_top';
-      document.body.appendChild(a); a.click(); a.remove();
-      note.textContent = "Opening your email app. If nothing opens, email us directly at " + CONTACT_EMAIL + ".";
-      note.classList.add('show');
-    });
-  });
-</script>
 </body>
 </html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact | Bayzicks</title>
+<meta name="description" content="Contact Bayzicks, or pitch a brand collaboration.">
+<meta property="og:title" content="Bayzicks | Understand the digital economy and find your place in it">
+<meta property="og:description" content="Bayzicks helps beginners understand the digital economy and find their place in it: remote work, digital skills and online income. Free Remote-Ready Kit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bayzicks.com/">
+<meta property="og:image" content="https://bayzicks.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:title" content="Bayzicks | Understand the digital economy and find your place in it">
+<meta name="twitter:description" content="Bayzicks helps beginners understand the digital economy and find their place in it: remote work, digital skills and online income. Free Remote-Ready Kit.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #16302B;
+    --forest-deep: #0F221E;
+    --parchment: #F0E6D2;
+    --parchment-dim: #E7DBC0;
+    --amber: #E8A33D;
+    --amber-deep: #C97F1F;
+    --sage: #7FA98F;
+    --ink: #22201B;
+    --ink-soft: #4A463D;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Karla', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; margin: 0; color: var(--forest); letter-spacing: -0.01em; }
+  p { margin: 0; }
+  a { color: inherit; }
+  img, svg { max-width: 100%; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 28px; }
+  .wide-wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+
+  /* Trail line running through the page */
+  .trail {
+    position: relative;
+  }
+  .trail::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: repeating-linear-gradient(to bottom, var(--amber) 0 8px, transparent 8px 16px);
+    transform: translateX(-50%);
+    opacity: 0.55;
+  }
+  @media (max-width: 720px) {
+    .trail::before { left: 24px; }
+  }
+
+  .waypoint {
+    position: relative;
+    padding: 88px 0 24px;
+  }
+  .waypoint-marker {
+    position: absolute;
+    left: 50%;
+    top: 88px;
+    transform: translate(-50%, -50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--parchment);
+    border: 2px solid var(--amber);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 0.8rem;
+    color: var(--amber-deep);
+    font-weight: 600;
+    z-index: 2;
+  }
+  @media (max-width: 720px) {
+    .waypoint-marker { left: 24px; }
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--forest);
+    color: var(--parchment);
+    padding: 84px 28px 96px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-family: 'Karla', sans-serif;
+    font-size: 0.95rem;
+    color: var(--sage);
+    margin-bottom: 22px;
+    font-weight: 600;
+  }
+  .hero h1 {
+    color: var(--parchment);
+    font-size: clamp(2.3rem, 5.2vw, 3.6rem);
+    font-weight: 600;
+    line-height: 1.12;
+    margin-bottom: 24px;
+  }
+  .hero p.sub {
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    color: #D9CFB4;
+    max-width: 560px;
+    margin: 0 auto 40px;
+  }
+  .cta-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .hero-image {
+    max-width: 880px;
+    margin: 56px auto 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(240,230,210,0.18);
+  }
+  .hero-image img { display: block; width: 100%; height: auto; }
+  .btn {
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    font-family: 'Karla', sans-serif;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:focus-visible { outline: 3px solid var(--sage); outline-offset: 2px; }
+  .btn-primary { background: var(--amber); color: var(--forest-deep); }
+  .btn-primary:hover { box-shadow: 0 6px 18px rgba(232,163,61,0.35); }
+  .btn-ghost { background: transparent; color: var(--parchment); border: 1.5px solid rgba(240,230,210,0.4); }
+  .btn-ghost:hover { border-color: var(--parchment); }
+
+  .hero-path-svg {
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 60px;
+  }
+
+  /* PROBLEM */
+  .section-light { background: var(--parchment); padding-bottom: 30px; }
+  .waypoint-label {
+    font-family: 'Karla', sans-serif;
+    font-size: 0.85rem;
+    color: var(--amber-deep);
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: block;
+  }
+  .problem h2 {
+    font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+    font-weight: 500;
+    line-height: 1.4;
+    max-width: 600px;
+  }
+  .problem .punch {
+    margin-top: 20px;
+    font-size: 1.15rem;
+    color: var(--forest);
+    font-weight: 600;
+    font-family: 'Fraunces', serif;
+  }
+
+  /* METHOD */
+  .method { background: var(--parchment-dim); }
+  .method-inner { max-width: 640px; }
+  .method h2 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); font-weight: 600; margin-bottom: 20px; }
+  .method p { color: var(--ink-soft); font-size: 1.08rem; }
+  .method p + p { margin-top: 14px; }
+
+  /* OFFERS */
+  .offers { background: var(--forest); color: var(--parchment); }
+  .offers .waypoint-label { color: var(--amber); }
+  .offers h2 { color: var(--parchment); font-size: clamp(1.7rem, 3.6vw, 2.3rem); font-weight: 600; max-width: 500px; margin-bottom: 44px; }
+  .offer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+  @media (max-width: 640px) { .offer-grid { grid-template-columns: 1fr; } }
+  .offer-card {
+    background: var(--forest-deep);
+    border: 1px solid rgba(127,169,143,0.3);
+    border-radius: 6px;
+    padding: 30px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .offer-card h3 { color: var(--parchment); font-size: 1.25rem; font-weight: 600; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .free-tag {
+    font-family: 'Karla', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--forest-deep);
+    background: var(--sage);
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+  }
+  .offer-card p { color: #C9BFA4; font-size: 0.98rem; flex-grow: 1; }
+  .offer-card a.link {
+    color: var(--amber);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.95rem;
+    border-bottom: 1px solid transparent;
+  }
+  .offer-card a.link:hover { border-bottom-color: var(--amber); }
+
+  /* EMAIL CAPTURE */
+  .email-section { background: var(--sage); color: var(--forest-deep); }
+  .email-inner { max-width: 560px; text-align: center; }
+  .email-section h2 { color: var(--forest-deep); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; margin-bottom: 12px; }
+  .email-section p.lead { color: var(--forest-deep); opacity: 0.85; margin-bottom: 28px; }
+  .consent-line { flex: 1 1 100%; display: flex; gap: 8px; align-items: flex-start; font-size: .85rem; line-height: 1.4; text-align: left; cursor: pointer; }
+  .consent-line input { margin-top: 3px; flex: 0 0 auto; }
+  form.signup {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  input[type="email"] {
+    flex: 1 1 260px;
+    padding: 14px 16px;
+    border-radius: 4px;
+    border: 1.5px solid var(--forest-deep);
+    font-family: 'Karla', sans-serif;
+    font-size: 1rem;
+    background: var(--parchment);
+    color: var(--ink);
+  }
+  input[type="email"]:focus-visible { outline: 3px solid var(--forest-deep); outline-offset: 1px; }
+  .signup .btn-primary { background: var(--forest-deep); color: var(--parchment); flex: 0 0 auto; }
+  .guide-picker { flex: 1 1 100%; border: 0; padding: 0; margin: 0 0 4px; text-align: left; display: grid; gap: 10px; }
+  .guide-picker legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
+  .guide-option { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1.5px solid var(--forest-deep); border-radius: 6px; background: var(--parchment); color: var(--ink); cursor: pointer; }
+  .guide-option:has(input:checked) { background: #fff; box-shadow: inset 0 0 0 2px var(--forest-deep); }
+  .guide-option input { width: 22px; height: 22px; margin-top: 2px; flex: 0 0 auto; accent-color: var(--forest-deep); }
+  .guide-text { display: grid; gap: 2px; }
+  .guide-text span { font-size: 0.9rem; opacity: 0.8; }
+  .form-note { margin-top: 14px; font-size: 0.85rem; opacity: 0.75; }
+  .form-success { margin-top: 16px; font-weight: 600; display: none; }
+  .form-success.show { display: block; }
+  .form-success a { color: inherit; text-decoration: underline; font-weight: 700; }
+
+  /* TESTIMONIALS */
+  .proof { background: var(--parchment); }
+  .proof h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; margin-bottom: 36px; text-align: center; }
+  .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 780px) { .proof-grid { grid-template-columns: 1fr; } }
+  .proof-card {
+    background: var(--parchment-dim);
+    border-radius: 6px;
+    padding: 26px;
+  }
+  .proof-card p.quote { font-style: italic; color: var(--ink); margin-bottom: 16px; font-size: 0.98rem; }
+  .proof-card p.who { font-weight: 700; font-size: 0.9rem; color: var(--forest); }
+  .proof-card p.role { font-size: 0.85rem; color: var(--ink-soft); }
+
+  /* FAQ */
+  .faq { background: var(--parchment-dim); }
+  .faq h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; margin-bottom: 32px; }
+  .faq-item { border-bottom: 1px solid rgba(34,32,27,0.15); }
+  .faq-item summary {
+    padding: 20px 0;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--forest);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary .plus { font-size: 1.4rem; color: var(--amber-deep); transition: transform 0.2s ease; flex-shrink: 0; }
+  .faq-item[open] summary .plus { transform: rotate(45deg); }
+  .faq-item p { padding-bottom: 20px; color: var(--ink-soft); max-width: 600px; }
+
+  /* FINAL CTA */
+  .final { background: var(--forest); color: var(--parchment); text-align: center; padding: 90px 28px 60px; }
+  .final h2 { color: var(--parchment); font-size: clamp(1.8rem, 3.8vw, 2.5rem); font-weight: 600; margin-bottom: 18px; }
+  .final p { color: #D9CFB4; max-width: 480px; margin: 0 auto 36px; font-size: 1.05rem; }
+  footer {
+    background: var(--forest-deep);
+    color: #9FB3A9;
+    text-align: center;
+    padding: 30px 28px;
+    font-size: 0.88rem;
+  }
+  footer .brand { font-family: 'Fraunces', serif; color: var(--parchment); font-weight: 600; margin-bottom: 6px; display: block; font-size: 1.1rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn:hover { transform: none; }
+  }
+
+  /* NAV */
+  nav.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--forest-deep);
+    border-bottom: 1px solid rgba(240,230,210,0.12);
+    padding: env(safe-area-inset-top, 0px) 0 0;
+  }
+  .nav-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    color: var(--parchment);
+    font-weight: 600;
+    font-size: 1.15rem;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+  .nav-links a {
+    color: #C9BFA4;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .nav-links a:hover { color: var(--amber); }
+  .nav-cta {
+    background: var(--amber);
+    color: var(--forest-deep);
+    padding: 9px 18px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-decoration: none;
+  }
+  .nav-toggle { display: none; background: none; border: 1.5px solid var(--parchment); color: var(--parchment); border-radius: 4px; padding: 7px 12px; font: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+  @media (max-width: 640px) {
+    .nav-links a.hide-mobile { display: none; }
+    .nav-links a[href="kit.html"] { display: none; }
+    .nav-toggle { display: inline-block; }
+    .site-nav.open .nav-links { position: absolute; top: 100%; left: 0; right: 0; background: var(--forest-deep); flex-direction: column; align-items: stretch; padding: 12px 20px 20px; gap: 4px; }
+    .site-nav.open .nav-links a, .site-nav.open .nav-links a.hide-mobile, .site-nav.open .nav-links a[href="kit.html"] { display: block; padding: 12px 4px; }
+    .site-nav.open .nav-links a.nav-cta { text-align: center; margin-top: 8px; }
+  }
+
+  /* CONTACT / COLLAB */
+  .contact-section { background: var(--parchment); }
+  .contact-section h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); font-weight: 600; margin-bottom: 10px; }
+  .contact-section .lead { color: var(--ink-soft); max-width: 520px; margin-bottom: 28px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+  .tab-btn {
+    font-family: 'Karla', sans-serif; font-weight: 700; font-size: 0.95rem;
+    padding: 11px 20px; border-radius: 4px; cursor: pointer;
+    background: transparent; color: var(--forest); border: 1.5px solid var(--forest);
+  }
+  .tab-btn[aria-selected="true"] { background: var(--forest); color: var(--parchment); }
+  .tab-btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .tab-panel[hidden] { display: none; }
+  .collab-types { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0 0 26px; padding: 0; list-style: none; }
+  @media (max-width: 560px) { .collab-types { grid-template-columns: 1fr; } }
+  .collab-types li { background: var(--parchment-dim); border-radius: 6px; padding: 14px 16px; font-size: 0.95rem; color: var(--ink-soft); }
+  .collab-types strong { display: block; color: var(--forest); font-family: 'Fraunces', serif; font-size: 1rem; margin-bottom: 2px; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-weight: 700; font-size: 0.88rem; color: var(--forest); margin-bottom: 5px; }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 12px 14px; border-radius: 4px; border: 1.5px solid rgba(22,48,43,0.35);
+    font-family: 'Karla', sans-serif; font-size: 1rem; background: #FBF6EA; color: var(--ink);
+  }
+  .field textarea { min-height: 120px; resize: vertical; }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--amber); outline-offset: 1px; }
+  .contact-note { margin-top: 12px; font-size: 0.85rem; color: var(--ink-soft); display: none; }
+  .contact-note.show { display: block; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Bayzicks","url":"https://bayzicks.com","logo":"https://bayzicks.com/icon-512.png","description":"Bayzicks helps beginners understand the digital economy and find their place in it.","email":"hello@bayzicks.com","sameAs":["https://www.instagram.com/bayzicks"]}
+</script>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo" aria-label="Bayzicks home"><img src="logo-light.png" alt="Bayzicks" height="30" style="display:block;height:30px;width:auto;"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" onclick="var n=this.closest('.site-nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'));this.textContent=n.classList.contains('open')?'Close':'Menu'">Menu</button>
+      <div class="nav-links">
+        <a href="offers.html" class="hide-mobile">Offers</a>
+        <a href="kit.html">Remote-Ready Kit</a>
+        <a href="learn.html" class="hide-mobile">Free reading</a>
+        <a href="contact.html" class="hide-mobile">Contact</a>
+        <a href="contact.html?tab=collab" class="hide-mobile">Collaborate</a>
+        <a href="find-your-path.html" class="nav-cta">Find your path</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="trail">
+
+    <!-- CONTACT / BRAND COLLABORATION -->
+    <section class="contact-section waypoint" id="contact">
+      <div class="wrap">
+        <span class="waypoint-label">Get in touch</span>
+        <h2>Questions, ideas, or a brand you think belongs here?</h2>
+        <p class="lead">Pick the tab that fits and send us a note. We read everything.</p>
+
+        <div class="tabs" role="tablist" aria-label="Contact options">
+          <button class="tab-btn" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="true">Contact</button>
+          <button class="tab-btn" role="tab" id="tab-collab" aria-controls="panel-collab" aria-selected="false">Brand collaboration</button>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact">
+          <form class="mail-form" data-subject="Bayzicks contact message" novalidate>
+            <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" type="text" required></div>
+            <div class="field"><label for="c-email">Your email</label><input id="c-email" name="email" type="email" required></div>
+            <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required placeholder="What's on your mind?"></textarea></div>
+            <button type="submit" class="btn btn-primary" style="background:var(--forest);color:var(--parchment);">Send message</button>
+            <p class="contact-note" role="status"></p>
+          </form>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-collab" aria-labelledby="tab-collab" hidden>
+          <ul class="collab-types">
+            <li><strong>Sponsored &amp; affiliate partnerships</strong>Tools, platforms, or services beginners genuinely need.</li>
+            <li><strong>Product reviews</strong>Honest walk-throughs in plain language.</li>
+            <li><strong>Co-created resources</strong>Guides, templates, or workshops built together.</li>
+            <li><strong>Community &amp; newsletter features</strong>Get in front of people starting their digital journey.</li>
+          </ul>
+          <form class="mail-form" data-subject="Bayzicks brand collaboration inquiry" novalidate>
+            <div class="field"><label for="b-name">Your name</label><input id="b-name" name="name" type="text" required></div>
+            <div class="field"><label for="b-brand">Brand or company</label><input id="b-brand" name="brand" type="text" required></div>
+            <div class="field"><label for="b-email">Your email</label><input id="b-email" name="email" type="email" required></div>
+            <div class="field"><label for="b-type">Collaboration type</label>
+              <select id="b-type" name="type">
+                <option>Sponsored / affiliate partnership</option>
+                <option>Product review</option>
+                <option>Co-created resource</option>
+                <option>Community or newsletter feature</option>
+                <option>Something else</option>
+              </select></div>
+            <div class="field"><label for="b-msg">Tell us about the idea</label><textarea id="b-msg" name="message" required placeholder="What you offer, who it's for, and what you have in mind."></textarea></div>
+            <button type="submit" class="btn btn-primary" style="background:var(--forest);color:var(--parchment);">Send inquiry</button>
+            <p class="contact-note" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <span class="brand">Bayzicks</span>
+    <p>Digital work, explained from the start.</p>
+  </footer>
+<script>
+  // TODO: replace with your real contact email
+  const CONTACT_EMAIL = "thebayzicks@gmail.com";
+
+  function showTab(name) {
+    ['contact','collab'].forEach(function(n){
+      const on = n === name;
+      document.getElementById('tab-'+n).setAttribute('aria-selected', on ? 'true' : 'false');
+      document.getElementById('panel-'+n).hidden = !on;
+    });
+  }
+  document.getElementById('tab-contact').addEventListener('click', function(){ showTab('contact'); });
+  document.getElementById('tab-collab').addEventListener('click', function(){ showTab('collab'); });
+  if (new URLSearchParams(location.search).get('tab') === 'collab') showTab('collab');
+  document.querySelectorAll('[data-tab]').forEach(function(a){
+    a.addEventListener('click', function(){ showTab(a.getAttribute('data-tab')); });
+  });
+
+  document.querySelectorAll('.mail-form').forEach(function(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const note = form.querySelector('.contact-note');
+      const data = new FormData(form);
+      if (!data.get('name') || !data.get('email') || !data.get('message')) {
+        note.textContent = 'Please fill in your name, email, and message.';
+        note.classList.add('show');
+        return;
+      }
+      let body = '';
+      data.forEach(function(v, k){ body += k.charAt(0).toUpperCase() + k.slice(1) + ': ' + v + '\n\n'; });
+      const href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(form.dataset.subject) + '&body=' + encodeURIComponent(body);
+      const a = document.createElement('a');
+      a.href = href; a.target = '_top';
+      document.body.appendChild(a); a.click(); a.remove();
+      note.textContent = "Opening your email app. If nothing opens, email us directly at " + CONTACT_EMAIL + ".";
+      note.classList.add('show');
+    });
+  });
+</script>
+</body>
+</html>
