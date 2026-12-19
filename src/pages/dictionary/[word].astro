@@ -1,6 +1,7 @@
 ---
 // One template for every word. Astro makes a page for each file in src/content/dictionary.
 import Base from '../../layouts/Base.astro';
+import LastUpdated from '../../components/LastUpdated.astro';
 import Question from '../../components/Question.astro';
 import ToolsBox from '../../components/ToolsBox.astro';
 import WordPills from '../../components/WordPills.astro';
@@ -29,6 +30,7 @@ const letter = d.title[0].toUpperCase();
       <div class="card one-line"><p class="eyebrow">In one line</p><p>{d.oneLine}</p></div>
       <div class="prose" set:html={dressUp(word.rendered?.html)} />
       {d.quickCheck && <section class="prose"><h2 style="margin-top: 36px">Quick check</h2><Question {...d.quickCheck} /></section>}
+      <LastUpdated file={word.filePath} />
       <nav class="pager" aria-label="Previous and next words">
         {before && <a class="btn plain" href={`/dictionary/${before.id}`}>Previous: {before.data.title}</a>}
         {after && <a class="btn dark" href={`/dictionary/${after.id}`}>Next: {after.data.title}</a>}

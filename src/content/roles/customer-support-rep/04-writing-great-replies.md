@@ -19,11 +19,18 @@ A great support reply solves the problem in one message, so the customer doesn�
 
 ## Example
 
-> Hi Maria, Thanks for letting us know, and I’m sorry the login link isn’t working. That’s frustrating when you need to get in quickly. Here’s how to fix it:
+> Hi Maria,
+>
+> Thanks for letting us know, and I’m sorry the login link isn’t working. That’s frustrating when you need to get in quickly. Here’s how to fix it:
 >
 > 1. Go to the login page and click “Forgot password.”
 > 2. Enter your email and open the new link within 30 minutes.
-> 3. Choose a new password. If the link still doesn’t arrive, reply here and I’ll reset it for you. Best, Tolu
+> 3. Choose a new password.
+>
+> If the link still doesn’t arrive, reply here and I’ll reset it for you.
+>
+> Best,
+> Tolu
 
 ## Rules for good replies
 

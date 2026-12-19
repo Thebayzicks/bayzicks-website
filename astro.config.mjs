@@ -1,6 +1,7 @@
 // The main settings for the site.
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { addSlashAddresses } from './src/lib/slashes.mjs';
 
 export default defineConfig({
   site: 'https://bayzicks.com',
@@ -25,6 +26,7 @@ export default defineConfig({
     '/learn-freelancing': '/libraries',
   },
   integrations: [
+    addSlashAddresses(),
     sitemap({
       filter: (page) => !/\/(go|search|404)/.test(new URL(page).pathname),
       // Main section pages end in "/", the same as the links on the site.

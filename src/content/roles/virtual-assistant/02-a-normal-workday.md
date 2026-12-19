@@ -23,7 +23,10 @@ Send a short update. Say what you finished, what is still open, and anything you
 
 ## A sample end-of-day update
 
-> Hi Sarah, here is today’s update. Done: inbox sorted, 2 calls booked for Thursday, supplier list sent. Open: waiting for Mark to confirm Friday’s call. I’ll follow up at 10 a.m. tomorrow. Need from you: approval on the travel quote by Wednesday.
+> Hi Sarah, here is today’s update.
+> Done: inbox sorted, 2 calls booked for Thursday, supplier list sent.
+> Open: waiting for Mark to confirm Friday’s call. I’ll follow up at 10 a.m. tomorrow.
+> Need from you: approval on the travel quote by Wednesday.
 
 ## Practice task
 

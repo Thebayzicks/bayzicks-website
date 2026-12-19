@@ -23,12 +23,12 @@ Each business has its own rules for who is a good fit. Learn them from your onbo
 
 ## A sample DM conversation
 
-> **Lead:** Saw your video. How does the coaching work?\
-**Setter:** Hey Jade! Thanks for reaching out. Quick question so I point you the right way: what are you hoping to change in your business right now?\
-**Lead:** I’m getting followers but no clients.\
-**Setter:** That makes sense, it’s a common spot. How soon are you hoping to fix that?\
-**Lead:** This month ideally.\
-**Setter:** Got it. The best next step is a short call with Coach Ama to see if the program fits. Here are the open times: \[booking link\]
+> **Lead:** Saw your video. How does the coaching work?
+> **Setter:** Hey Jade! Thanks for reaching out. Quick question so I point you the right way: what are you hoping to change in your business right now?
+> **Lead:** I’m getting followers but no clients.
+> **Setter:** That makes sense, it’s a common spot. How soon are you hoping to fix that?
+> **Lead:** This month ideally.
+> **Setter:** Got it. The best next step is a short call with Coach Ama to see if the program fits. Here are the open times: \[booking link\]
 
 ## Practice task
 

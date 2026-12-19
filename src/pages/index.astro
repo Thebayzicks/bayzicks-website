@@ -37,7 +37,8 @@ const popular = [['CRM', '/dictionary/crm'], ['SaaS', '/dictionary/saas'], ['API
         <div class="card"><p class="eyebrow">Dictionary A to Z</p><Letters small /></div>
       </aside>
     </div>
-    {tools.length > 0 && (
+    {/* Shows by itself once there are 3 tools in src/content/tools. */}
+    {tools.length >= 3 && (
       <section>
         <div class="heading-row"><h2>Recommended tools</h2><a class="strong-link" href="/tools">All tools</a></div>
         <p class="card-text">Tools we think are useful when you learn and work online. Some links are affiliate links, so we may earn a commission at no extra cost to you.</p>

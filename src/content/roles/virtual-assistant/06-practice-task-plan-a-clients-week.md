@@ -13,7 +13,11 @@ This lesson is a full practice task. It uses everything from lessons 2 to 5. Do 
 
 Your client is Dana, a business coach in New York (US Eastern Time). She sent you this message on Sunday night:
 
-> Hi! Busy week ahead. I have coaching calls with 4 clients, a podcast interview on Wednesday, and I need to post on LinkedIn 3 times. Please also find me 3 good venues for a workshop in Austin in March. And remind me to pay my web designer’s invoice before Friday. Thanks!
+> Hi! Busy week ahead.
+> I have coaching calls with 4 clients, a podcast interview on Wednesday, and I need to post on LinkedIn 3 times.
+> Please also find me 3 good venues for a workshop in Austin in March.
+> And remind me to pay my web designer’s invoice before Friday.
+> Thanks!
 
 ## Your task
 

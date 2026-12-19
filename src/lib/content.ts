@@ -36,9 +36,12 @@ export async function getGuides() {
 }
 export const guideUrl = (g: CollectionEntry<'guides'>) => g.data.link ?? `/guides/${g.id}`;
 
-// Puts practice sections in a green box and lets wide tables scroll on phones.
+// Puts practice sections in a green box, lets wide tables scroll on phones, and
+// keeps each line of a quoted example (lines that start with >) on its own line.
 export function dressUp(html = '') {
   return html
+    .replace(/<blockquote>[\s\S]*?<\/blockquote>/g, (quote) =>
+      quote.replace(/<p>[\s\S]*?<\/p>/g, (p) => p.replace(/(?:<br\s*\/?>)?\n/g, '<br>\n')))
     .replace(/<table>/g, '<div class="table-scroll" tabindex="0" role="region" aria-label="Table"><table>')
     .replace(/<\/table>/g, '</table></div>')
     .split(/(?=<h2)/)

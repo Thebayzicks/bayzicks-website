@@ -1,0 +1,7 @@
+---
+import { lastUpdated } from '../lib/dates';
+interface Props { file?: string }
+const day = lastUpdated(Astro.props.file);
+const words = day && new Date(day).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+{day && <p class="small" style="margin: 32px 0 0">Last updated: <time datetime={day}>{words}</time></p>}
