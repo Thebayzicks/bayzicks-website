@@ -1,58 +1,68 @@
 ---
 // bayzicks.com/kit-download?token=...: the button in the kit email opens this page.
-// It asks your Worker for the PDF using the private token, then saves it.
+// It asks your Worker for the kit using the private token, then shows it here to read.
+// Nothing is downloaded. The same link opens the kit again any time.
 // Never link to this page from the site. People get here only from the email.
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Your Remote-Ready Kit" description="Download the kit you signed up for." hideFromGoogle>
-  <div class="wrap page narrow" id="kit-download" aria-live="polite">
-    <section data-show="loading">
-      <h1>Getting your kit…</h1>
-      <p class="lede" style="margin-top: 16px">This takes a few seconds.</p>
-      <noscript><p class="form-note error">This page needs JavaScript. Please turn it on in your browser and refresh the page.</p></noscript>
-    </section>
-    <section data-show="ready" hidden>
-      <h1>Your Remote-Ready Kit 2027 is ready.</h1>
-      <p class="lede" style="margin: 16px 0 24px">Your download should start by itself. If it doesn’t, use the button.</p>
-      <p><a class="btn" id="open-kit">Open the kit</a></p>
-      <p class="small" style="margin-top: 24px">Can’t find it? Look in the Downloads folder on your phone or laptop. If nothing happens, open the link from your email in Chrome or Safari.</p>
-    </section>
-    <section data-show="bad-link" hidden>
-      <h1>This kit link doesn’t work</h1>
-      <p class="lede" style="margin: 16px 0 24px">Sorry about that. Part of the link may be missing. Sign up again and we’ll email you a new one. It’s free.</p>
-      <p><a class="btn" href="/kit.html">Get the free kit</a></p>
-    </section>
-    <section data-show="failed" hidden>
-      <h1>We couldn’t get your kit just now</h1>
-      <p class="lede" style="margin: 16px 0 24px">Your link is fine. Please check your internet and try again.</p>
-      <p><button class="btn" type="button" id="try-again">Try again</button></p>
-    </section>
+<Base title="Your Remote-Ready Kit" description="Read the kit you signed up for." hideFromGoogle>
+  <div class="wrap page" id="kit-page">
+    <div class="narrow middle" aria-live="polite">
+      <section data-show="loading">
+        <h1>Opening your kit…</h1>
+        <p class="lede" style="margin-top: 16px">This takes a few seconds.</p>
+        <noscript><p class="form-note error">This page needs JavaScript. Please turn it on in your browser and refresh the page.</p></noscript>
+      </section>
+      <section data-show="ready" hidden>
+        <h1>Your Remote-Ready Kit 2027 is ready.</h1>
+        <p class="lede" style="margin: 12px 0 24px">Scroll down to read it. Keep the email we sent you, and open the link again any time.</p>
+      </section>
+      <section data-show="bad-link" hidden>
+        <h1>This kit link doesn’t work</h1>
+        <p class="lede" style="margin: 16px 0 24px">Sorry about that. Part of the link may be missing. Sign up again and we’ll email you a new one. It’s free.</p>
+        <p><a class="btn" href="/kit.html">Get the free kit</a></p>
+      </section>
+      <section data-show="failed" hidden>
+        <h1>We couldn’t open your kit just now</h1>
+        <p class="lede" style="margin: 16px 0 24px">Your link is fine. Please check your internet and try again.</p>
+        <p><button class="btn" type="button" id="try-again">Try again</button></p>
+      </section>
+    </div>
+    <div id="kit"></div>
   </div>
 </Base>
+<style is:global>
+  #kit-page .middle { margin-inline: auto; }
+  #kit { max-width: 860px; margin: 0 auto; display: grid; gap: 16px; }
+  .pdf-page { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; scroll-margin-top: 12px; }
+  .pdf-page canvas { display: block; width: 100%; height: 100%; }
+  .pdf-page a { position: absolute; }
+  @media (max-width: 480px) { #kit { margin-inline: -10px; gap: 10px; } }
+</style>
 <script>
   import { getKit } from '../lib/worker';
   import { showOnly } from '../lib/show';
-  const FILE = 'Remote-Ready-Kit-2027.pdf';
-  const page = document.querySelector<HTMLElement>('#kit-download')!;
-  const button = document.querySelector<HTMLAnchorElement>('#open-kit')!;
+  const page = document.querySelector<HTMLElement>('#kit-page')!;
+  const holder = document.querySelector<HTMLElement>('#kit')!;
 
   async function load() {
     const token = new URLSearchParams(location.search).get('token');
     if (!token) return showOnly(page, 'bad-link');
     showOnly(page, 'loading');
+    // Fetch the kit and the reader at the same time, so it opens sooner.
+    const reader = import('../lib/reader').catch(() => null);
     const kit = await getKit(token);
     if (typeof kit === 'string') return showOnly(page, kit);
-    const address = URL.createObjectURL(kit);
-    button.href = address;
-    // Open the PDF in a new tab where the browser can show one. Otherwise save it.
-    if (navigator.pdfViewerEnabled) button.target = '_blank';
-    else button.download = FILE;
-    showOnly(page, 'ready');
-    const download = document.createElement('a');
-    download.href = address;
-    download.download = FILE;
-    download.click();
+    try {
+      await (await reader)!.showPdf(kit, holder);
+      showOnly(page, 'ready');
+    } catch (error) {
+      console.error(error);
+      holder.replaceChildren();
+      showOnly(page, 'failed');
+    }
   }
-  document.querySelector('#try-again')!.addEventListener('click', load);
+  // A fresh start is the only way a browser will fetch the reader again after it failed.
+  document.querySelector('#try-again')!.addEventListener('click', () => location.reload());
   load();
 </script>

@@ -13,12 +13,23 @@ const tools = (await getCollection('tools')).slice(0, 3);
 const popular = [['CRM', '/dictionary/crm'], ['SaaS', '/dictionary/saas'], ['API', '/dictionary/api'], ['Virtual assistant', '/roles/virtual-assistant/'], ['Invoice', '/dictionary/invoice']];
 ---
 <Base title="Bayzicks | Digital work, explained from the start" description="Remote jobs, online skills and digital businesses in plain English. Look up a word, read about a role, or follow a path.">
+  {/* The kit signup comes first: beside the headline on computers, right under it on phones. */}
   <section class="hero">
     <div class="wrap">
-      <h1>Digital work, explained from the start.</h1>
-      <p>Remote jobs, online skills and digital businesses in plain English. Look up a word, read about a role, or follow a path.</p>
-      <Search label="Search Bayzicks" placeholder="Search a word or role" />
-      <div class="pills popular"><span class="small">Popular:</span>{popular.map(([name, url]) => <a class="pill" href={url}>{name}</a>)}</div>
+      <div class="intro">
+        <h1>Digital work, explained from the start.</h1>
+        <p>Remote jobs, online skills and digital businesses in plain English. Look up a word, read about a role, or follow a path.</p>
+      </div>
+      <div class="card soft kit">
+        <p class="eyebrow green">Free guide</p>
+        <h2 class="card-title">Get the Remote-Ready Kit 2027</h2>
+        <p class="card-text">Remote careers, getting paid from abroad, and a 4-week start plan. Sent to your email.</p>
+        <KitSignup />
+      </div>
+      <div class="find">
+        <Search label="Search Bayzicks" placeholder="Search a word or role" />
+        <div class="pills popular"><span class="small">Popular:</span>{popular.map(([name, url]) => <a class="pill" href={url}>{name}</a>)}</div>
+      </div>
     </div>
   </section>
   <div class="wrap page sections">
@@ -26,17 +37,6 @@ const popular = [['CRM', '/dictionary/crm'], ['SaaS', '/dictionary/saas'], ['API
       <div class="heading-row"><h2>Libraries</h2><a class="strong-link" href="/libraries">All libraries</a></div>
       <LibraryCards />
     </section>
-    <div class="split">
-      <section>
-        <h2>Latest explainers</h2>
-        <GuideRows limit={5} />
-        <p style="margin-top: 20px"><a class="strong-link" href="/guides/">See all explainers</a></p>
-      </section>
-      <aside class="stack">
-        <TermOfDay />
-        <div class="card"><p class="eyebrow">Dictionary A to Z</p><Letters small /></div>
-      </aside>
-    </div>
     {/* Shows by itself once there are 3 tools in src/content/tools. */}
     {tools.length >= 3 && (
       <section>
@@ -49,28 +49,34 @@ const popular = [['CRM', '/dictionary/crm'], ['SaaS', '/dictionary/saas'], ['API
       <div class="heading-row"><h2>Explore remote roles</h2><a class="strong-link" href="/roles/">All roles</a></div>
       <RoleCards />
     </section>
-    <section class="last-row">
-      <div class="card soft">
-        <h2 class="card-title">The Remote-Ready Kit 2027</h2>
-        <p class="card-text">A free guide to remote careers, getting paid from abroad, and a 4-week start plan. Sent to your email.</p>
-        <KitSignup />
-      </div>
-      <div class="card">
-        <h2 class="card-title">Not sure where to start?</h2>
-        <p class="card-text">Answer a few questions and see which roles fit your skills and time.</p>
-        <p><a class="strong-link" href="/find-your-path">Find your path</a></p>
-      </div>
+    <section class="card">
+      <h2 class="card-title">Not sure where to start?</h2>
+      <p class="card-text">Answer a few questions and see which roles fit your skills and time.</p>
+      <p><a class="strong-link" href="/find-your-path">Find your path</a></p>
     </section>
+    <div class="split">
+      <section>
+        <h2>Latest explainers</h2>
+        <GuideRows limit={5} />
+        <p style="margin-top: 20px"><a class="strong-link" href="/guides/">See all explainers</a></p>
+      </section>
+      <aside class="stack">
+        <TermOfDay />
+        <div class="card"><p class="eyebrow">Dictionary A to Z</p><Letters small /></div>
+      </aside>
+    </div>
   </div>
 </Base>
 <style>
-  .hero { background: var(--card); border-bottom: 1px solid var(--line); text-align: center; padding-block: clamp(48px, 8vw, 72px) clamp(40px, 7vw, 64px); }
-  .hero .wrap { max-width: 820px; }
-  .hero h1 { font-size: clamp(36px, 7vw, 52px); margin-bottom: 16px; }
-  .hero p { font-size: clamp(17px, 2.5vw, 19px); color: var(--muted); margin-bottom: 28px; }
-  .hero :global(.search) { margin: 0 auto; }
-  .popular { justify-content: center; align-items: center; margin-top: 20px; }
-  .last-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
-  .last-row h2 { margin-bottom: 8px; }
-  @media (max-width: 800px) { .last-row { grid-template-columns: minmax(0, 1fr); } }
+  .hero { background: var(--card); border-bottom: 1px solid var(--line); padding-block: clamp(32px, 6vw, 64px); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); grid-template-rows: auto 1fr; gap: 28px 56px; }
+  .intro h1 { font-size: clamp(34px, 5vw, 52px); margin-bottom: 16px; }
+  .intro p { font-size: clamp(17px, 2.5vw, 19px); color: var(--muted); margin: 0; }
+  .kit { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+  .card-title { margin-bottom: 8px; }
+  .popular { align-items: center; margin-top: 20px; }
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 24px; }
+    .kit { grid-column: auto; grid-row: auto; }
+  }
 </style>
