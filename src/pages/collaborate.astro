@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { EMAIL } from '../lib/site';
+---
+<Base title="Collaborate" description="Work with Bayzicks.">
+  <div class="wrap page narrow prose">
+    <h1 style="margin-bottom: 20px">Collaborate</h1>
+    <p>Want to work with Bayzicks? Send an email and tell us:</p>
+    <ul><li>Who you are, with a link</li><li>What you have in mind</li><li>When you would like to do it</li></ul>
+    <p><a class="btn" style="text-decoration: none" href={`mailto:${EMAIL}?subject=Collaboration`}>Email {EMAIL}</a></p>
+  </div>
+</Base>

@@ -1,0 +1,14 @@
+---
+import { getGuides, guideUrl } from '../lib/content';
+interface Props { limit?: number }
+const guides = (await getGuides()).slice(0, Astro.props.limit);
+---
+<div class="rows">
+  {guides.map((g) => (
+    <a href={guideUrl(g)}>
+      <span class="row-tag">{g.data.category}</span>
+      <span class="row-title">{g.data.title}</span>
+      <span class="row-text">{g.data.summary}</span>
+    </a>
+  ))}
+</div>

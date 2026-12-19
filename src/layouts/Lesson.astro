@@ -1,0 +1,60 @@
+---
+// Role pages: the lesson menu on the left, the writing on the right.
+import Base from './Base.astro';
+import portfolio from '../data/portfolio.json';
+import { getLessons, lessonSlug, lessonUrl } from '../lib/content';
+interface Props { title: string; description: string; role: string; roleTitle: string; current?: string }
+const { title, description, role, roleTitle, current } = Astro.props;
+const lessons = await getLessons(role);
+// The matching role in the portfolio maker (src/data/portfolio.json).
+const makerRole = Object.entries(portfolio).find(([, r]) => 'lessons' in r && r.lessons === `/roles/${role}/`)?.[0] ?? 'va';
+---
+<Base title={title} description={description}>
+  <div class="wrap page lesson-page">
+    <details class="lesson-menu" open>
+      <summary><span class="eyebrow">Role</span><span class="card-title">{roleTitle}</span></summary>
+      <nav aria-label="Lessons">
+        <a href={`/roles/${role}/`} aria-current={!current ? 'page' : undefined}><span></span>About this role</a>
+        {lessons.map((l) => <a href={lessonUrl(l)} aria-current={lessonSlug(l) === current ? 'page' : undefined}><span>{l.data.lesson}</span>{l.data.title}</a>)}
+      </nav>
+    </details>
+    <article>
+      <slot />
+      {current?.endsWith('how-to-apply') && (
+        <aside class="card soft" style="margin-top: 32px">
+          <p class="question">Ready to write your CV?</p>
+          <p class="card-text">Fill in your details and save a simple one-column CV as a PDF.</p>
+          <p><a class="btn" href="/cv">Open the CV maker</a></p>
+        </aside>
+      )}
+      {current?.includes('portfolio') && (
+        <aside class="card soft" style="margin-top: 32px">
+          <p class="question">Ready to put your samples together?</p>
+          <p class="card-text">Fill in your details and save a one-page portfolio as a PDF.</p>
+          <p><a class="btn" href={`/portfolio?role=${makerRole}`}>Open the portfolio maker</a></p>
+        </aside>
+      )}
+    </article>
+  </div>
+</Base>
+<script>
+  // On phones the lesson menu starts closed so the lesson comes first.
+  if (window.matchMedia('(max-width: 900px)').matches) document.querySelector('.lesson-menu')!.removeAttribute('open');
+</script>
+<style>
+  .lesson-page { display: grid; grid-template-columns: 290px minmax(0, 780px); gap: 48px; align-items: start; }
+  .lesson-menu { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px 0; }
+  summary { display: block; position: relative; padding: 0 20px 12px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary .eyebrow { display: block; margin-bottom: 2px; }
+  nav a { display: flex; gap: 10px; padding: 11px 20px; color: var(--ink); font-size: 15px; line-height: 1.4; }
+  nav a span { min-width: 18px; color: var(--quiet); }
+  nav a[aria-current] { background: var(--green-soft); color: var(--green); font-weight: 600; }
+  @media (min-width: 901px) { .lesson-menu { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow: auto; } }
+  @media (max-width: 900px) {
+    .lesson-page { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .lesson-menu:not([open]) summary { padding-bottom: 0; }
+    summary::after { content: 'See lessons'; position: absolute; right: 20px; top: 50%; translate: 0 -50%; font-size: 14px; font-weight: 600; color: var(--green); }
+    [open] summary::after { content: 'Close'; }
+  }
+</style>

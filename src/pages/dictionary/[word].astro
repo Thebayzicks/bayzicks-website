@@ -1,0 +1,44 @@
+---
+// One template for every word. Astro makes a page for each file in src/content/dictionary.
+import Base from '../../layouts/Base.astro';
+import Question from '../../components/Question.astro';
+import ToolsBox from '../../components/ToolsBox.astro';
+import WordPills from '../../components/WordPills.astro';
+import { dressUp, getLessons, getRoles, getWords, linkWords, roleId } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const words = await getWords();
+  return words.map((word, i) => ({ params: { word: word.id }, props: { word, before: words[i - 1], after: words[i + 1] } }));
+}
+const { word, before, after } = Astro.props;
+const d = word.data;
+const roles = [];
+for (const role of await getRoles()) {
+  const names = (await getLessons(roleId(role))).flatMap((l) => l.data.words);
+  if ((await linkWords(names)).some((w) => w.url === `/dictionary/${word.id}`)) roles.push(role);
+}
+const letter = d.title[0].toUpperCase();
+---
+<Base title={`${d.title}: what it means`} description={d.oneLine}>
+  <div class="wrap page split">
+    <article>
+      <p class="crumbs"><a href="/dictionary/">Dictionary</a> / <a href={`/dictionary/#${letter}`}>{letter}</a> / {d.title}</p>
+      <p class="row-tag">{d.tags.join(' · ')}</p>
+      <h1>{d.title}</h1>
+      {d.note && <p class="lede">{d.note}</p>}
+      <div class="card one-line"><p class="eyebrow">In one line</p><p>{d.oneLine}</p></div>
+      <div class="prose" set:html={dressUp(word.rendered?.html)} />
+      {d.quickCheck && <section class="prose"><h2 style="margin-top: 36px">Quick check</h2><Question {...d.quickCheck} /></section>}
+      <nav class="pager" aria-label="Previous and next words">
+        {before && <a class="btn plain" href={`/dictionary/${before.id}`}>Previous: {before.data.title}</a>}
+        {after && <a class="btn dark" href={`/dictionary/${after.id}`}>Next: {after.data.title}</a>}
+      </nav>
+    </article>
+    <aside class="stack">
+      {d.related.length > 0 && <div class="card"><p class="eyebrow">Related words</p><WordPills words={d.related} /></div>}
+      {roles.length > 0 && <div class="card"><p class="eyebrow">Roles that use this word</p>{roles.map((r) => <p><a href={`/roles/${roleId(r)}/`}>{r.data.title}</a></p>)}</div>}
+      <ToolsBox word={word.id} />
+      {d.interview && <div class="card"><p class="eyebrow">Say it in an interview</p><p class="card-text">{d.interview}</p></div>}
+    </aside>
+  </div>
+</Base>

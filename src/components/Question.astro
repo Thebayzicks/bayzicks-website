@@ -1,0 +1,27 @@
+---
+// A question. With choices, people pick one. Without, they open the answer.
+interface Props { question: string; answer: string; choices?: string[] }
+const { question, answer, choices } = Astro.props;
+---
+<div class="card" data-question>
+  <p class="question">{question}</p>
+  {choices ? (
+    <div class="choices">{choices.map((c) => <button type="button" class="choice" data-right={c === answer ? '' : undefined}>{c}</button>)}</div>
+    <p class="form-note" role="status" hidden></p>
+  ) : (
+    <details class="reveal"><summary>Show the answer</summary><p>{answer}</p></details>
+  )}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-question]').forEach((box) => {
+    const note = box.querySelector<HTMLElement>('.form-note');
+    const choices = box.querySelectorAll<HTMLButtonElement>('.choice');
+    choices.forEach((c) => c.addEventListener('click', () => {
+      const right = 'right' in c.dataset;
+      choices.forEach((x) => x.classList.remove('right', 'wrong'));
+      c.classList.add(right ? 'right' : 'wrong');
+      note!.textContent = right ? 'Correct.' : 'Not quite. Try another answer.';
+      note!.hidden = false;
+    }));
+  });
+</script>

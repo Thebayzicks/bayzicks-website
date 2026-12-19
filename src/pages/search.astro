@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Search from '../components/Search.astro';
+---
+<Base title="Search" description="Search Bayzicks." hideFromGoogle>
+  <div class="wrap page narrow">
+    <h1 style="margin-bottom: 20px">Search</h1>
+    <Search label="Search Bayzicks" placeholder="Search a word or role" />
+    <p id="count" role="status" class="small" style="margin: 24px 0 0"></p>
+    <div id="results" class="rows"></div>
+    <p style="margin-top: 24px">Or browse the <a href="/dictionary/">dictionary</a> and the <a href="/roles/">roles</a>.</p>
+  </div>
+</Base>
+<script>
+  interface Item { kind: string; title: string; text: string; more: string; url: string }
+  const input = document.querySelector<HTMLInputElement>('#q')!;
+  const count = document.querySelector('#count')!;
+  const results = document.querySelector('#results')!;
+  input.value = new URLSearchParams(location.search).get('q') ?? '';
+  let items: Item[] = [];
+  const score = (item: Item, words: string[]) => {
+    const title = item.title.toLowerCase();
+    const all = `${title} ${item.text} ${item.more} ${item.kind}`.toLowerCase();
+    if (!words.every((w) => all.includes(w))) return 0;
+    const full = words.join(' ');
+    return 1 + (title === full ? 100 : 0) + (title.startsWith(full) ? 20 : 0) + words.filter((w) => title.includes(w)).length * 5 + (/lesson/.test(item.kind) ? 0 : 2);
+  };
+  function show(text: string) {
+    const words = text.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    results.replaceChildren();
+    if (!words.length) { count.textContent = ''; return; }
+    const found = items.map((item) => ({ item, s: score(item, words) })).filter((x) => x.s).sort((a, b) => b.s - a.s);
+    count.textContent = found.length ? `${found.length} result${found.length === 1 ? '' : 's'}` : `Nothing found for “${text}”. Try a shorter word.`;
+    for (const { item } of found) {
+      const a = document.createElement('a');
+      a.href = item.url;
+      for (const [cls, value] of [['row-tag', item.kind], ['row-title', item.title], ['row-text', item.text]]) {
+        const span = document.createElement('span');
+        span.className = cls;
+        span.textContent = value;
+        a.append(span);
+      }
+      results.append(a);
+    }
+  }
+  fetch('/search.json').then((r) => r.json()).then((data) => { items = data; show(input.value); }).catch(() => { count.textContent = 'Search is not working right now. Please refresh the page.'; });
+  input.addEventListener('input', () => show(input.value));
+</script>

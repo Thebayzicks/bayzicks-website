@@ -1,0 +1,13 @@
+---
+import { getLessons, getRoles, roleId } from '../lib/content';
+const roles = await Promise.all((await getRoles()).map(async (r) => ({ r, n: (await getLessons(roleId(r))).length })));
+---
+<div class="grid">
+  {roles.map(({ r, n }) => (
+    <a class="card" href={`/roles/${roleId(r)}/`}>
+      <span class="row-tag">{r.data.group} · {n} lessons</span>
+      <span class="card-title">{r.data.title}</span>
+      <span class="card-text">{r.data.summary}</span>
+    </a>
+  ))}
+</div>

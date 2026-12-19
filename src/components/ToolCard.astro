@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+interface Props { tool: CollectionEntry<'tools'> }
+const { tool } = Astro.props;
+const { Content } = await render(tool);
+---
+<div class="card">
+  <p class="row-tag">{[tool.data.freePlan && 'Free plan', tool.data.affiliate && 'Affiliate link'].filter(Boolean).join(' · ')}</p>
+  <h3>{tool.data.name}</h3>
+  {tool.data.bestFor && <p class="small">Best for: {tool.data.bestFor}</p>}
+  <div class="card-text"><Content /></div>
+  <a class="strong-link" href={`/go/${tool.id}`} rel={tool.data.affiliate ? 'sponsored nofollow' : undefined} target="_blank">See the tool</a>
+</div>

@@ -1,0 +1,54 @@
+{
+  "va": {
+    "name": "Virtual Assistant", "lessons": "/roles/virtual-assistant/",
+    "headline": "Virtual Assistant",
+    "about": "I help [who you help] with inboxes, calendars and daily admin. I am good at [one strength], for example [something you did that shows it].",
+    "skills": "Inbox management, Calendar management, Research, Writing SOPs",
+    "tools": "Gmail, Google Calendar, Google Docs",
+    "samples": [
+      ["Weekly plan for a client (sample)", "Planned a made-up client’s week, with meetings, deadlines and focus time."],
+      ["SOP for a common task (sample)", "Wrote step-by-step instructions for [the task]."],
+      ["Inbox system (sample)", "Set up labels and saved replies to keep an inbox in order."],
+      ["Research summary (sample)", "Compared 3 [tools or suppliers] on one page."],
+      ["Video walkthrough (sample)", "A 2-minute video that explains [one of the samples above]."]
+    ]
+  },
+  "support": {
+    "name": "Customer Support Rep", "lessons": "/roles/customer-support-rep/",
+    "headline": "Customer Support Representative",
+    "about": "I help customers solve problems by email and chat. I am good at [one strength], for example [something you did that shows it].",
+    "skills": "Email support, Clear writing, Handling complaints, Escalation",
+    "tools": "Gmail, Google Docs",
+    "samples": [
+      ["5 ticket replies (sample)", "Answered 5 tickets for a made-up skincare subscription, in order of priority."],
+      ["Escalation note (sample)", "Wrote a note that passes an urgent complaint to the right team."],
+      ["Help-centre article (sample)", "Wrote a short article that answers a common customer question."],
+      ["Reply to a hard customer (sample)", "Replied to an upset customer calmly, with a clear next step."]
+    ]
+  },
+  "sales": {
+    "name": "Appointment Setter", "lessons": "/roles/appointment-setter/",
+    "headline": "Appointment Setter",
+    "about": "I help [who you help] turn new leads into booked calls. I am good at [one strength], for example [something you did that shows it].",
+    "skills": "Qualifying leads, Writing messages, Follow-up, Reporting",
+    "tools": "Google Sheets, Google Calendar",
+    "samples": [
+      ["Messages for 4 types of lead (sample)", "Wrote a first message to 4 different leads for a made-up business coach."],
+      ["Qualifying questions (sample)", "Wrote the questions I would ask before booking a call."],
+      ["Follow-up plan (sample)", "Wrote a 4-step follow-up plan for a lead who asked about price."],
+      ["End-of-day report (sample)", "Reported leads contacted, calls booked and follow-ups due."]
+    ]
+  },
+  "social": {
+    "name": "Social Media Manager",
+    "headline": "Social Media Manager",
+    "about": "I help [who you help] plan and write social media posts. I am good at [one strength], for example [something you did that shows it].",
+    "skills": "Content planning, Writing captions, Simple design",
+    "tools": "Canva, Instagram",
+    "samples": [
+      ["Content calendar (sample)", "Planned [number] weeks of posts for a made-up [type of business]."],
+      ["5 posts with captions (sample)", "Designed 5 posts and wrote the captions."],
+      ["Page review (sample)", "Reviewed a public [type of business] page and suggested 3 improvements."]
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+---
+// A search box. It opens the search page with what the person typed.
+interface Props { label: string; placeholder: string; value?: string }
+const { label, placeholder } = Astro.props;
+---
+<form class="search" action="/search" method="get" role="search">
+  <label class="hidden-label" for="q">{label}</label>
+  <input id="q" name="q" type="search" placeholder={placeholder} autocomplete="off" />
+  <button class="btn dark" type="submit">Search</button>
+</form>

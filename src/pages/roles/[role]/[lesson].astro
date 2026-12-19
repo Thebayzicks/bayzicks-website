@@ -1,0 +1,42 @@
+---
+// One template for every lesson.
+import Lesson from '../../../layouts/Lesson.astro';
+import Question from '../../../components/Question.astro';
+import WordPills from '../../../components/WordPills.astro';
+import { render } from 'astro:content';
+import { dressUp, getLessons, getRoles, lessonSlug, lessonUrl, roleId } from '../../../lib/content';
+export async function getStaticPaths() {
+  const pages = [];
+  for (const role of await getRoles()) {
+    const all = await getLessons(roleId(role));
+    all.forEach((lesson, i) => pages.push({
+      params: { role: roleId(role), lesson: lessonSlug(lesson) },
+      props: { role, lesson, before: all[i - 1], after: all[i + 1], total: all.length },
+    }));
+  }
+  return pages;
+}
+const { role, lesson, before, after, total } = Astro.props;
+const id = roleId(role);
+const d = lesson.data;
+const { headings } = await render(lesson);
+const parts = headings.filter((h) => h.depth === 2);
+---
+<Lesson title={`${d.title}: ${role.data.title} lesson ${d.lesson}`} description={`Lesson ${d.lesson} of ${total} in the free ${role.data.title} path: ${d.title}.`} role={id} roleTitle={role.data.title} current={lessonSlug(lesson)}>
+  <p class="crumbs"><a href="/roles/">Roles</a> / <a href={`/roles/${id}/`}>{role.data.title}</a> / {d.title}</p>
+  <p class="row-tag">Lesson {d.lesson} of {total}</p>
+  <h1>{d.title}</h1>
+  {parts.length > 2 && (
+    <nav class="card" style="margin: 24px 0 32px" aria-label="In this lesson">
+      <p class="question">In this lesson</p>
+      <ul style="margin: 0; padding-left: 20px; line-height: 1.9">{parts.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+    </nav>
+  )}
+  {d.quiz && <div class="questions" style="margin-top: 28px">{d.quiz.map((q, i) => <Question question={`${i + 1}. ${q.question}`} answer={q.answer} />)}</div>}
+  <div class="prose" style="margin-top: 28px" set:html={dressUp(lesson.rendered?.html)} />
+  {d.words.length > 0 && <div class="card" style="margin-top: 32px"><p class="question">Words in this lesson</p><WordPills words={d.words} /></div>}
+  <nav class="pager" aria-label="Previous and next lessons">
+    {before ? <a class="btn plain" href={lessonUrl(before)}>Previous: {before.data.title}</a> : <a class="btn plain" href={`/roles/${id}/`}>Previous: About this role</a>}
+    {after ? <a class="btn dark" href={lessonUrl(after)}>Next: {after.data.title}</a> : <a class="btn dark" href={`/roles/${id}/`}>Next: Where this role can lead</a>}
+  </nav>
+</Lesson>

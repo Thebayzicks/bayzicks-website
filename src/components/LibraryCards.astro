@@ -1,0 +1,16 @@
+---
+import libraries from '../data/libraries.json';
+---
+<div class="grid">
+  {libraries.map((l) => {
+    const Tag = l.open ? 'a' : 'div';
+    return (
+      <Tag class="card stack" style="gap: 8px" href={l.open ? '/libraries#remote-work' : undefined}>
+        <span class:list={['eyebrow', { green: l.open }]} style="margin: 0">{l.open ? 'Open now' : 'Coming soon'}</span>
+        <span class="card-title">{l.name}</span>
+        <span class="card-text">{l.text}</span>
+        <span class="small">{l.topics}</span>
+      </Tag>
+    );
+  })}
+</div>

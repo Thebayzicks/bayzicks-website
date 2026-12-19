@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import LibraryCards from '../components/LibraryCards.astro';
+import RoleCards from '../components/RoleCards.astro';
+import { getWords } from '../lib/content';
+const words = await getWords();
+const groups = [...new Set(words.map((w) => w.data.group))].sort();
+---
+<Base title="Libraries" description="Everything on Bayzicks, grouped by topic.">
+  <section class="band"><div class="wrap"><h1>Libraries</h1><p class="lede">Everything on Bayzicks, grouped by topic.</p></div></section>
+  <div class="wrap page sections">
+    <LibraryCards />
+    <section id="remote-work">
+      <h2>Remote Work</h2>
+      <h3 style="margin: 24px 0 16px">Roles</h3>
+      <RoleCards />
+      <h3 style="margin: 40px 0 16px">Words by topic</h3>
+      <div class="grid">
+        {groups.map((g) => (
+          <div class="card">
+            <p class="question">{g}</p>
+            <div class="pills">{words.filter((w) => w.data.group === g).map((w) => <a class="pill" href={`/dictionary/${w.id}`}>{w.data.title}</a>)}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>

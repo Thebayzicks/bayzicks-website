@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { dressUp, getGuides } from '../../lib/content';
+export async function getStaticPaths() {
+  return (await getGuides()).filter((g) => !g.data.link).map((guide) => ({ params: { guide: guide.id }, props: { guide } }));
+}
+const { guide } = Astro.props;
+---
+<Base title={guide.data.title} description={guide.data.summary}>
+  <article class="wrap page narrow">
+    <p class="crumbs"><a href="/guides/">Guides</a> / {guide.data.title}</p>
+    <p class="row-tag">{guide.data.category}</p>
+    <h1>{guide.data.title}</h1>
+    <p class="lede" style="margin: 16px 0 32px">{guide.data.summary}</p>
+    <div class="prose" set:html={dressUp(guide.rendered?.html)} />
+  </article>
+</Base>

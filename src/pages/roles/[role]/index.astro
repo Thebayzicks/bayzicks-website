@@ -1,0 +1,19 @@
+---
+import Lesson from '../../../layouts/Lesson.astro';
+import ToolsBox from '../../../components/ToolsBox.astro';
+import { dressUp, getLessons, getRoles, lessonUrl, roleId } from '../../../lib/content';
+export async function getStaticPaths() {
+  return (await getRoles()).map((role) => ({ params: { role: roleId(role) }, props: { role } }));
+}
+const { role } = Astro.props;
+const id = roleId(role);
+const lessons = await getLessons(id);
+---
+<Lesson title={role.data.title} description={role.data.summary} role={id} roleTitle={role.data.title}>
+  <p class="crumbs"><a href="/roles/">Roles</a> / {role.data.group} / {role.data.title}</p>
+  <h1>{role.data.title}</h1>
+  <p class="lede" style="margin: 16px 0 24px">{role.data.summary}</p>
+  <p><a class="btn" href={lessonUrl(lessons[0])}>Start lesson 1</a></p>
+  <section class="prose" style="margin-top: 40px"><h2>Where this role can lead</h2><div set:html={dressUp(role.rendered?.html)} /></section>
+  <ToolsBox role={id} />
+</Lesson>

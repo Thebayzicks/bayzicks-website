@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import Letters from '../../components/Letters.astro';
+import Search from '../../components/Search.astro';
+import TermOfDay from '../../components/TermOfDay.astro';
+import { ALPHABET, getWords } from '../../lib/content';
+import { EMAIL } from '../../lib/site';
+const words = await getWords();
+const groups = ALPHABET.map((l) => ({ l, words: words.filter((w) => w.data.title[0].toUpperCase() === l) })).filter((g) => g.words.length);
+---
+<Base title="Dictionary" description="Plain-English meanings of the words you hear in remote work, online jobs and digital business.">
+  <section class="band"><div class="wrap">
+    <h1>Dictionary</h1>
+    <p class="lede">Plain-English meanings of the words you hear in remote work, online jobs and digital business.</p>
+    <Search label="Search the dictionary" placeholder="Search a word, like KPI or invoice" />
+    <div style="margin-top: 28px"><Letters /></div>
+  </div></section>
+  <div class="wrap page split">
+    <div class="sections" style="gap: 40px">
+      {groups.map((g) => (
+        <section id={g.l}>
+          <h2>{g.l}</h2>
+          <div class="rows">
+            {g.words.map((w) => (
+              <a href={`/dictionary/${w.id}`}>
+                <span class="row-title">{w.data.title}</span>
+                <span class="row-tag">{w.data.group}</span>
+                <span class="row-text">{w.data.oneLine}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+    <aside class="stack">
+      <TermOfDay />
+      <div class="card soft">
+        <h3>Can’t find a word?</h3>
+        <p class="card-text">Send it to us and we will add a plain-English meaning.</p>
+        <p><a class="strong-link" href={`mailto:${EMAIL}?subject=Suggest%20a%20word`}>Suggest a word</a></p>
+      </div>
+    </aside>
+  </div>
+</Base>

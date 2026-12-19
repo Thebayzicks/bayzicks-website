@@ -1,0 +1,92 @@
+---
+import Maker from '../layouts/Maker.astro';
+---
+<Maker
+  title="CV maker"
+  description="Make a simple one-column CV that hiring software can read, and save it as a PDF. Free, with no sign-up."
+  lede="Make a simple CV that hiring software (ATS) can read, and save it as a PDF. It’s free, and you don’t need to sign up."
+  resultTitle="Your CV"
+  restart="Start my CV again"
+>
+  <p slot="intro">Have the job ad open while you fill this in. Use its words where they are true for you. <a href="/dictionary/ats">What is an ATS?</a></p>
+  <fieldset class="card">
+    <legend>1. Your details</legend>
+    <label>Full name<input class="field" name="main.name" autocomplete="name" /></label>
+    <label>City and country<input class="field" name="main.location" placeholder="Lagos, Nigeria" /></label>
+    <label>Phone number<input class="field" name="main.phone" type="tel" autocomplete="tel" placeholder="+234 ..." /></label>
+    <label>Email<input class="field" name="main.email" type="email" autocomplete="email" /></label>
+    <label>LinkedIn link<input class="field" name="main.linkedin" inputmode="url" placeholder="linkedin.com/in/yourname" /></label>
+    <label>Portfolio link (optional)<input class="field" name="main.portfolio" inputmode="url" placeholder="drive.google.com/..." /></label>
+    <p class="small">No portfolio yet? <a href="/portfolio">Make one</a>. You don’t need your photo, age, religion or marital status on a CV for remote jobs.</p>
+  </fieldset>
+  <fieldset class="card">
+    <legend>2. Summary</legend>
+    <p class="small">Use the exact job title from the ad. Replace the words in [brackets] with your own.</p>
+    <label>Summary<textarea class="field" name="main.summary" rows="5"></textarea></label>
+  </fieldset>
+  <fieldset class="card">
+    <legend>3. Skills</legend>
+    <p class="small">Put a comma between each one. Only add what you can really do.</p>
+    <label>Skills<textarea class="field" name="main.skills" rows="3" placeholder="Calendar management, Customer support, Data entry"></textarea></label>
+    <label>Tools you have used<textarea class="field" name="main.tools" rows="2" placeholder="Gmail, Google Calendar, Trello"></textarea></label>
+  </fieldset>
+  <fieldset class="card">
+    <legend>4. Experience</legend>
+    <p class="small">Start with your newest job. Shop work, volunteering and helping in a family business all count. No job yet? Leave this empty and use Projects.</p>
+    {[0, 1, 2, 3].map((i) => (
+      <details open={i === 0}>
+        <summary>Job {i + 1}</summary>
+        <label>Job title<input class="field" name={`job.${i}.title`} /></label>
+        <label>Company or business<input class="field" name={`job.${i}.company`} /></label>
+        <label>Dates<input class="field" name={`job.${i}.dates`} placeholder="Jan 2025 to Present" /></label>
+        <label>What you did (one point on each line)<textarea class="field" name={`job.${i}.did`} rows="4" placeholder="Answered 20 customer messages a day on WhatsApp"></textarea></label>
+      </details>
+    ))}
+    <p class="small">Add a real number where you can, like how many customers or how many days.</p>
+  </fieldset>
+  <fieldset class="card">
+    <legend>5. Projects (optional)</legend>
+    <p class="small">Practice work from the <a href="/roles/">free lessons</a> can go here. Say that it is a sample.</p>
+    {[0, 1, 2].map((i) => (
+      <details open={i === 0}>
+        <summary>Project {i + 1}</summary>
+        <label>Name<input class="field" name={`project.${i}.title`} placeholder="SOP for refunds (sample)" /></label>
+        <label>What you did<textarea class="field" name={`project.${i}.desc`} rows="3"></textarea></label>
+        <label>Link<input class="field" name={`project.${i}.link`} inputmode="url" /></label>
+      </details>
+    ))}
+  </fieldset>
+  <fieldset class="card">
+    <legend>6. Education</legend>
+    {[0, 1].map((i) => (
+      <details open={i === 0}>
+        <summary>School {i + 1}</summary>
+        <label>Course or certificate<input class="field" name={`school.${i}.title`} placeholder="BSc Biology" /></label>
+        <label>School<input class="field" name={`school.${i}.school`} /></label>
+        <label>Year<input class="field" name={`school.${i}.year`} /></label>
+      </details>
+    ))}
+    <label>Certifications (optional, one on each line)<textarea class="field" name="main.certs" rows="2"></textarea></label>
+  </fieldset>
+  <div slot="after" class="no-print wrap" style="padding-bottom: 72px">
+    <div class="card">
+      <h2 class="card-title">Check your CV before you send it</h2>
+      <p class="card-text">Open the PDF, copy all the text, and paste it into a plain note. If it reads well from top to bottom, software can read it too. Every company sets up its software differently, so no CV can promise to pass. If the form asks for Word, send Word.</p>
+    </div>
+  </div>
+</Maker>
+<script>import '../lib/cv';</script>
+<style is:global>
+  /* The CV people download */
+  .sheet { background: #fff; border: 1px solid var(--line); padding: clamp(20px, 4vw, 36px); font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.45; color: #111; font-variant-ligatures: none; }
+  .sheet p { margin: 0 0 3px; white-space: pre-line; }
+  .sheet .cv-name { font-size: 26px; font-weight: 700; line-height: 1.2; }
+  .sheet h3 { margin: 18px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #999; font-family: inherit; font-size: 17px; break-after: avoid; }
+  .sheet h4 { margin: 0; font-size: 15px; break-after: avoid; }
+  .sheet a { color: #111; }
+  .sheet ul { margin: 4px 0 0; padding: 0; list-style: none; }
+  .sheet .cv-item { margin-bottom: 12px; }
+  .sheet li { break-inside: avoid; margin-bottom: 4px; padding-left: 14px; text-indent: -14px; }
+  .sheet li::before { content: '• '; } /* a typed bullet, so software reads each point separately */
+  @media print { .maker .sheet { border: 0; padding: 0; } }
+</style>

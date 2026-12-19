@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { EMAIL, INSTAGRAM } from '../lib/site';
+---
+<Base title="Contact" description="How to reach Bayzicks.">
+  <div class="wrap page narrow prose">
+    <h1 style="margin-bottom: 20px">Contact</h1>
+    <p>Have a question, found a mistake, or want a word added to the dictionary?</p>
+    <ul><li>Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></li><li>Instagram: <a href={INSTAGRAM}>@bayzicks</a></li></ul>
+    <p>To book a paid session, go to <a href="/get-help">Get help</a>.</p>
+  </div>
+</Base>

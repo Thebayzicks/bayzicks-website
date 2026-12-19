@@ -1,0 +1,8 @@
+---
+import { linkWords } from '../lib/content';
+interface Props { words: string[] }
+const words = await linkWords(Astro.props.words);
+---
+<div class="pills">
+  {words.map((w) => w.url ? <a class="pill" href={w.url}>{w.name}</a> : <span class="pill">{w.name}</span>)}
+</div>

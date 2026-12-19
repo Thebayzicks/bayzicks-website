@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Search from '../components/Search.astro';
+---
+<Base title="Page not found" description="This page does not exist." hideFromGoogle>
+  <div class="wrap page narrow stack">
+    <h1>We can’t find that page</h1>
+    <p class="lede">It may have moved when we rebuilt the site. Try a search:</p>
+    <Search label="Search Bayzicks" placeholder="Search a word or role" />
+    <div class="card soft"><h2 class="card-title">Looking for the Remote-Ready Kit?</h2><p class="card-text">We send it by email, for free.</p><p><a class="btn" href="/kit.html">Get the free kit</a></p></div>
+  </div>
+</Base>

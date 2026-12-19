@@ -1,0 +1,43 @@
+---
+// The Remote-Ready Kit signup. It sends the email to your Cloudflare Worker,
+// which saves the person in Brevo and emails them the kit.
+// The kit itself is never linked on the site.
+---
+<form class="kit-signup" novalidate>
+  <div class="signup-row">
+    <label class="hidden-label" for="kit-email">Email address</label>
+    <input class="field" id="kit-email" name="email" type="email" placeholder="Your email" autocomplete="email" required />
+    <button class="btn" type="submit">Send me the kit</button>
+  </div>
+  <input class="trap" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <label class="consent"><input type="checkbox" name="consent" /><span>I agree to get the kit and Bayzicks emails. I can unsubscribe at any time. <a href="/privacy">Privacy</a></span></label>
+  <p class="form-note" role="status" hidden></p>
+</form>
+<script>
+  import { signUpForKit } from '../lib/worker';
+  document.querySelectorAll<HTMLFormElement>('.kit-signup').forEach((form) => {
+    const note = form.querySelector<HTMLElement>('.form-note')!;
+    const button = form.querySelector('button')!;
+    const email = form.querySelector<HTMLInputElement>('[name=email]')!;
+    const say = (text: string, error = false) => {
+      note.textContent = text;
+      note.classList.toggle('error', error);
+      note.hidden = false;
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      if (!email.value.trim() || !email.checkValidity()) { email.focus(); return say('Please type a valid email address.', true); }
+      if (!data.get('consent')) return say('Please tick the box so we can email you the kit.', true);
+      button.disabled = true;
+      button.textContent = 'Sending...';
+      const ok = await signUpForKit(email.value.trim(), String(data.get('company_website') ?? ''));
+      button.disabled = false;
+      button.textContent = 'Send me the kit';
+      if (ok) {
+        form.reset();
+        say('Check your email. Your Remote-Ready Kit is on its way. If you don’t see it in a few minutes, look in spam or promotions.');
+      } else say('We could not send your kit just now. Please check your internet and try again.', true);
+    });
+  });
+</script>

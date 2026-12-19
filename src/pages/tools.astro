@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import ToolCard from '../components/ToolCard.astro';
+import { getCollection } from 'astro:content';
+const tools = await getCollection('tools');
+const groups = [...new Set(tools.map((t) => t.data.category))].sort();
+---
+<Base title="Recommended tools" description="Tools we think are useful when you learn and work online.">
+  <section class="band"><div class="wrap"><h1>Recommended tools</h1>
+    <p class="lede">Tools we think are useful when you learn and work online.</p>
+    <p class="small">Some links are affiliate links. We may earn a commission at no extra cost to you. Those tools are marked “Affiliate link”.</p>
+  </div></section>
+  <div class="wrap page sections">
+    {groups.map((g) => <section><h2 style="margin-bottom: 20px">{g}</h2><div class="grid">{tools.filter((t) => t.data.category === g).map((tool) => <ToolCard tool={tool} />)}</div></section>)}
+  </div>
+</Base>

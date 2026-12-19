@@ -1,0 +1,64 @@
+// The rules for your writing. If a file is missing something, the build stops
+// and tells you which file to fix.
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const question = z.object({ question: z.string(), answer: z.string() });
+
+const dictionary = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/dictionary' }),
+  schema: z.object({
+    title: z.string(),
+    note: z.string().optional(), // "Short for ..." or "Also called ..."
+    group: z.string(),
+    tags: z.array(z.string()),
+    oneLine: z.string(),
+    related: z.array(z.string()).default([]),
+    quickCheck: question.extend({ choices: z.array(z.string()).optional() }).optional(),
+    interview: z.string().optional(), // "Say it in an interview"
+  }),
+});
+
+// Each role folder has one role.md (about the role) and numbered lesson files.
+const roles = defineCollection({
+  loader: glob({ pattern: '*/role.md', base: './src/content/roles' }),
+  schema: z.object({ title: z.string(), group: z.string(), order: z.number(), summary: z.string() }),
+});
+
+const lessons = defineCollection({
+  loader: glob({ pattern: '*/[0-9]*.md', base: './src/content/roles' }),
+  schema: z.object({
+    title: z.string(),
+    lesson: z.number(),
+    words: z.array(z.string()).default([]),
+    quiz: z.array(question).optional(),
+  }),
+});
+
+const guides = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/guides' }),
+  schema: z.object({
+    title: z.string(),
+    category: z.string(),
+    summary: z.string(),
+    date: z.coerce.date(),
+    link: z.string().optional(), // send readers to a page that already exists
+  }),
+});
+
+const tools = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/tools' }),
+  schema: z.object({
+    name: z.string(),
+    category: z.string(),
+    url: z.string(),
+    affiliate: z.boolean().default(false),
+    freePlan: z.boolean().default(false),
+    bestFor: z.string().optional(),
+    words: z.array(z.string()).default([]), // dictionary file names, like crm
+    roles: z.array(z.string()).default([]), // role folder names
+  }),
+});
+
+export const collections = { dictionary, roles, lessons, guides, tools };

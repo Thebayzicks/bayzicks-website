@@ -1,0 +1,97 @@
+---
+import Maker from '../layouts/Maker.astro';
+import roles from '../data/portfolio.json';
+const colours = [['Green', '#0b6b4f'], ['Navy', '#1f3a68'], ['Plum', '#64305f'], ['Rust', '#96401f'], ['Black', '#15171c']];
+const slots = [0, 1, 2, 3, 4];
+---
+<Maker
+  title="Portfolio maker"
+  description="Fill in your details and save a one-page portfolio as a PDF. Free, with no sign-up."
+  lede="Choose a role, fill in your details, and save your portfolio as a PDF. It’s free, and you don’t need to sign up."
+  resultTitle="Your portfolio"
+  restart="Start this role again"
+>
+  <p slot="intro">A portfolio is not a CV. Send it together with your CV. <a href="/cv">Make a CV</a></p>
+  <fieldset class="card">
+    <legend>1. Choose your role</legend>
+    <div class="options">{Object.entries(roles).map(([id, r]) => <label><input type="radio" name="role" value={id} /><span>{r.name}</span></label>)}</div>
+    <p class="small" id="lessons-hint" style="margin-top: 14px">The free lessons show you how to make these samples. <a href="/roles/">See the lessons</a></p>
+  </fieldset>
+  <fieldset class="card">
+    <legend>2. About you</legend>
+    <label>Full name<input class="field" name="person.name" autocomplete="name" /></label>
+    <label>The job you want<input class="field" name="work.headline" /></label>
+    <label>Where you are, and your time zone<input class="field" name="person.location" placeholder="Lagos, Nigeria (GMT+1)" /></label>
+    <label>About you<textarea class="field" name="work.about" rows="5"></textarea></label>
+    <p class="small">Replace the words in [brackets] with your own.</p>
+    <label>Photo (optional)<input class="field" type="file" id="photo" accept="image/*" /></label>
+    <p class="form-note error" id="photo-note" role="alert" hidden>We couldn’t open that photo. Please try a JPG or PNG.</p>
+    <button class="btn plain" type="button" id="remove-photo" hidden>Remove photo</button>
+  </fieldset>
+  <fieldset class="card">
+    <legend>3. Your work samples</legend>
+    <p class="small">These are ideas. Only keep the ones you have really made, and clear the rest. Keep the word “sample” on practice work.</p>
+    {slots.map((i) => (
+      <details open={i === 0}>
+        <summary>Sample {i + 1}</summary>
+        <label>Title<input class="field" name={`work.${i}.title`} /></label>
+        <label>What you did<textarea class="field" name={`work.${i}.desc`} rows="3"></textarea></label>
+        <label>Link to the work<input class="field" name={`work.${i}.link`} inputmode="url" placeholder="drive.google.com/..." /></label>
+        <label>Result (only if it was real work)<input class="field" name={`work.${i}.result`} /></label>
+      </details>
+    ))}
+    <p class="small">Set each link to “anyone with the link can view.”</p>
+  </fieldset>
+  <fieldset class="card">
+    <legend>4. Skills and tools</legend>
+    <p class="small">Put a comma between each one. Remove anything you can’t do yet.</p>
+    <label>Skills<textarea class="field" name="work.skills" rows="3"></textarea></label>
+    <label>Tools you have used<textarea class="field" name="work.tools" rows="2"></textarea></label>
+    <label>Certificates (optional, one on each line)<textarea class="field" name="work.certs" rows="2"></textarea></label>
+  </fieldset>
+  <fieldset class="card">
+    <legend>5. What people say (optional)</legend>
+    <p class="small">Only use real words from someone you worked with. Ask them first.</p>
+    <label>Their words<textarea class="field" name="work.quote" rows="3"></textarea></label>
+    <label>Their name and business<input class="field" name="work.quoteBy" /></label>
+  </fieldset>
+  <fieldset class="card">
+    <legend>6. How to reach you</legend>
+    <label>Email<input class="field" name="person.email" type="email" autocomplete="email" /></label>
+    <label>LinkedIn link<input class="field" name="person.linkedin" inputmode="url" placeholder="linkedin.com/in/yourname" /></label>
+    <label>WhatsApp number (optional)<input class="field" name="person.phone" type="tel" autocomplete="tel" /></label>
+  </fieldset>
+  <fieldset class="card">
+    <legend>7. Colour</legend>
+    <div class="colours">{colours.map(([name, value]) => <label><input type="radio" name="person.accent" value={value} /><i style={`background: ${value}`}></i>{name}</label>)}</div>
+  </fieldset>
+</Maker>
+<script>import '../lib/portfolio';</script>
+<style>
+  .options { display: grid; gap: 8px; }
+  .options label { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 6px; cursor: pointer; }
+  .options label:has(:checked) { border-color: var(--green); background: var(--green-soft); font-weight: 600; }
+  .options input, .colours input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--green); }
+  .colours { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .colours label { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+  .colours i { width: 20px; height: 20px; border-radius: 50%; }
+  #remove-photo { margin-top: 12px; }
+</style>
+<style is:global>
+  /* The portfolio people download */
+  .sheet { background: #fff; border: 1px solid var(--line); border-top: 8px solid var(--accent, #0b6b4f); padding: clamp(20px, 4vw, 36px); font-size: 15px; line-height: 1.5; color: #2a2d34; }
+  .sheet p { margin: 0 0 4px; white-space: pre-line; }
+  .sheet header { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+  .sheet header > div { flex: 1 1 200px; min-width: 0; }
+  .sheet img { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; }
+  .sheet .sheet-name { font-family: var(--serif); font-size: 32px; font-weight: 700; line-height: 1.15; color: var(--ink); }
+  .sheet .sheet-job { font-size: 17px; font-weight: 600; color: var(--accent); }
+  .sheet h3 { margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); font-size: 18px; color: var(--accent); break-after: avoid; }
+  .sheet h4 { margin: 0 0 2px; font-size: 15px; }
+  .sheet a { color: var(--accent); text-decoration: underline; }
+  .sheet ul { margin: 0; padding-left: 20px; }
+  .sheet blockquote { margin: 0 0 4px; font-family: var(--serif); font-size: 17px; }
+  .sheet .sheet-sample { margin-bottom: 12px; break-inside: avoid; }
+  .sheet .sheet-result { font-weight: 600; }
+  @media print { .maker .sheet { border: 0; border-top: 8px solid var(--accent); padding: 18px 0 0; } }
+</style>

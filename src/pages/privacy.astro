@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { EMAIL } from '../lib/site';
+---
+<Base title="Privacy" description="What Bayzicks collects, why, and how to have it removed.">
+  <div class="wrap page narrow prose">
+    <h1 style="margin-bottom: 20px">Privacy</h1>
+    <p>You can read everything on this site without giving us any details.</p>
+    <h2>What we collect</h2>
+    <ul>
+      <li><strong>If you ask for the free kit:</strong> your email address.</li>
+      <li><strong>If you use Find your path:</strong> your email address, your first name if you give it, your answers and the matches we showed you.</li>
+      <li><strong>If you email us:</strong> your message and email address.</li>
+    </ul>
+    <p>What you type in the <a href="/portfolio">portfolio maker</a> and the <a href="/cv">CV maker</a> stays in your own browser. It is not sent to us.</p>
+    <h2>What we use it for</h2>
+    <p>To send you the kit, to send you Bayzicks emails you agreed to, and to understand what help you need. Your quiz answers are also emailed to us, so we can help you further.</p>
+    <h2>Who handles it for us</h2>
+    <ul>
+      <li><strong>Brevo</strong> stores our contacts and sends our emails.</li>
+      <li><strong>Cloudflare</strong> passes your details from our forms to Brevo.</li>
+      <li><strong>GitHub Pages</strong> hosts this website.</li>
+      <li><strong>Selar</strong> handles payments for paid sessions.</li>
+    </ul>
+    <h2>Links to other websites</h2>
+    <p>Some links go to other websites, and some are affiliate links. Those websites have their own privacy rules.</p>
+    <h2>Your choices</h2>
+    <p>You can unsubscribe with the link at the bottom of our emails. To see, correct or delete what we hold about you, email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+    <p class="small">Last updated: 18 December 2026</p>
+  </div>
+</Base>

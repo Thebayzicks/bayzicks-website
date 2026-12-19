@@ -1,0 +1,14 @@
+---
+// "Tools to try" on word and lesson pages. Shows nothing if no tool matches.
+import { getCollection } from 'astro:content';
+interface Props { word?: string; role?: string }
+const { word, role } = Astro.props;
+const tools = await getCollection('tools', (t) => (word && t.data.words.includes(word)) || (role && t.data.roles.includes(role)));
+---
+{tools.length > 0 && (
+  <div class="card">
+    <p class="eyebrow">Tools to try</p>
+    {tools.map((t) => <p><a class="strong-link" href={`/go/${t.id}`} rel={t.data.affiliate ? 'sponsored nofollow' : undefined} target="_blank">{t.data.name}</a>{t.data.bestFor && <span class="row-text">{t.data.bestFor}</span>}</p>)}
+    {tools.some((t) => t.data.affiliate) && <p class="small">Some links are affiliate links. We may earn a commission at no extra cost to you.</p>}
+  </div>
+)}

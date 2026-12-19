@@ -1,0 +1,57 @@
+---
+// The frame for the portfolio maker and the CV maker: the form on the left,
+// the finished page on the right, and the download button.
+import Base from './Base.astro';
+interface Props { title: string; description: string; lede: string; resultTitle: string; restart: string }
+const { title, description, lede, resultTitle, restart } = Astro.props;
+---
+<Base title={title} description={description}>
+  <section class="band no-print"><div class="wrap">
+    <h1>{title}</h1>
+    <p class="lede">{lede}</p>
+    <slot name="intro" />
+  </div></section>
+  <div class="wrap page maker">
+    <form id="maker" class="stack no-print"><slot /></form>
+    <div class="result">
+      <h2 class="no-print">{resultTitle}</h2>
+      <div id="sheet" class="sheet"></div>
+      <div class="no-print">
+        <p style="margin: 20px 0 0"><button class="btn" type="button" id="download">Download as PDF</button></p>
+        <p class="form-note error" id="download-note" role="alert" hidden></p>
+        <p class="small" style="margin: 12px 0 0">A print window opens. Choose “Save as PDF”. If nothing happens, you may be inside Instagram, TikTok or another app. Open this page in Chrome or Safari instead.</p>
+        <p class="small" id="save-note" role="status" style="margin: 12px 0 0">Your work is saved on this device. We never see what you type.</p>
+        <button class="restart" type="button" id="reset">{restart}</button>
+      </div>
+    </div>
+  </div>
+  <slot name="after" />
+</Base>
+<style is:global>
+  .maker { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: start; }
+  .maker .result h2 { margin-bottom: 16px; }
+  .maker fieldset { margin: 0; min-width: 0; }
+  .maker legend { float: left; width: 100%; padding: 0; margin-bottom: 12px; font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.25; }
+  .maker legend + * { clear: both; }
+  .maker fieldset > label, .maker details label { display: block; margin-top: 14px; font-size: 15px; font-weight: 600; }
+  .maker .field { margin-top: 6px; font-weight: 400; }
+  .maker textarea.field { font-family: inherit; resize: vertical; line-height: 1.5; }
+  .maker fieldset p.small { margin: 8px 0 0; }
+  .maker details { border-top: 1px solid var(--line); padding-block: 4px; margin-top: 12px; }
+  .maker details[open] { padding-bottom: 16px; }
+  .maker summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; font-weight: 600; cursor: pointer; }
+  .maker summary::after { content: 'Open'; color: var(--green); font-size: 14px; }
+  .maker [open] > summary::after { content: 'Close'; }
+  .maker .restart { min-height: 44px; padding: 0; margin-top: 4px; border: 0; background: none; color: var(--green); font-size: 14px; font-weight: 600; cursor: pointer; }
+  @media (min-width: 901px) { .maker .result { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; } }
+  @media (max-width: 900px) { .maker { grid-template-columns: minmax(0, 1fr); } }
+
+  @media print {
+    @page { margin: 14mm; }
+    html, body { background: #fff; }
+    .skip, .site-header, .site-footer, .no-print { display: none !important; }
+    .maker.wrap { display: block; max-width: none; padding: 0; }
+    .maker .result { position: static; max-height: none; overflow: visible; }
+    .maker .sheet { font-size: 11pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>

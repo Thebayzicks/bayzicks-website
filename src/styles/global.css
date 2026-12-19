@@ -1,0 +1,142 @@
+/* Colours, fonts and shared styles. Change a colour once here and it changes everywhere. */
+:root {
+  --paper: #fafaf7;
+  --card: #ffffff;
+  --ink: #15171c;
+  --body: #333842;
+  --muted: #4a4f59;
+  --quiet: #5a5f69;
+  --green: #0b6b4f;
+  --green-dark: #074a37;
+  --green-soft: #e8f2ee;
+  --green-line: #b9cfc5;
+  --line: #e4e2dc;
+  --line-strong: #c9c6be;
+  --serif: 'Source Serif 4 Variable', Georgia, serif;
+  --sans: 'Inter Variable', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 20px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; overflow-wrap: break-word; }
+a { color: var(--green); text-decoration: none; }
+a:hover { color: var(--green-dark); text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.2; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(34px, 6vw, 48px); letter-spacing: -0.02em; line-height: 1.1; }
+h2 { font-size: clamp(24px, 4vw, 30px); }
+h3 { font-size: 22px; }
+p { margin: 0 0 16px; }
+button, input { font: inherit; }
+[hidden] { display: none !important; }
+
+.hidden-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 8px; z-index: 10; background: var(--card); padding: 12px 16px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-inline: 24px; }
+.narrow { max-width: 760px; }
+.page { padding-block: 40px 72px; }
+.lede { font-size: 18px; color: var(--muted); max-width: 640px; }
+.band { background: var(--card); border-bottom: 1px solid var(--line); padding-block: 48px 32px; }
+.band h1 { margin-bottom: 12px; }
+.small { font-size: 14px; color: var(--quiet); }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--quiet); margin: 0 0 10px; }
+.green { color: var(--green); }
+.strong-link { font-size: 15px; font-weight: 600; }
+.crumbs { font-size: 14px; color: var(--quiet); margin-bottom: 16px; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 20px; border: 1px solid var(--green); border-radius: 6px; background: var(--green); color: #fff; font-size: 15px; font-weight: 600; line-height: 1.3; cursor: pointer; }
+.btn:hover { background: var(--green-dark); color: #fff; text-decoration: none; }
+.btn.dark { background: var(--ink); border-color: var(--ink); }
+.btn.plain { background: var(--card); border-color: var(--line-strong); color: var(--ink); }
+.btn.plain:hover { border-color: var(--ink); }
+.btn:disabled { opacity: 0.55; cursor: default; }
+
+/* Cards, grids and pills */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 24px; }
+.card > :last-child { margin-bottom: 0; }
+a.card { color: var(--ink); display: flex; flex-direction: column; gap: 8px; }
+a.card:hover { border-color: var(--green); text-decoration: none; }
+.card.soft { background: var(--green-soft); border-color: var(--green-soft); }
+.card-title { font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1.25; }
+.card-text { font-size: 15px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px; }
+.stack { display: flex; flex-direction: column; gap: 20px; }
+.sections { display: flex; flex-direction: column; gap: 64px; }
+.heading-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 20px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { display: inline-flex; align-items: center; min-height: 38px; padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 14px; }
+a.pill:hover { border-color: var(--green); text-decoration: none; }
+span.pill { color: var(--quiet); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+.rows a { display: block; padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+.rows a:hover { text-decoration: none; }
+.rows a:hover .row-title { color: var(--green); text-decoration: underline; }
+.row-title { display: block; font-size: 19px; font-weight: 600; line-height: 1.35; }
+.row-tag { font-size: 13px; font-weight: 600; color: var(--green); }
+.row-text { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); }
+
+/* Letters */
+.letters { display: flex; flex-wrap: wrap; gap: 4px; }
+.letters.small-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.letters > * { display: flex; align-items: center; justify-content: center; min-width: 40px; height: 44px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); color: var(--ink); font-size: 15px; font-weight: 600; }
+.letters.small-grid > * { min-width: 0; }
+.letters > span { color: #8c9098; background: transparent; }
+.letters > a:hover { background: var(--green); border-color: var(--green); color: #fff; text-decoration: none; }
+
+/* Forms */
+.field, .search input { width: 100%; min-width: 0; min-height: 48px; padding: 12px 14px; border: 1px solid #85827a; border-radius: 6px; background: #fff; color: var(--ink); font-size: 16px; }
+.search { display: flex; gap: 8px; max-width: 640px; }
+.signup-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup-row .field { flex: 1 1 220px; width: auto; }
+.consent { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 0; font-size: 14px; color: #2e3a35; }
+.consent input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--green); }
+.form-note { margin: 12px 0 0; font-size: 15px; font-weight: 600; }
+.form-note.error { color: #8a3517; }
+.trap { position: absolute; left: -9999px; }
+
+/* Long writing: words, lessons and guides */
+.prose { font-size: 17px; line-height: 1.7; color: var(--body); }
+.prose h2 { margin: 36px 0 12px; color: var(--ink); font-size: clamp(23px, 4vw, 28px); }
+.prose h3 { margin: 28px 0 10px; color: var(--ink); }
+.prose > h2:first-child { margin-top: 0; }
+.prose ul, .prose ol { padding-left: 22px; margin: 0 0 16px; }
+.prose li { margin-bottom: 6px; }
+.prose a { text-decoration: underline; }
+.prose blockquote { margin: 0 0 12px; padding: 14px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+.prose blockquote p:last-child { margin: 0; }
+.prose .practice { margin: 36px 0; padding: 24px 28px; background: var(--green-soft); border-radius: 8px; color: #2e3a35; }
+.prose .practice h2 { margin: 0 0 12px; font-size: 24px; }
+.prose .practice > :last-child { margin-bottom: 0; }
+.table-scroll { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.table-scroll table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+.table-scroll th, .table-scroll td { padding: 13px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid #eeece6; min-width: 130px; }
+.table-scroll th { font-size: 14px; color: var(--quiet); }
+.table-scroll tr:last-child td { border-bottom: 0; }
+
+.one-line { margin: 24px 0 36px; }
+.one-line p:last-child { font-family: var(--serif); font-size: clamp(20px, 3.4vw, 24px); line-height: 1.4; color: var(--ink); }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.pager > :last-child { margin-left: auto; }
+
+/* Question with a hidden answer */
+.reveal summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--green); font-size: 15px; font-weight: 600; }
+.reveal p { margin: 4px 0 0; }
+.questions { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 12px; }
+.question { margin: 0 0 8px; font-weight: 600; font-size: 17px; line-height: 1.45; color: var(--ink); }
+.choices { display: grid; gap: 8px; }
+.choice { text-align: left; min-height: 46px; padding: 12px 16px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.choice:hover { border-color: var(--green); }
+.choice.right { background: var(--green-soft); border: 2px solid var(--green); color: var(--green); font-weight: 600; }
+.choice.wrong { background: #fdf1ec; border: 2px solid #b4471f; color: #8a3517; font-weight: 600; }
+
+@media (max-width: 900px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .sections { gap: 48px; }
+}
+@media (max-width: 480px) {
+  .wrap { padding-inline: 18px; }
+  .card, .prose .practice { padding: 20px; }
+  .pager .btn { width: 100%; margin: 0; }
+}

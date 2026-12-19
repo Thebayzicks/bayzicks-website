@@ -1,0 +1,158 @@
+---
+import Base from '../layouts/Base.astro';
+import { BOOKING_URL, SESSION_PRICE } from '../lib/site';
+// The questions. The first part of each option is used for matching; the second is what people see.
+const steps = [
+  { name: 'likes', many: true, ask: 'What are you good at, or enjoy doing?', hint: 'Pick all that fit.', options: [['talk', 'Talking to people'], ['write', 'Writing'], ['create', 'Creative work'], ['numbers', 'Numbers and logic'], ['organise', 'Organising things'], ['sell', 'Selling'], ['trade', 'Making or selling things (baking, fashion, crafts, trading)'], ['teach', 'Teaching or explaining'], ['tech', 'Tech and computers'], ['unsure', 'Not sure yet']] },
+  { name: 'goal', ask: 'What is your main goal?', options: [['side', 'Earn some side income'], ['job', 'Get a remote job'], ['biz', 'Build my own online business'], ['explore', 'Not sure, just exploring']] },
+  { name: 'budget', ask: 'How much can you spend to get started?', hint: 'On a course, tools or data.', options: [['0', 'Almost nothing (free only)'], ['1', 'Under ₦50,000'], ['2', '₦50,000 to ₦200,000'], ['3', 'More than ₦200,000']] },
+  { name: 'device', ask: 'What do you have to work with right now?', options: [['phone', 'A phone only'], ['both', 'A phone and a laptop'], ['laptop', 'A laptop']] },
+  { name: 'experience', ask: 'How much work experience do you have, in any kind of work?', options: [['none', 'Complete beginner'], ['some', 'Some experience or training'], ['pro', 'Experienced professional']] },
+  { name: 'time', ask: 'How much time can you give this each day?', options: [['short', 'Under 1 hour'], ['mid', '1 to 2 hours'], ['long', '3 hours or more']] },
+];
+---
+<Base title="Find your path" description="Answer a few questions and see which remote roles fit your skills and time.">
+  <div class="wrap page narrow">
+    <div id="intro">
+      <h1>Find your path</h1>
+      <p class="lede" style="margin: 12px 0 28px">Answer a few questions and see which roles fit your skills and time.</p>
+    </div>
+    <noscript><p class="card">The quiz needs JavaScript. You can still <a href="/roles/">browse the roles</a>.</p></noscript>
+    <form id="quiz" class="card" novalidate hidden>
+      <p class="eyebrow" id="progress" role="status"></p>
+      {steps.map((s) => (
+        <fieldset>
+          <legend>{s.ask}</legend>
+          {s.hint && <p class="small">{s.hint}</p>}
+          <div class="options">{s.options.map(([value, label]) => <label><input type={s.many ? 'checkbox' : 'radio'} name={s.name} value={value} data-label={label} /><span>{label}</span></label>)}</div>
+        </fieldset>
+      ))}
+      <fieldset>
+        <legend>Tell me a little about you</legend>
+        <p class="small">Both are optional.</p>
+        <label class="line">What do people often ask you for help with?<input class="field" name="extra" maxlength="300" placeholder="I draw, I’m good with Excel" /></label>
+        <label class="line">What have you studied, or what work have you done?<input class="field" name="background" maxlength="500" placeholder="I studied biology and work in an office" /></label>
+      </fieldset>
+      <fieldset>
+        <legend>Last step: your email</legend>
+        <p class="small">Your matches show on the next screen. We save your answers so we can help you further.</p>
+        <label class="line">First name (optional)<input class="field" name="name" maxlength="80" autocomplete="given-name" /></label>
+        <label class="line">Email<input class="field" name="email" type="email" autocomplete="email" /></label>
+        <input class="trap" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label class="consent"><input type="checkbox" name="consent" /><span>I agree that Bayzicks can save my answers and send me emails. I can unsubscribe at any time. <a href="/privacy">Privacy</a></span></label>
+      </fieldset>
+      <p class="form-note error" id="problem" role="alert" hidden></p>
+      <div class="pager"><button class="btn plain" type="button" id="back">Back</button><button class="btn" type="submit" id="next">Next</button></div>
+    </form>
+    <section id="results" hidden>
+      <h2 class="big" tabindex="-1" id="results-title">Your best matches</h2>
+      <p class="lede" style="margin: 12px 0 24px">These 3 roles fit your answers best. This is guidance, not a promise of income.</p>
+      <div id="matches" class="stack"></div>
+      <h2 style="margin: 48px 0 20px">Your next step</h2>
+      <div class="grid">
+        <div class="card"><h3>Start learning today</h3><p class="card-text" id="learn-text"></p><a class="btn plain" id="learn-link" href="/roles/">Start the free lessons</a></div>
+        <div class="card soft"><h3>Get the free kit</h3><p class="card-text">The Remote-Ready Kit 2027, with a 4-week start plan. We’ll send it to the email you just gave.</p><button class="btn" type="button" id="send-kit">Email me the kit</button><p class="form-note" id="kit-note" role="status" hidden></p></div>
+        <div class="card"><h3>Talk it through</h3><p class="card-text">A paid 1-on-1 session ({SESSION_PRICE}). We go through your answers, and after the call you get a personal roadmap.</p><a class="btn plain" href={BOOKING_URL} target="_blank" rel="noopener">Book a session</a></div>
+      </div>
+    </section>
+  </div>
+</Base>
+<script>
+  import { match } from '../lib/match';
+  import { saveQuiz, signUpForKit } from '../lib/worker';
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const form = $<HTMLFormElement>('#quiz');
+  const steps = [...form.querySelectorAll<HTMLFieldSetElement>('fieldset')];
+  const problem = $('#problem');
+  const next = $<HTMLButtonElement>('#next');
+  const NAMES: Record<string, string> = { trade: 'making or selling things', talk: 'talking to people', write: 'writing', create: 'creative work', numbers: 'numbers and logic', organise: 'organising', sell: 'selling', teach: 'teaching', tech: 'tech' };
+  let at = 0;
+  let email = '';
+  const text = (name: string) => String(new FormData(form).get(name) ?? '').trim();
+  const labels = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`[name=${name}]:checked`)].map((i) => i.dataset.label).join(', ');
+  const fail = (message: string) => { problem.textContent = message; problem.hidden = false; };
+  function show(move = true) {
+    steps.forEach((s, i) => (s.hidden = i !== at));
+    problem.hidden = true;
+    $('#progress').textContent = `Question ${at + 1} of ${steps.length}`;
+    $('#back').hidden = at === 0;
+    next.textContent = at === steps.length - 1 ? 'Show my matches' : 'Next';
+    if (move) { const legend = steps[at].querySelector('legend')!; legend.tabIndex = -1; legend.focus(); }
+  }
+  form.hidden = false;
+  show(false);
+  $('#back').addEventListener('click', () => { at--; show(); });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const step = steps[at];
+    if (step.querySelector('.options') && !step.querySelector('input:checked')) return fail('Please pick an answer.');
+    if (at < steps.length - 1) { at++; return show(); }
+    const field = form.querySelector<HTMLInputElement>('[name=email]')!;
+    if (!field.value.trim() || !field.checkValidity()) { field.focus(); return fail('Please type a valid email address.'); }
+    if (!text('consent')) return fail('Please tick the box so we can save your answers.');
+    const ranked = match({
+      likes: new FormData(form).getAll('likes').map(String).filter((l) => l !== 'unsure'),
+      goal: text('goal') === 'explore' ? 'side' : text('goal'),
+      budget: text('budget'), device: text('device'), experience: text('experience'), time: text('time'), extra: text('extra'), background: text('background'),
+    });
+    const found = ranked.slice(0, 3);
+    // The best-fitting role that has lessons on this site.
+    const taught = ranked.find((m) => m.role.path)!.role;
+    problem.hidden = true;
+    next.disabled = true;
+    next.textContent = 'Saving...';
+    email = field.value.trim();
+    const ok = await saveQuiz({
+      email, name: text('name'), company_website: text('company_website'),
+      answers: { strengths: labels('likes'), strengthsExtra: text('extra'), goal: labels('goal'), budget: labels('budget'), device: labels('device'), time: labels('time'), experience: labels('experience'), background: text('background') },
+      matches: found.map((m) => m.role.name),
+    });
+    next.disabled = false;
+    next.textContent = 'Show my matches';
+    if (!ok) return fail('We could not save your answers just now. Please check your internet and try again.');
+    for (const [i, m] of found.entries()) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const add = (tag: string, cls: string, value: string) => { const el = document.createElement(tag); el.className = cls; el.textContent = value; card.append(el); return el; };
+      add('h3', 'card-title', `${i + 1}. ${m.role.name}`);
+      add('p', 'card-text', m.role.about);
+      const why = m.shared.length ? `You said you enjoy ${m.shared.slice(0, 2).map((s) => NAMES[s]).join(' and ')}. ` : '';
+      add('p', '', why + (m.role.needs === 'phone' ? 'You can start with just a phone.' : 'You will need a laptop.'));
+      add('p', 'small', ['Good for beginners', 'Needs some preparation', 'Best with some experience'][m.role.level - 1]);
+      if (m.role.path) (add('a', 'strong-link', 'Start the free lessons') as HTMLAnchorElement).href = m.role.path;
+      $('#matches').append(card);
+    }
+    $('#learn-text').textContent = `${taught.name} is the closest match with free lessons on Bayzicks. ${taught.about}`;
+    $<HTMLAnchorElement>('#learn-link').href = taught.path!;
+    form.hidden = true;
+    $('#results').hidden = false;
+    $('#results-title').focus();
+  });
+  $('#send-kit').addEventListener('click', async () => {
+    const button = $<HTMLButtonElement>('#send-kit');
+    const note = $('#kit-note');
+    button.disabled = true;
+    button.textContent = 'Sending...';
+    const ok = await signUpForKit(email);
+    note.hidden = false;
+    note.textContent = ok ? 'Check your email. Your kit is on its way.' : 'We could not send it just now. Please try again.';
+    note.classList.toggle('error', !ok);
+    if (ok) button.hidden = true;
+    else { button.disabled = false; button.textContent = 'Email me the kit'; }
+  });
+</script>
+<style>
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { font-family: var(--serif); font-size: clamp(22px, 4vw, 28px); font-weight: 700; line-height: 1.25; margin-bottom: 8px; padding: 0; }
+  legend:focus, #results-title:focus { outline: none; }
+  .big { font-size: clamp(28px, 5vw, 38px); }
+  .options { display: grid; gap: 8px; margin-top: 12px; }
+  .options label { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--paper); cursor: pointer; }
+  .options label:hover { border-color: var(--green); }
+  .options label:has(:checked) { border-color: var(--green); background: var(--green-soft); font-weight: 600; }
+  .options input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--green); }
+  .line { display: block; margin-top: 16px; font-size: 15px; font-weight: 600; }
+  .line .field { margin-top: 6px; font-weight: 400; }
+  .pager { margin-top: 28px; }
+  .grid h3 { margin-bottom: 8px; }
+</style>

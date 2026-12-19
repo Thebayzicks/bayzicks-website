@@ -1,0 +1,91 @@
+---
+// The frame around every page: page title, menu, footer, colours and fonts.
+import '@fontsource-variable/inter';
+import '@fontsource-variable/source-serif-4';
+import '../styles/global.css';
+import { MENU, SITE_URL } from '../lib/site';
+
+interface Props { title: string; description: string; hideFromGoogle?: boolean }
+const { title, description, hideFromGoogle } = Astro.props;
+const path = Astro.url.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+const pageTitle = path === '/' ? title : `${title} | Bayzicks`;
+const isHere = (url: string) => path === url || path.startsWith(url.replace(/\/$/, '') + '/');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={SITE_URL + path} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={SITE_URL + path} />
+    <meta name="theme-color" content="#FAFAF7" />
+    {hideFromGoogle && <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="logo" href="/">Bayzicks</a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+        <nav id="menu" aria-label="Main menu">
+          {MENU.map((m) => <a href={m.url} aria-current={isHere(m.url) ? 'true' : undefined}>{m.name}</a>)}
+          <a class="btn" href="/kit.html">Get the free kit</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap bar">
+        <span><strong>Bayzicks</strong> · Lagos, Nigeria</span>
+        <nav aria-label="Footer">
+          <a href="/tools">Recommended tools</a>
+          <a href="/contact">Contact</a>
+          <a href="/collaborate">Collaborate</a>
+          <a href="/privacy">Privacy</a>
+        </nav>
+      </div>
+    </footer>
+    <script>
+      const button = document.querySelector<HTMLButtonElement>('.menu-button')!;
+      const menu = document.querySelector<HTMLElement>('#menu')!;
+      const set = (open: boolean) => {
+        button.setAttribute('aria-expanded', String(open));
+        menu.classList.toggle('open', open);
+      };
+      button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.classList.contains('open')) { set(false); button.focus(); }
+      });
+    </script>
+  </body>
+</html>
+<style>
+  .site-header { background: var(--card); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 24px; padding-block: 14px; }
+  .logo { font-family: var(--serif); font-size: 26px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+  .logo:hover { text-decoration: none; }
+  #menu { display: flex; align-items: center; gap: 22px; flex: 1; font-size: 15px; font-weight: 500; }
+  #menu a:not(.btn) { color: var(--ink); padding-block: 8px; white-space: nowrap; }
+  #menu a[aria-current] { color: var(--green); font-weight: 600; }
+  #menu .btn { margin-left: auto; font-size: 14px; padding-inline: 18px; }
+  .menu-button { display: none; margin-left: auto; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--card); color: var(--ink); font-weight: 600; cursor: pointer; }
+  .site-footer { background: var(--card); border-top: 1px solid var(--line); font-size: 14px; color: var(--quiet); }
+  .site-footer .bar { flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-block: 28px; }
+  .site-footer strong { font-family: var(--serif); font-size: 18px; color: var(--ink); }
+  .site-footer nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .site-footer nav a { color: var(--muted); padding-block: 8px; }
+  @media (max-width: 1140px) {
+    .bar { flex-wrap: wrap; }
+    .menu-button { display: block; }
+    #menu { display: none; flex: 1 0 100%; flex-direction: column; align-items: stretch; gap: 0; }
+    #menu.open { display: flex; }
+    #menu a:not(.btn) { padding-block: 12px; border-bottom: 1px solid var(--line); font-size: 16px; }
+    #menu .btn { margin: 16px 0 6px; }
+  }
+</style>

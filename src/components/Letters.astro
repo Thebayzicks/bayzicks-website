@@ -1,0 +1,9 @@
+---
+// The A to Z buttons. Letters with no words yet are greyed out.
+import { ALPHABET, getWords } from '../lib/content';
+interface Props { small?: boolean }
+const used = new Set((await getWords()).map((w) => w.data.title[0].toUpperCase()));
+---
+<nav class:list={['letters', { 'small-grid': Astro.props.small }]} aria-label="Dictionary A to Z">
+  {ALPHABET.map((l) => used.has(l) ? <a href={`/dictionary/#${l}`}>{l}</a> : <span aria-hidden="true">{l}</span>)}
+</nav>

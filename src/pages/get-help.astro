@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { BOOKING_URL, EMAIL, INSTAGRAM, SESSION_PRICE } from '../lib/site';
+---
+<Base title="Get help" description="Book a paid 1-on-1 session and get a personal roadmap, or get your remote-work setup done with you.">
+  <section class="band"><div class="wrap"><h1>Get help</h1><p class="lede">Everything you read here is free. If you want someone to work through it with you, these are the paid options.</p></div></section>
+  <div class="wrap page help">
+    <section class="card">
+      <p class="eyebrow green">1-on-1 session</p>
+      <h2>Talk it through, and get your personal roadmap</h2>
+      <p class="price">{SESSION_PRICE}</p>
+      <ul>
+        <li>A 30-minute 1-on-1 video call on Google Meet</li>
+        <li>We talk about your skills, your goals and where you’re stuck</li>
+        <li>After the call, you get a personal roadmap made just for you</li>
+      </ul>
+      <p><a class="btn" href={BOOKING_URL} target="_blank" rel="noopener">Book a session</a></p>
+      <p class="small">You pay on Selar, then pick a time.</p>
+    </section>
+    <section class="card" id="setup">
+      <p class="eyebrow green">Done with you</p>
+      <h2>Remote-Ready Setup</h2>
+      <p class="price">Ask for a quote</p>
+      <p>One video call, and we set it all up with you:</p>
+      <ul>
+        <li>LinkedIn profile for your ONE role</li>
+        <li>A job-site profile</li>
+        <li>A USD account to get paid</li>
+        <li>A one-page portfolio</li>
+        <li>AI tools for your role</li>
+        <li>A “what to do next” sheet</li>
+      </ul>
+      <p><a class="btn plain" href={`mailto:${EMAIL}?subject=Remote-Ready%20Setup`}>Email to book</a></p>
+      <p class="small">Or send a DM to <a href={INSTAGRAM}>@bayzicks</a> on Instagram.</p>
+    </section>
+  </div>
+  <div class="wrap" style="padding-bottom: 64px"><p class="small">We can’t promise you a job or an income. Results depend on you, the role and the market.</p></div>
+</Base>
+<style>
+  .help { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; padding-bottom: 24px; }
+  h2 { font-size: 26px; }
+  .price { font-size: 22px; font-weight: 700; margin: 12px 0; }
+  ul { padding-left: 20px; margin: 0 0 20px; line-height: 1.8; color: var(--body); }
+</style>

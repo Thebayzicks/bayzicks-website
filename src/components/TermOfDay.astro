@@ -1,0 +1,20 @@
+---
+// Shows a different dictionary word each day.
+import { getWords } from '../lib/content';
+const list = (await getWords()).map((w) => ({ t: w.data.title, d: w.data.oneLine, u: `/dictionary/${w.id}` }));
+const today = list[Math.floor(Date.now() / 86400000) % list.length];
+---
+<div class="card" id="term-of-day" data-words={JSON.stringify(list)}>
+  <p class="eyebrow">Term of the day</p>
+  <p class="card-title" data-t>{today.t}</p>
+  <p class="card-text" data-d>{today.d}</p>
+  <p><a class="strong-link" data-u href={today.u}>Read the full entry</a></p>
+</div>
+<script>
+  const box = document.querySelector<HTMLElement>('#term-of-day')!;
+  const list = JSON.parse(box.dataset.words!);
+  const word = list[Math.floor(Date.now() / 86400000) % list.length];
+  box.querySelector('[data-t]')!.textContent = word.t;
+  box.querySelector('[data-d]')!.textContent = word.d;
+  box.querySelector('[data-u]')!.setAttribute('href', word.u);
+</script>

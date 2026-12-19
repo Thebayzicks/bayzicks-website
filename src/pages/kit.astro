@@ -1,0 +1,25 @@
+---
+// bayzicks.com/kit.html: the signup page for the kit. The kit is only sent by email,
+// so never put the kit's contents or a link to it here.
+import Base from '../layouts/Base.astro';
+import KitSignup from '../components/KitSignup.astro';
+---
+<Base title="The Remote-Ready Kit 2027" description="A free guide to remote careers, getting paid from abroad, and a 4-week start plan. Sent to your email.">
+  <div class="wrap page narrow">
+    <p class="eyebrow green">Free guide</p>
+    <h1>The Remote-Ready Kit 2027</h1>
+    <p class="lede" style="margin: 16px 0 24px">Go from not knowing how remote work works to being ready to go after your first remote job.</p>
+    <div class="card soft"><p class="question">Where should we send it?</p><KitSignup /></div>
+    <section class="prose" style="margin-top: 36px">
+      <h2>What’s inside</h2>
+      <ul>
+        <li>Free tools and free places to learn</li>
+        <li>How to set up your profiles and portfolio</li>
+        <li>Where to find remote jobs open to Nigeria</li>
+        <li>A 4-week start plan, so you know what to do first</li>
+        <li>How to get paid in dollars</li>
+        <li>29 remote careers you can pick from</li>
+      </ul>
+    </section>
+  </div>
+</Base>
