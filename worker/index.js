@@ -39,6 +39,7 @@ async function unsubToken(email, env) {
 // ---- The Remote-Ready Kit: only for people who sign up ----
 // worker/build.mjs fills this in with the PDF. Leave it empty here.
 const KIT_PDF_BASE64 = "";
+const KIT_NAME = "The Remote-Ready Kit 2027";
 const KIT_FILE = "Remote-Ready-Kit-2027.pdf";
 let kitBytes = null;
 
@@ -369,30 +370,50 @@ export default {
       return jsonResponse({ error: "Subscription could not be completed" }, 502, origin);
     }
 
-    // 2) Send ONE welcome email with the link that opens the kit.
-    // The signup form asks only for an email address, so there is no first name to use.
+    // 2) Send ONE welcome email with a button that opens the kit.
     const KIT_URL = `${SITE_URL}/kit-download?token=${await kitToken(env)}`;
+    const button =
+      `<p><a href="${KIT_URL}" style="display:inline-block;background:#0B6B4F;color:#ffffff;padding:12px 20px;border-radius:4px;text-decoration:none;font-weight:bold;">Open the Remote-Ready Kit</a></p>`;
     const unsubUrl = `${SITE_URL}/unsubscribe?e=${encodeURIComponent(email.toLowerCase())}&t=${await unsubToken(email, env)}`;
+    const BOOKING_URL = `${SITE_URL}/get-help.html`;
+    // Paste your paid community link between the quotes.
+    // While it is empty, the email leaves the community out.
+    const COMMUNITY_URL = "";
+    const link = (url, words) => `<a href="${url}" style="color:#0B6B4F;font-weight:bold;">${words}</a>`;
     const htmlContent =
       `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#222;max-width:560px;">` +
-      `<p>Hi,</p>` +
-      `<p>Here's your Remote-Ready Kit 2027:<br><a href="${KIT_URL}" style="color:#0B6B4F;font-weight:bold;">Open the kit</a></p>` +
-      `<p>Start with page 1. Then go to page 6 and pick the one role that fits you best.</p>` +
-      `<p>If you get stuck, just reply to this email. I read every reply.</p>` +
-      `<p>Sherry<br>Bayzicks</p>` +
-      `<p>P.S. Want help with your plan, one-on-one? Reply "SETUP" and I'll send the details.</p>` +
+      `<p>Hi, welcome to Bayzicks! I'm Sherry.</p>` +
+      `<p>Here is your free copy of <strong>${KIT_NAME}</strong>.</p>` +
+      `<p>I made this kit to take you from knowing nothing about how the remote world works to being ready to go after your first remote job. Inside, you will find:</p>` +
+      `<ul><li>Free tools and free places to learn</li><li>How to set up your profiles and portfolio</li><li>Where to find remote jobs open to Nigeria</li><li>A 4-week start plan, so you know what to do first</li><li>How to get paid in dollars</li></ul>` +
+      button +
+      `<p><strong>Can I ask you a favour?</strong></p>` +
+      `<p>Once you have used the kit, please reply to this email and tell me:</p>` +
+      `<ol><li>What helped you most?</li><li>What was missing or confusing?</li></ol>` +
+      `<p>Your answer helps me make the kit better. If it helped you, a sentence or two about how would mean a lot. I will ask you before I share your words anywhere.</p>` +
+      `<p><strong>Want more help?</strong></p>` +
+      (COMMUNITY_URL ? `<p>${link(COMMUNITY_URL, "Join our paid community")} to learn alongside other people on the same path.</p>` : ``) +
+      `<p>If you still need help understanding the remote skills, and you want me to hold your hand through it, we will go through it together, one step at a time.</p>` +
+      `<p>${link(BOOKING_URL, "Yes, hold my hand")}</p>` +
+      `<p>No pressure at all. The kit is yours to keep either way.</p>` +
+      `<p>Talk soon,<br>Sherry<br>Bayzicks</p>` +
       `<p style="font-size:12px;color:#777;border-top:1px solid #ddd;padding-top:12px;margin-top:24px;">` +
-      `You're getting this because you signed up at bayzicks.com.<br>` +
+      `You are getting this because you asked for the Remote-Ready Kit on bayzicks.com and agreed to receive our newsletter.<br>` +
       (MAIL_ADDRESS ? `Bayzicks, ${MAIL_ADDRESS}<br>` : ``) +
       `<a href="${unsubUrl}" style="color:#777;">Unsubscribe</a></p></div>`;
     const textContent =
-      `Hi,\n\n` +
-      `Here's your Remote-Ready Kit 2027:\n${KIT_URL}\n\n` +
-      `Start with page 1. Then go to page 6 and pick the one role that fits you best.\n\n` +
-      `If you get stuck, just reply to this email. I read every reply.\n\n` +
-      `Sherry\nBayzicks\n\n` +
-      `P.S. Want help with your plan, one-on-one? Reply "SETUP" and I'll send the details.\n\n--\n` +
-      `You're getting this because you signed up at bayzicks.com.\n` +
+      `Hi, welcome to Bayzicks! I'm Sherry.\n\n` +
+      `Here is your free copy of ${KIT_NAME}:\n${KIT_URL}\n\n` +
+      `I made this kit to take you from knowing nothing about how the remote world works to being ready to go after your first remote job. Inside, you will find:\n\n` +
+      `- Free tools and free places to learn\n- How to set up your profiles and portfolio\n- Where to find remote jobs open to Nigeria\n- A 4-week start plan, so you know what to do first\n- How to get paid in dollars\n\n` +
+      `Can I ask you a favour? Once you have used the kit, please reply to this email and tell me:\n\n1. What helped you most?\n2. What was missing or confusing?\n\n` +
+      `Your answer helps me make the kit better. If it helped you, a sentence or two about how would mean a lot. I will ask you before I share your words anywhere.\n\n` +
+      `Want more help?\n\n` +
+      (COMMUNITY_URL ? `Join our paid community to learn alongside other people on the same path: ${COMMUNITY_URL}\n\n` : ``) +
+      `If you still need help understanding the remote skills, and you want me to hold your hand through it, we will go through it together, one step at a time.\n\nYes, hold my hand: ${BOOKING_URL}\n\n` +
+      `No pressure at all. The kit is yours to keep either way.\n\n` +
+      `Talk soon,\nSherry\nBayzicks\n\n--\n` +
+      `You are getting this because you asked for the Remote-Ready Kit on bayzicks.com and agreed to receive our newsletter.\n` +
       (MAIL_ADDRESS ? `Bayzicks, ${MAIL_ADDRESS}\n` : ``) + `Unsubscribe: ${unsubUrl}`;
 
     try {
@@ -403,7 +424,7 @@ export default {
           sender: { name: "Sherry from Bayzicks", email: "hello@bayzicks.com" },
           replyTo: { name: "Sherry from Bayzicks", email: "thebayzicks@gmail.com" },
           to: [{ email }],
-          subject: "your kit is here",
+          subject: "Your Remote-Ready Kit is here",
           htmlContent,
           textContent,
         }),
