@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ThankYou from '../components/ThankYou.astro';
 import { BOOKING_URL, SESSION_PRICE } from '../lib/site';
 // The questions. The first part of each option is used for matching; the second is what people see.
 const steps = [
@@ -56,9 +57,11 @@ const steps = [
       </div>
     </section>
   </div>
+  <ThankYou />
 </Base>
 <script>
   import { match } from '../lib/match';
+  import { showThanks } from '../lib/thanks';
   import { saveQuiz, signUpForKit } from '../lib/worker';
   const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
   const form = $<HTMLFormElement>('#quiz');
@@ -137,7 +140,7 @@ const steps = [
     note.hidden = false;
     note.textContent = ok ? 'Check your email. Your kit is on its way.' : 'We could not send it just now. Please try again.';
     note.classList.toggle('error', !ok);
-    if (ok) button.hidden = true;
+    if (ok) { button.hidden = true; showThanks(email); }
     else { button.disabled = false; button.textContent = 'Email me the kit'; }
   });
 </script>
