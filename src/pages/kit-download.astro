@@ -1,0 +1,58 @@
+---
+// bayzicks.com/kit-download?token=...: the button in the kit email opens this page.
+// It asks your Worker for the PDF using the private token, then saves it.
+// Never link to this page from the site. People get here only from the email.
+import Base from '../layouts/Base.astro';
+---
+<Base title="Your Remote-Ready Kit" description="Download the kit you signed up for." hideFromGoogle>
+  <div class="wrap page narrow" id="kit-download" aria-live="polite">
+    <section data-show="loading">
+      <h1>Getting your kit…</h1>
+      <p class="lede" style="margin-top: 16px">This takes a few seconds.</p>
+      <noscript><p class="form-note error">This page needs JavaScript. Please turn it on in your browser and refresh the page.</p></noscript>
+    </section>
+    <section data-show="ready" hidden>
+      <h1>Your Remote-Ready Kit 2027 is ready.</h1>
+      <p class="lede" style="margin: 16px 0 24px">Your download should start by itself. If it doesn’t, use the button.</p>
+      <p><a class="btn" id="open-kit">Open the kit</a></p>
+      <p class="small" style="margin-top: 24px">Can’t find it? Look in the Downloads folder on your phone or laptop. If nothing happens, open the link from your email in Chrome or Safari.</p>
+    </section>
+    <section data-show="bad-link" hidden>
+      <h1>This kit link doesn’t work</h1>
+      <p class="lede" style="margin: 16px 0 24px">Sorry about that. Part of the link may be missing. Sign up again and we’ll email you a new one. It’s free.</p>
+      <p><a class="btn" href="/kit.html">Get the free kit</a></p>
+    </section>
+    <section data-show="failed" hidden>
+      <h1>We couldn’t get your kit just now</h1>
+      <p class="lede" style="margin: 16px 0 24px">Your link is fine. Please check your internet and try again.</p>
+      <p><button class="btn" type="button" id="try-again">Try again</button></p>
+    </section>
+  </div>
+</Base>
+<script>
+  import { getKit } from '../lib/worker';
+  import { showOnly } from '../lib/show';
+  const FILE = 'Remote-Ready-Kit-2027.pdf';
+  const page = document.querySelector<HTMLElement>('#kit-download')!;
+  const button = document.querySelector<HTMLAnchorElement>('#open-kit')!;
+
+  async function load() {
+    const token = new URLSearchParams(location.search).get('token');
+    if (!token) return showOnly(page, 'bad-link');
+    showOnly(page, 'loading');
+    const kit = await getKit(token);
+    if (typeof kit === 'string') return showOnly(page, kit);
+    const address = URL.createObjectURL(kit);
+    button.href = address;
+    // Open the PDF in a new tab where the browser can show one. Otherwise save it.
+    if (navigator.pdfViewerEnabled) button.target = '_blank';
+    else button.download = FILE;
+    showOnly(page, 'ready');
+    const download = document.createElement('a');
+    download.href = address;
+    download.download = FILE;
+    download.click();
+  }
+  document.querySelector('#try-again')!.addEventListener('click', load);
+  load();
+</script>

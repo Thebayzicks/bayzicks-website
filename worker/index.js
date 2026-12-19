@@ -24,7 +24,8 @@ function jsonResponse(data, status, origin) {
 
 // Address shown at the bottom of every email. Fill this in.
 const MAIL_ADDRESS = "Lagos, Nigeria";
-const WORKER_URL = "https://bayzicks-api.thebayzicks.workers.dev";
+// Every link in the emails opens a page here, so nobody sees the Worker's own address.
+const SITE_URL = "https://bayzicks.com";
 
 // Signed token so only the real email owner's link can unsubscribe them.
 async function unsubToken(email, env) {
@@ -45,13 +46,22 @@ let kitBytes = null;
 // The secret part of the kit link. It only ever goes out in the welcome email.
 async function kitToken(env) { return unsubToken("kit:" + KIT_FILE, env); }
 
-async function handleKit(url, env) {
-  const t = url.searchParams.get("t") || "";
-  if (!KIT_PDF_BASE64 || !env.BREVO_API_KEY || t !== (await kitToken(env))) {
-    return new Response(
-      `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bayzicks</title><body style="font-family:Arial,sans-serif;max-width:480px;margin:15vh auto;padding:0 20px;text-align:center;color:#15171C"><h2>This kit link does not work.</h2><p>Sign up on Bayzicks and we will email you your free kit.</p><p><a href="https://bayzicks.com" style="color:#0B6B4F">Go to Bayzicks</a></p></body>`,
-      { status: 403, headers: { "Content-Type": "text/html; charset=utf-8", "X-Robots-Tag": "noindex" } }
-    );
+// Only the page bayzicks.com/kit-download can fetch the PDF. Anyone who opens this
+// address directly, such as from an older email, is sent to that page.
+async function handleKit(request, url, env) {
+  const t = url.searchParams.get("token") || url.searchParams.get("t") || "";
+  if (request.headers.get("Origin") !== SITE_URL) {
+    return new Response(null, {
+      status: 302,
+      headers: { "Location": `${SITE_URL}/kit-download?token=${encodeURIComponent(t)}`, "Cache-Control": "no-store", "Vary": "Origin" },
+    });
+  }
+  const headers = { "Access-Control-Allow-Origin": SITE_URL, "Vary": "Origin", "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" };
+  if (!KIT_PDF_BASE64 || !env.BREVO_API_KEY) {
+    return new Response("The kit is not set up", { status: 500, headers });
+  }
+  if (t !== (await kitToken(env))) {
+    return new Response("This kit link does not work", { status: 403, headers });
   }
   if (!kitBytes) {
     const raw = atob(KIT_PDF_BASE64);
@@ -59,13 +69,34 @@ async function handleKit(url, env) {
     for (let i = 0; i < raw.length; i++) kitBytes[i] = raw.charCodeAt(i);
   }
   return new Response(kitBytes, {
-    headers: {
-      "Content-Type": "application/pdf",
-      "Content-Disposition": `inline; filename="${KIT_FILE}"`,
-      "Cache-Control": "private, no-store",
-      "X-Robots-Tag": "noindex",
-    },
+    headers: { ...headers, "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${KIT_FILE}"` },
   });
+}
+
+// The page bayzicks.com/unsubscribe calls this. Links in older emails are sent to that page.
+async function handleUnsubscribe(request, url, env, origin) {
+  if (request.method === "GET") {
+    return new Response(null, { status: 302, headers: { "Location": `${SITE_URL}/unsubscribe${url.search}`, "Cache-Control": "no-store" } });
+  }
+  if (request.method !== "POST") return jsonResponse({ error: "Method not allowed" }, 405, origin);
+  let body;
+  try { body = await request.json(); } catch { return jsonResponse({ error: "Request body must be valid JSON" }, 400, origin); }
+  const email = clean(body.email, 320).toLowerCase();
+  if (!env.BREVO_API_KEY) return jsonResponse({ error: "Service is not configured" }, 500, origin);
+  if (!email || clean(body.token, 100) !== (await unsubToken(email, env))) {
+    return jsonResponse({ error: "This unsubscribe link is not valid" }, 403, origin);
+  }
+  try {
+    const r = await fetch("https://api.brevo.com/v3/contacts/" + encodeURIComponent(email), {
+      method: "PUT",
+      headers: { "api-key": env.BREVO_API_KEY, "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ emailBlacklisted: true }),
+    });
+    // 404 means Brevo has no such contact, so there is nobody left to email.
+    if (r.ok || r.status === 404) return jsonResponse({ success: true }, 200, origin);
+    console.error("Brevo unsubscribe failed", r.status, await r.text());
+  } catch (err) { console.error("Brevo unsubscribe error", err); }
+  return jsonResponse({ error: "Could not unsubscribe you. Please try again." }, 502, origin);
 }
 
 // Saves the "Let's find your path" chat answers and emails them to Sherry.
@@ -130,7 +161,6 @@ async function handleIntake(request, env, origin) {
 // ---- Free webinar registration (webinar.html) ----
 // Edit these lines when the plan changes.
 const WEBINAR_TITLE = "The Digital Economy Map";
-const SITE_URL = "https://bayzicks.com";
 
 async function handleRegister(request, env, origin) {
   if (request.method !== "POST") return jsonResponse({ error: "Method not allowed" }, 405, origin);
@@ -160,7 +190,7 @@ async function handleRegister(request, env, origin) {
   } catch (err) { console.error("Brevo register contact error", err); }
 
   // Confirmation to the person who registered.
-  const unsubUrl = `${WORKER_URL}/unsubscribe?e=${encodeURIComponent(email)}&t=${await unsubToken(email, env)}`;
+  const unsubUrl = `${SITE_URL}/unsubscribe?e=${encodeURIComponent(email)}&t=${await unsubToken(email, env)}`;
   const hi = name ? "Hi " + escHtml(name.split(" ")[0]) + "," : "Hi,";
   const watchUrl = `${SITE_URL}/watch.html?t=${Date.now()}`;
   const linkLine = `<p><strong>Your personal link:</strong><br><a href="${watchUrl}" style="color:#0a8f6a;font-weight:bold;">${watchUrl}</a><br>Open it to watch the session. It starts 5 minutes after you open it for the first time, and you can come back and rewatch any time.</p>`;
@@ -269,25 +299,11 @@ export default {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders(origin) });
     }
-    if (url.pathname === "/unsubscribe" && request.method === "GET") {
-      const e = (url.searchParams.get("e") || "").trim().toLowerCase();
-      const t = url.searchParams.get("t") || "";
-      const page = (msg) => new Response(
-        `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bayzicks</title><body style="font-family:Arial,sans-serif;max-width:480px;margin:15vh auto;padding:0 20px;text-align:center;color:#222"><h2>${msg}</h2><p><a href="https://bayzicks.com" style="color:#1f3d2b">Back to Bayzicks</a></p></body>`,
-        { headers: { "Content-Type": "text/html; charset=utf-8" } }
-      );
-      if (!e || !env.BREVO_API_KEY || (await unsubToken(e, env)) !== t) {
-        return page("This unsubscribe link is not valid. Email thebayzicks@gmail.com and I will remove you.");
-      }
-      await fetch("https://api.brevo.com/v3/contacts/" + encodeURIComponent(e), {
-        method: "PUT",
-        headers: { "api-key": env.BREVO_API_KEY, "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ emailBlacklisted: true }),
-      });
-      return page("You have been unsubscribed. You will not get more emails from Bayzicks.");
+    if (url.pathname === "/unsubscribe") {
+      return handleUnsubscribe(request, url, env, origin);
     }
     if (url.pathname === "/kit" && request.method === "GET") {
-      return handleKit(url, env);
+      return handleKit(request, url, env);
     }
     if (url.pathname === "/vote") {
       return handleVote(request, env, origin);
@@ -355,10 +371,10 @@ export default {
     }
 
     // 2) Send ONE welcome email with a button that opens the kit.
-    const KIT_URL = `${WORKER_URL}/kit?t=${await kitToken(env)}`;
+    const KIT_URL = `${SITE_URL}/kit-download?token=${await kitToken(env)}`;
     const button =
       `<p><a href="${KIT_URL}" style="display:inline-block;background:#0B6B4F;color:#ffffff;padding:12px 20px;border-radius:4px;text-decoration:none;font-weight:bold;">Open the Remote-Ready Kit</a></p>`;
-    const unsubUrl = `${WORKER_URL}/unsubscribe?e=${encodeURIComponent(email.toLowerCase())}&t=${await unsubToken(email, env)}`;
+    const unsubUrl = `${SITE_URL}/unsubscribe?e=${encodeURIComponent(email.toLowerCase())}&t=${await unsubToken(email, env)}`;
     const BOOKING_URL = "https://selar.com/w1s276212u";
     // Paste your paid community link between the quotes.
     // While it is empty, the email leaves the community out.

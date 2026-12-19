@@ -28,7 +28,7 @@ export default defineConfig({
   integrations: [
     addSlashAddresses(),
     sitemap({
-      filter: (page) => !/\/(go|search|404)/.test(new URL(page).pathname),
+      filter: (page) => !/\/(go|search|404|kit-download|unsubscribe)/.test(new URL(page).pathname),
       // Main section pages end in "/", the same as the links on the site.
       serialize: (item) => ({ ...item, url: item.url.replace(/\/(dictionary|guides|roles|roles\/[^/]+)$/, '/$1/') }),
     }),

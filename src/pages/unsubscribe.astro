@@ -1,0 +1,42 @@
+---
+// bayzicks.com/unsubscribe?e=...&t=...: the unsubscribe link in every email opens this page.
+import Base from '../layouts/Base.astro';
+import { EMAIL } from '../lib/site';
+---
+<Base title="Unsubscribe" description="Stop getting emails from Bayzicks." hideFromGoogle>
+  <div class="wrap page narrow" id="unsubscribe" aria-live="polite">
+    <section data-show="loading">
+      <h1>Unsubscribing you…</h1>
+      <noscript><p class="form-note error">This page needs JavaScript. You can also email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and I will remove you.</p></noscript>
+    </section>
+    <section data-show="done" hidden>
+      <h1>You have been unsubscribed</h1>
+      <p class="lede" style="margin: 16px 0 24px">You will not get more emails from Bayzicks.</p>
+      <p><a class="btn plain" href="/">Back to Bayzicks</a></p>
+    </section>
+    <section data-show="bad-link" hidden>
+      <h1>This unsubscribe link doesn’t work</h1>
+      <p class="lede" style="margin-top: 16px">Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and I will remove you.</p>
+    </section>
+    <section data-show="failed" hidden>
+      <h1>We couldn’t unsubscribe you just now</h1>
+      <p class="lede" style="margin: 16px 0 24px">Please check your internet and try again, or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and I will remove you.</p>
+      <p><button class="btn" type="button" id="try-again">Try again</button></p>
+    </section>
+  </div>
+</Base>
+<script>
+  import { unsubscribe } from '../lib/worker';
+  import { showOnly } from '../lib/show';
+  const page = document.querySelector<HTMLElement>('#unsubscribe')!;
+  async function load() {
+    const link = new URLSearchParams(location.search);
+    const email = link.get('e');
+    const token = link.get('t');
+    if (!email || !token) return showOnly(page, 'bad-link');
+    showOnly(page, 'loading');
+    showOnly(page, await unsubscribe(email, token));
+  }
+  document.querySelector('#try-again')!.addEventListener('click', load);
+  load();
+</script>
