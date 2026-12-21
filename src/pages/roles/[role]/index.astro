@@ -1,5 +1,6 @@
 ---
 import Lesson from '../../../layouts/Lesson.astro';
+import LearningPath from '../../../components/LearningPath.astro';
 import ToolsBox from '../../../components/ToolsBox.astro';
 import { dressUp, getLessons, getRoles, lessonUrl, roleId } from '../../../lib/content';
 export async function getStaticPaths() {
@@ -15,5 +16,6 @@ const lessons = await getLessons(id);
   <p class="lede" style="margin: 16px 0 24px">{role.data.summary}</p>
   <p><a class="btn" href={lessonUrl(lessons[0])}>Start lesson 1</a></p>
   <section class="prose" style="margin-top: 40px"><h2>Where this role can lead</h2><div set:html={dressUp(role.rendered?.html)} /></section>
+  {role.data.learningPath && <LearningPath path={role.data.learningPath} heading="Learning path" id="learning-path" />}
   <ToolsBox role={id} />
 </Lesson>

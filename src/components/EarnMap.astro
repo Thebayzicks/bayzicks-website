@@ -1,0 +1,38 @@
+---
+// "Eight ways to earn online": the map on Lesson 2 and on the library home page.
+import { getLibraryLessons, libraryLessonUrl } from '../lib/content';
+const lessons = await getLibraryLessons('digital-economy');
+const url = (n: number) => libraryLessonUrl(lessons.find((l) => l.data.lesson === n)!);
+const groups = [
+  { name: 'Sell your time', paths: [['Remote job', 'Roles library', '/roles/'], ['Freelancing', 'Lesson 3', url(3)]] },
+  { name: 'Sell what you make', paths: [['Digital products', 'Lesson 4', url(4)], ['Courses and coaching', 'Lesson 5', url(5)], ['E-commerce', 'Lesson 8', url(8)], ['SaaS and software', 'Lesson 12', url(12)]] },
+  { name: 'Sell attention and trust', paths: [['Content creation', 'Lesson 6', url(6)], ['Affiliate marketing', 'Lesson 7', url(7)]] },
+];
+---
+<figure class="map" aria-labelledby="map-title">
+  <figcaption class="card-title" id="map-title">Eight ways to earn online, grouped by what you sell</figcaption>
+  <div class="columns">
+    {groups.map((g) => (
+      <div class="column">
+        <p>{g.name}</p>
+        <ul>{g.paths.map(([name, where, link]) => <li><a href={link}><strong>{name}</strong><span>{where}</span></a></li>)}</ul>
+      </div>
+    ))}
+  </div>
+  <p class="band-all"><a href={url(9)}>Digital marketing (Lesson 9)</a> and AI (Lessons <a href={url(10)} aria-label="Lesson 10, AI explained">10</a>, <a href={url(11)} aria-label="Lesson 11, AI agents and automation">11</a>) help every path</p>
+</figure>
+<style>
+  .map { margin: 28px 0 32px; font-size: 16px; line-height: 1.45; }
+  .columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+  .column { padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+  .column p { margin: 0 0 12px; font-weight: 700; color: var(--ink); }
+  .column ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .column a { display: block; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--paper); color: var(--ink); }
+  .column a:hover { border-color: var(--green); text-decoration: none; }
+  .column strong { display: block; font-weight: 600; }
+  .column span { font-size: 14px; color: var(--green); }
+  .band-all { margin: 14px 0 0; padding: 14px 18px; border-radius: 8px; background: var(--green); color: #fff; font-weight: 600; text-align: center; }
+  .band-all a { color: #fff; text-decoration: underline; }
+  .band-all a:focus-visible { outline-color: #fff; }
+  @media (max-width: 700px) { .columns { grid-template-columns: minmax(0, 1fr); } }
+</style>

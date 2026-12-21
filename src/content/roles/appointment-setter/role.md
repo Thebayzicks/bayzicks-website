@@ -3,6 +3,24 @@ title: "Appointment Setter"
 group: "Sales"
 order: 3
 summary: "An appointment setter talks to possible customers, checks if they are a good fit, and books them into a sales call with a closer or business owner."
+learningPath:
+  intro: "These courses help you go deeper after this role path. Start with the free ones. Take a paid one only when you are sure this is the role for you. Prices and free offers change, so check each page first."
+  checked: "December 2026"
+  free:
+    - course: "[Inbound Sales certification](https://academy.hubspot.com/courses/inbound-sales)"
+      from: "HubSpot Academy"
+      certificate: "Free"
+    - course: "[Sales and CRM badges on Trailhead](https://trailhead.salesforce.com/)"
+      from: "Salesforce"
+      certificate: "Free badges"
+    - course: "[Courses on CRMs and lead tracking](https://academy.hubspot.com/)"
+      from: "HubSpot Academy"
+      certificate: "Free on certification courses"
+  paid:
+    - course: "[Salesforce Sales Development Representative Professional Certificate](https://www.coursera.org/professional-certificates/sales-development-representative)"
+      from: "Salesforce, on Coursera"
+      pay: "Coursera subscription"
+      why: "The next step up from appointment setting is SDR, and this teaches that role"
 ---
 
 Setting is one of the fastest ways into sales. Many closers and sales managers started as setters.

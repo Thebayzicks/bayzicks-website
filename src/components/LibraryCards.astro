@@ -5,7 +5,7 @@ import libraries from '../data/libraries.json';
   {libraries.map((l) => {
     const Tag = l.open ? 'a' : 'div';
     return (
-      <Tag class="card stack" style="gap: 8px" href={l.open ? '/libraries#remote-work' : undefined}>
+      <Tag class="card stack" style="gap: 8px" href={l.url}>
         <span class:list={['eyebrow', { green: l.open }]} style="margin: 0">{l.open ? 'Open now' : 'Coming soon'}</span>
         <span class="card-title">{l.name}</span>
         <span class="card-text">{l.text}</span>

@@ -1,0 +1,14 @@
+---
+// Library pages, with the lesson menu.
+import LessonMenu from './LessonMenu.astro';
+import { getLibraryLessons, lessonSlug, libraryLessonUrl, libraryUrl } from '../lib/content';
+interface Props { title: string; description: string; library: string; libraryTitle: string; current?: string }
+const { title, description, library, libraryTitle, current } = Astro.props;
+const items = [
+  { url: libraryUrl(library), name: 'About this library', here: !current },
+  ...(await getLibraryLessons(library)).map((l) => ({ url: libraryLessonUrl(l), name: l.data.title, number: l.data.lesson, here: lessonSlug(l) === current })),
+];
+---
+<LessonMenu title={title} description={description} kind="Library" heading={libraryTitle} items={items}>
+  <slot />
+</LessonMenu>

@@ -1,5 +1,5 @@
 [
-  { "name": "Remote Work", "open": true, "text": "How remote jobs work, where to find them, and how to get ready for one.", "topics": "Remote jobs · Freelancing · Starting online" },
-  { "name": "Digital Economy and AI", "open": false, "text": "How the online economy works, and how to use AI tools in your work.", "topics": "AI tools · Automations · Building a company" },
+  { "name": "Remote Work", "open": true, "url": "/libraries#remote-work", "text": "How remote jobs work, where to find them, and how to get ready for one.", "topics": "Remote jobs · Freelancing · Starting online" },
+  { "name": "The Digital Economy", "open": true, "url": "/libraries/digital-economy/", "text": "Beyond remote jobs: every way people earn online.", "topics": "Freelancing · Digital products · Content · AI" },
   { "name": "E-commerce", "open": false, "text": "How online stores run, from product to payment to delivery.", "topics": "Online stores · Dropshipping · AI e-commerce" }
 ]

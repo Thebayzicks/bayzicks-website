@@ -1,0 +1,53 @@
+---
+// One template for every library lesson.
+import { getCollection, render } from 'astro:content';
+import Library from '../../../layouts/Library.astro';
+import EarnMap from '../../../components/EarnMap.astro';
+import LearningPath from '../../../components/LearningPath.astro';
+import LastUpdated from '../../../components/LastUpdated.astro';
+import WordPills from '../../../components/WordPills.astro';
+import { dressUp, getLibraryLessons, lessonSlug, libraryLessonUrl, libraryUrl, roleId } from '../../../lib/content';
+export async function getStaticPaths() {
+  const pages = [];
+  for (const library of await getCollection('libraries')) {
+    const all = await getLibraryLessons(roleId(library));
+    all.forEach((lesson, i) => pages.push({
+      params: { library: roleId(library), lesson: lessonSlug(lesson) },
+      props: { library, lesson, before: all[i - 1], after: all[i + 1], total: all.length },
+    }));
+  }
+  return pages;
+}
+const { library, lesson, before, after, total } = Astro.props;
+const id = roleId(library);
+const d = lesson.data;
+const { headings } = await render(lesson);
+const parts = [
+  ...headings.filter((h) => h.depth === 2),
+  ...(d.words.length ? [{ slug: 'words-to-know', text: 'Words to know' }] : []),
+  ...(d.learningPath ? [{ slug: 'free-learning-path', text: 'Free learning path' }] : []),
+];
+// A line with [[map]] in the writing is where the "Eight ways to earn" map goes.
+const [top, bottom] = dressUp(lesson.rendered?.html).split('<p>[[map]]</p>');
+---
+<Library title={`${d.title}: ${library.data.title} lesson ${d.lesson}`} description={`Lesson ${d.lesson} of ${total} in the free Bayzicks library ${library.data.title}: ${d.title}.`} library={id} libraryTitle={library.data.title} current={lessonSlug(lesson)}>
+  <p class="crumbs"><a href="/libraries">Libraries</a> / <a href={libraryUrl(id)}>{library.data.title}</a> / {d.title}</p>
+  <p class="row-tag">Lesson {d.lesson} of {total}</p>
+  <h1>{d.title}</h1>
+  {parts.length > 2 && (
+    <nav class="card" style="margin: 24px 0 32px" aria-label="In this lesson">
+      <p class="question">In this lesson</p>
+      <ul style="margin: 0; padding-left: 20px; line-height: 1.9">{parts.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+    </nav>
+  )}
+  <div class="prose" style="margin-top: 28px" set:html={top} />
+  {bottom && <EarnMap />}
+  {bottom && <div class="prose" set:html={bottom} />}
+  {d.words.length > 0 && <section class="card" style="margin-top: 32px" id="words-to-know"><h2 class="card-title" style="margin-bottom: 14px">Words to know</h2><WordPills words={d.words} /></section>}
+  {d.learningPath && <LearningPath path={d.learningPath} heading="Free learning path" id="free-learning-path" />}
+  <LastUpdated file={lesson.filePath} />
+  <nav class="pager" aria-label="Previous and next lessons">
+    {before ? <a class="btn plain" href={libraryLessonUrl(before)}>Previous: {before.data.title}</a> : <a class="btn plain" href={libraryUrl(id)}>Previous: About this library</a>}
+    {after ? <a class="btn dark" href={libraryLessonUrl(after)}>Next: {after.data.title}</a> : <a class="btn dark" href="/find-your-path">Next: Find your path</a>}
+  </nav>
+</Library>

@@ -1,0 +1,40 @@
+---
+// The page shape for every lesson: the menu on the left, the writing on the right.
+// On phones the menu moves to the top.
+import Base from './Base.astro';
+interface Item { url: string; name: string; number?: number; here: boolean }
+interface Props { title: string; description: string; kind: string; heading: string; items: Item[] }
+const { title, description, kind, heading, items } = Astro.props;
+---
+<Base title={title} description={description}>
+  <div class="wrap page lesson-page">
+    <details class="lesson-menu" open>
+      <summary><span class="eyebrow">{kind}</span><span class="card-title">{heading}</span></summary>
+      <nav aria-label="Lessons">
+        {items.map((i) => <a href={i.url} aria-current={i.here ? 'page' : undefined}><span>{i.number}</span>{i.name}</a>)}
+      </nav>
+    </details>
+    <article><slot /></article>
+  </div>
+</Base>
+<script>
+  // On phones the lesson menu starts closed so the lesson comes first.
+  if (window.matchMedia('(max-width: 900px)').matches) document.querySelector('.lesson-menu')!.removeAttribute('open');
+</script>
+<style>
+  .lesson-page { display: grid; grid-template-columns: 290px minmax(0, 780px); gap: 48px; align-items: start; }
+  .lesson-menu { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px 0; }
+  summary { display: block; position: relative; padding: 0 20px 12px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary .eyebrow { display: block; margin-bottom: 2px; }
+  nav a { display: flex; gap: 10px; padding: 11px 20px; color: var(--ink); font-size: 15px; line-height: 1.4; }
+  nav a span { min-width: 18px; color: var(--quiet); }
+  nav a[aria-current] { background: var(--green-soft); color: var(--green); font-weight: 600; }
+  @media (min-width: 901px) { .lesson-menu { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow: auto; } }
+  @media (max-width: 900px) {
+    .lesson-page { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .lesson-menu:not([open]) summary { padding-bottom: 0; }
+    summary::after { content: 'See lessons'; position: absolute; right: 20px; top: -2px; font-size: 14px; font-weight: 600; color: var(--green); }
+    [open] summary::after { content: 'Close'; }
+  }
+</style>

@@ -30,7 +30,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => !/\/(go|search|404|kit-download|unsubscribe)/.test(new URL(page).pathname),
       // Main section pages end in "/", the same as the links on the site.
-      serialize: (item) => ({ ...item, url: item.url.replace(/\/(dictionary|guides|roles|roles\/[^/]+)$/, '/$1/') }),
+      serialize: (item) => ({ ...item, url: item.url.replace(/\/(dictionary|guides|roles|(?:roles|libraries)\/[^/]+)$/, '/$1/') }),
     }),
   ],
 });

@@ -1,0 +1,25 @@
+---
+// The home page of a library: what it is, the map and the list of lessons.
+import { getCollection } from 'astro:content';
+import Library from '../../../layouts/Library.astro';
+import EarnMap from '../../../components/EarnMap.astro';
+import { dressUp, getLibraryLessons, libraryLessonUrl, roleId } from '../../../lib/content';
+export async function getStaticPaths() {
+  return (await getCollection('libraries')).map((library) => ({ params: { library: roleId(library) }, props: { library } }));
+}
+const { library } = Astro.props;
+const id = roleId(library);
+const lessons = await getLibraryLessons(id);
+---
+<Library title={library.data.title} description={library.data.summary} library={id} libraryTitle={library.data.title}>
+  <p class="crumbs"><a href="/libraries">Libraries</a> / {library.data.title}</p>
+  <h1>{library.data.title}</h1>
+  <p class="lede" style="margin: 16px 0 24px">{library.data.summary}</p>
+  <p><a class="btn" href={libraryLessonUrl(lessons[0])}>Start lesson 1</a></p>
+  {id === 'digital-economy' && <EarnMap />}
+  <section class="prose" style="margin-top: 40px" set:html={dressUp(library.rendered?.html)} />
+  <section style="margin-top: 40px">
+    <h2>Lessons</h2>
+    <div class="rows">{lessons.map((l) => <a href={libraryLessonUrl(l)}><span class="row-tag">Lesson {l.data.lesson}</span><span class="row-title">{l.data.title}</span></a>)}</div>
+  </section>
+</Library>

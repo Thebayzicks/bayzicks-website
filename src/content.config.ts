@@ -6,6 +6,15 @@ import { z } from 'astro/zod';
 
 const question = z.object({ question: z.string(), answer: z.string() });
 
+// Courses to take after a lesson or role. Links are written as [name](address).
+const learningPath = z.object({
+  intro: z.string().optional(),
+  checked: z.string(), // when someone last checked the courses
+  free: z.array(z.object({ course: z.string(), from: z.string(), certificate: z.string() })),
+  paidOption: z.string().optional(), // one line, used in the libraries
+  paid: z.array(z.object({ course: z.string(), from: z.string(), pay: z.string(), why: z.string() })).default([]),
+}).optional();
+
 const dictionary = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/dictionary' }),
   schema: z.object({
@@ -23,7 +32,7 @@ const dictionary = defineCollection({
 // Each role folder has one role.md (about the role) and numbered lesson files.
 const roles = defineCollection({
   loader: glob({ pattern: '*/role.md', base: './src/content/roles' }),
-  schema: z.object({ title: z.string(), group: z.string(), order: z.number(), summary: z.string() }),
+  schema: z.object({ title: z.string(), group: z.string(), order: z.number(), summary: z.string(), learningPath }),
 });
 
 const lessons = defineCollection({
@@ -34,6 +43,17 @@ const lessons = defineCollection({
     words: z.array(z.string()).default([]),
     quiz: z.array(question).optional(),
   }),
+});
+
+// Each library folder has one library.md (its home page) and numbered lesson files.
+const libraries = defineCollection({
+  loader: glob({ pattern: '*/library.md', base: './src/content/libraries' }),
+  schema: z.object({ title: z.string(), order: z.number(), summary: z.string() }),
+});
+
+const libraryLessons = defineCollection({
+  loader: glob({ pattern: '*/[0-9]*.md', base: './src/content/libraries' }),
+  schema: z.object({ title: z.string(), lesson: z.number(), words: z.array(z.string()).default([]), learningPath }),
 });
 
 const guides = defineCollection({
@@ -61,4 +81,4 @@ const tools = defineCollection({
   }),
 });
 
-export const collections = { dictionary, roles, lessons, guides, tools };
+export const collections = { dictionary, roles, lessons, libraries, libraryLessons, guides, tools };

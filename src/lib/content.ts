@@ -13,7 +13,8 @@ export async function getWords() {
 export async function linkWords(names: string[]) {
   const words = await getWords();
   return names.map((name) => {
-    const found = words.find((w) => key(w.data.title) === key(name));
+    // "CAC" also finds "Customer acquisition cost (CAC)".
+    const found = words.find((w) => key(w.data.title) === key(name) || w.data.title.endsWith(`(${name})`));
     return { name, url: found && `/dictionary/${found.id}` };
   });
 }
@@ -31,10 +32,22 @@ export async function getLessons(role: string) {
   return lessons.sort((a, b) => a.data.lesson - b.data.lesson);
 }
 
+// Libraries work the same way as roles: a folder with a home page and numbered lessons.
+export const libraryUrl = (id: string) => `/libraries/${id}/`;
+export const libraryLessonUrl = (entry: { id: string }) => libraryUrl(roleId(entry)) + lessonSlug(entry);
+export async function getLibraryLessons(library: string) {
+  const lessons = await getCollection('libraryLessons', (l) => roleId(l) === library);
+  return lessons.sort((a, b) => a.data.lesson - b.data.lesson);
+}
+
 export async function getGuides() {
   return (await getCollection('guides')).sort((a, b) => +b.data.date - +a.data.date || a.id.localeCompare(b.id));
 }
 export const guideUrl = (g: CollectionEntry<'guides'>) => g.data.link ?? `/guides/${g.id}`;
+
+// Turns [name](address) into a link that opens in a new tab.
+export const newTabLinks = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  .replace(/\[([^\]]+)\]\((https:[^)"]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1<span class="hidden-label"> (opens in a new tab)</span></a>');
 
 // Puts practice sections in a green box, lets wide tables scroll on phones, and
 // keeps each line of a quoted example (lines that start with >) on its own line.
@@ -45,6 +58,6 @@ export function dressUp(html = '') {
     .replace(/<table>/g, '<div class="table-scroll" tabindex="0" role="region" aria-label="Table"><table>')
     .replace(/<\/table>/g, '</table></div>')
     .split(/(?=<h2)/)
-    .map((part) => (/^<h2[^>]*>(Practise for free|Practice task|Your task)<\/h2>/.test(part) ? `<section class="practice">${part}</section>` : part))
+    .map((part) => (/^<h2[^>]*>(Practise for free|Practice task|Your task|Your first step)<\/h2>/.test(part) ? `<section class="practice">${part}</section>` : part))
     .join('');
 }
