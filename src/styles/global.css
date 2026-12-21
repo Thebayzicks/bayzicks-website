@@ -77,6 +77,11 @@ span.pill { color: var(--quiet); }
 .row-tag { font-size: 13px; font-weight: 600; color: var(--green); }
 .row-text { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); }
 
+/* Small labels, such as "Free certificate" and "Paid" */
+.tag { display: inline-block; padding: 3px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--card); color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.tag.free { border-color: var(--green-line); background: var(--green-soft); color: var(--green-dark); }
+.tag.dark { border-color: var(--ink); background: var(--ink); color: #fff; }
+
 /* Letters */
 .letters { display: flex; flex-wrap: wrap; gap: 4px; }
 .letters.small-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
@@ -103,6 +108,7 @@ span.pill { color: var(--quiet); }
 .prose > h2:first-child { margin-top: 0; }
 .prose ul, .prose ol { padding-left: 22px; margin: 0 0 16px; }
 .prose li { margin-bottom: 6px; }
+.prose .contains-task-list { list-style: none; padding-left: 0; }
 .prose a { text-decoration: underline; }
 .prose blockquote { margin: 0 0 12px; padding: 14px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
 .prose blockquote p:last-child { margin: 0; }

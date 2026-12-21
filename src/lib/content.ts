@@ -45,6 +45,9 @@ export async function getGuides() {
 }
 export const guideUrl = (g: CollectionEntry<'guides'>) => g.data.link ?? `/guides/${g.id}`;
 
+// "Step 1: Understand AI" becomes "step-1-understand-ai", so links can jump to it.
+export const spotName = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 // Turns [name](address) into a link that opens in a new tab.
 export const newTabLinks = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/\[([^\]]+)\]\((https:[^)"]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1<span class="hidden-label"> (opens in a new tab)</span></a>');
@@ -55,9 +58,10 @@ export function dressUp(html = '') {
   return html
     .replace(/<blockquote>[\s\S]*?<\/blockquote>/g, (quote) =>
       quote.replace(/<p>[\s\S]*?<\/p>/g, (p) => p.replace(/(?:<br\s*\/?>)?\n/g, '<br>\n')))
+    .replace(/<input type="checkbox"[^>]*>/g, '<span aria-hidden="true">☐</span>')
     .replace(/<table>/g, '<div class="table-scroll" tabindex="0" role="region" aria-label="Table"><table>')
     .replace(/<\/table>/g, '</table></div>')
     .split(/(?=<h2)/)
-    .map((part) => (/^<h2[^>]*>(Practise for free|Practice task|Your task|Your first step)<\/h2>/.test(part) ? `<section class="practice">${part}</section>` : part))
+    .map((part) => (/^<h2[^>]*>(Practise for free|Practice task|Your task|Your first step|Try it now)<\/h2>/.test(part) ? `<section class="practice">${part}</section>` : part))
     .join('');
 }

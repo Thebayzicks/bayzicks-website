@@ -1,0 +1,29 @@
+---
+// The picture in "Your first automation": five boxes with arrows between them.
+const steps = [
+  ['1. Form is filled', 'Trigger: a new sign-up'],
+  ['2. Add a row to a sheet', 'Action: Google Sheets'],
+  ['3. AI drafts a reply', 'Action: an AI step'],
+  ['4. You check it', 'Human approval'],
+  ['5. Email is sent', 'Action: Gmail or Outlook'],
+];
+---
+<figure aria-labelledby="flow-title">
+  <figcaption class="card-title" id="flow-title">The automation runs the steps, and you check before it sends</figcaption>
+  <ol>{steps.map(([name, kind]) => <li class:list={{ you: kind === 'Human approval' }}><strong>{name}</strong><span>{kind}</span></li>)}</ol>
+</figure>
+<style>
+  figure { margin: 28px 0 32px; line-height: 1.4; }
+  ol { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; margin: 18px 0 0; padding: 0; }
+  li { position: relative; padding: 14px 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--card); }
+  li strong { display: block; margin-bottom: 6px; font-size: 16px; }
+  li span { font-size: 14px; color: var(--quiet); }
+  li:not(:last-child)::after { content: '→' / ''; position: absolute; left: 100%; top: 50%; width: 28px; translate: 0 -50%; text-align: center; font-size: 20px; color: var(--green); }
+  .you { border-color: var(--green); background: var(--green); color: #fff; }
+  .you span { color: #fff; }
+  @media (max-width: 700px) {
+    ol { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+    li { padding: 14px 18px; }
+    li:not(:last-child)::after { content: '↓' / ''; left: 0; top: 100%; width: 100%; height: 34px; line-height: 34px; translate: none; }
+  }
+</style>

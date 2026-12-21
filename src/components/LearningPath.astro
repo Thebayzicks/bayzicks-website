@@ -1,33 +1,25 @@
 ---
-// Courses to take next: free ones in order, then paid ones in a grey box so they never look free.
+// Courses to take next: free ones first, then paid ones in a grey box so they never look free.
+// A lesson that is all about courses can group them into steps, each with its own heading.
 import type { CollectionEntry } from 'astro:content';
-import { newTabLinks } from '../lib/content';
-interface Props { path: NonNullable<CollectionEntry<'libraryLessons'>['data']['learningPath']>; heading: string; id: string }
+import CourseList from './CourseList.astro';
+import { newTabLinks, spotName } from '../lib/content';
+interface Props { path: NonNullable<CollectionEntry<'libraryLessons'>['data']['learningPath']>; heading?: string; id?: string }
 const { path, heading, id } = Astro.props;
-// "Paid (the course is free)" becomes the tag "Paid certificate" and the note "the course is free".
-const tag = (text: string) => /badge/.test(text) ? 'Free badge' : text === 'Free courses' || text.startsWith('None') ? 'No certificate' : text.startsWith('Paid') ? 'Paid certificate' : 'Free certificate';
-const note = (text: string) => text.replace(/^(Free digital badge|Free badges|Free courses|Free|Paid|None)\s*/, '').replace(/exam \(/, 'exam, ').replace(/[()]/g, '');
 ---
 <section class="path" id={id}>
-  <h2>{heading}</h2>
+  {heading && <h2>{heading}</h2>}
   {path.intro && <p>{path.intro}</p>}
-  {path.paid.length > 0 && <h3>Free</h3>}
-  <ol class="card">
-    {path.free.map((c, i) => (
-      <li>
-        <span class="step" aria-hidden="true">{i + 1}</span>
-        <div><span set:html={newTabLinks(c.course)} /><span class="small">{c.from}</span></div>
-        <div class="cert"><span class:list={['tag', { free: tag(c.certificate).startsWith('Free') }]}>{tag(c.certificate)}</span>{note(c.certificate) && <span class="small">{note(c.certificate)}</span>}</div>
-      </li>
-    ))}
-  </ol>
+  {path.steps.map((s) => <Fragment><h2 id={spotName(s.name)}>{s.name}</h2><CourseList courses={s.free} /></Fragment>)}
+  {path.free.length > 0 && path.paid.length > 0 && <h3>Free</h3>}
+  {path.free.length > 0 && <CourseList courses={path.free} numbered />}
   {path.paidOption && (
     <div class="paid">
       <p class="paid-head"><strong>Paid option</strong>{!path.paidOption.startsWith('none') && <span class="tag dark">Paid</span>}</p>
       <p set:html={newTabLinks(path.paidOption[0].toUpperCase() + path.paidOption.slice(1))} />
     </div>
   )}
-  {path.paid.length > 0 && <h3>Paid</h3>}
+  {path.paid.length > 0 && (path.steps.length ? <h2 id="paid-options">Paid options</h2> : <h3>Paid</h3>)}
   {path.paid.map((c) => (
     <div class="paid">
       <p class="paid-head"><span set:html={newTabLinks(c.course)} /><span class="tag dark">Paid</span></p>
@@ -36,29 +28,17 @@ const note = (text: string) => text.replace(/^(Free digital badge|Free badges|Fr
       <p><strong>Why take it:</strong> {c.why}</p>
     </div>
   ))}
-  <p class="small">Last checked: {path.checked}</p>
+  <p class="small">{path.note} Last checked: {path.checked}</p>
 </section>
 <style>
   .path { margin-top: 44px; line-height: 1.5; }
-  .path > h2 { margin-bottom: 14px; }
+  .path > h2 { margin: 36px 0 14px; }
+  .path > h2:first-child { margin-top: 0; }
   .path > h3 { margin: 24px 0 12px; font-size: 20px; }
-  .path :global(a) { font-weight: 600; text-decoration: underline; }
-  ol { list-style: none; margin: 0 0 16px; padding-block: 4px; }
-  li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-  li:last-child { border-bottom: 0; }
-  li .small { display: block; }
-  .step { font-weight: 700; color: var(--quiet); }
-  .cert { max-width: 190px; text-align: right; }
-  .tag { display: inline-block; padding: 3px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--card); color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
-  .tag.free { border-color: var(--green-line); background: var(--green-soft); color: var(--green-dark); }
-  .tag.dark { border-color: var(--ink); background: var(--ink); color: #fff; }
   .paid { margin-bottom: 14px; padding: 18px 22px; border: 1px solid #d5d6d8; border-radius: 8px; background: #ececee; }
+  .paid :global(a) { font-weight: 600; text-decoration: underline; }
   .paid p { margin-bottom: 8px; }
   .paid p:last-child { margin-bottom: 0; }
   .paid .small { color: var(--muted); }
   .paid-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-  @media (max-width: 560px) {
-    li { grid-template-columns: 22px minmax(0, 1fr); }
-    .cert { grid-column: 2; max-width: none; margin-top: 4px; text-align: left; }
-  }
 </style>

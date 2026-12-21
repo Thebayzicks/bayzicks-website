@@ -8,6 +8,7 @@ words:
   - "API"
   - "Prompt"
   - "CRM"
+goDeeper: ai-for-work
 learningPath:
   checked: "December 2026"
   free:

@@ -7,10 +7,13 @@ import { z } from 'astro/zod';
 const question = z.object({ question: z.string(), answer: z.string() });
 
 // Courses to take after a lesson or role. Links are written as [name](address).
+const course = z.object({ course: z.string(), from: z.string(), time: z.string().optional(), certificate: z.string() });
 const learningPath = z.object({
   intro: z.string().optional(),
   checked: z.string(), // when someone last checked the courses
-  free: z.array(z.object({ course: z.string(), from: z.string(), certificate: z.string() })),
+  note: z.string().optional(),
+  free: z.array(course).default([]),
+  steps: z.array(z.object({ name: z.string(), free: z.array(course) })).default([]), // for a lesson that is all about courses
   paidOption: z.string().optional(), // one line, used in the libraries
   paid: z.array(z.object({ course: z.string(), from: z.string(), pay: z.string(), why: z.string() })).default([]),
 }).optional();
@@ -45,6 +48,7 @@ const lessons = defineCollection({
   }),
 });
 
+// goDeeper is the folder name of another library to send readers to.
 // Each library folder has one library.md (its home page) and numbered lesson files.
 const libraries = defineCollection({
   loader: glob({ pattern: '*/library.md', base: './src/content/libraries' }),
@@ -53,7 +57,7 @@ const libraries = defineCollection({
 
 const libraryLessons = defineCollection({
   loader: glob({ pattern: '*/[0-9]*.md', base: './src/content/libraries' }),
-  schema: z.object({ title: z.string(), lesson: z.number(), words: z.array(z.string()).default([]), learningPath }),
+  schema: z.object({ title: z.string(), lesson: z.number(), words: z.array(z.string()).default([]), learningPath, goDeeper: z.string().optional() }),
 });
 
 const guides = defineCollection({

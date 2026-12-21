@@ -6,6 +6,7 @@ words:
   - "AI agent"
   - "Automation"
   - "API"
+goDeeper: ai-for-work
 learningPath:
   checked: "December 2026"
   free:

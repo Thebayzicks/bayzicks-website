@@ -1,12 +1,13 @@
 ---
 // One template for every library lesson.
-import { getCollection, render } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 import Library from '../../../layouts/Library.astro';
+import AutomationFlow from '../../../components/AutomationFlow.astro';
 import EarnMap from '../../../components/EarnMap.astro';
 import LearningPath from '../../../components/LearningPath.astro';
 import LastUpdated from '../../../components/LastUpdated.astro';
 import WordPills from '../../../components/WordPills.astro';
-import { dressUp, getLibraryLessons, lessonSlug, libraryLessonUrl, libraryUrl, roleId } from '../../../lib/content';
+import { dressUp, getLibraryLessons, lessonSlug, libraryLessonUrl, libraryUrl, roleId, spotName } from '../../../lib/content';
 export async function getStaticPaths() {
   const pages = [];
   for (const library of await getCollection('libraries')) {
@@ -25,10 +26,13 @@ const { headings } = await render(lesson);
 const parts = [
   ...headings.filter((h) => h.depth === 2),
   ...(d.words.length ? [{ slug: 'words-to-know', text: 'Words to know' }] : []),
-  ...(d.learningPath ? [{ slug: 'free-learning-path', text: 'Free learning path' }] : []),
+  ...(d.learningPath?.steps.map((s) => ({ slug: spotName(s.name), text: s.name })) ?? []),
+  ...(d.learningPath?.free.length ? [{ slug: 'free-learning-path', text: 'Free learning path' }] : []),
+  ...(d.learningPath?.steps.length ? [{ slug: 'paid-options', text: 'Paid options' }] : []),
 ];
-// A line with [[map]] in the writing is where the "Eight ways to earn" map goes.
-const [top, bottom] = dressUp(lesson.rendered?.html).split('<p>[[map]]</p>');
+// A line with [[map]] or [[flow]] in the writing is where that picture goes.
+const [top, picture, bottom] = dressUp(lesson.rendered?.html).split(/<p>\[\[(map|flow)\]\]<\/p>/);
+const deeper = d.goDeeper && (await getEntry('libraries', `${d.goDeeper}/library`))!;
 ---
 <Library title={`${d.title}: ${library.data.title} lesson ${d.lesson}`} description={`Lesson ${d.lesson} of ${total} in the free Bayzicks library ${library.data.title}: ${d.title}.`} library={id} libraryTitle={library.data.title} current={lessonSlug(lesson)}>
   <p class="crumbs"><a href="/libraries">Libraries</a> / <a href={libraryUrl(id)}>{library.data.title}</a> / {d.title}</p>
@@ -41,10 +45,12 @@ const [top, bottom] = dressUp(lesson.rendered?.html).split('<p>[[map]]</p>');
     </nav>
   )}
   <div class="prose" style="margin-top: 28px" set:html={top} />
-  {bottom && <EarnMap />}
+  {picture === 'map' && <EarnMap />}
+  {picture === 'flow' && <AutomationFlow />}
   {bottom && <div class="prose" set:html={bottom} />}
   {d.words.length > 0 && <section class="card" style="margin-top: 32px" id="words-to-know"><h2 class="card-title" style="margin-bottom: 14px">Words to know</h2><WordPills words={d.words} /></section>}
-  {d.learningPath && <LearningPath path={d.learningPath} heading="Free learning path" id="free-learning-path" />}
+  {d.learningPath && <LearningPath path={d.learningPath} heading={d.learningPath.steps.length ? undefined : 'Free learning path'} id={d.learningPath.steps.length ? undefined : 'free-learning-path'} />}
+  {deeper && <p class="card soft" style="margin: 32px 0 0"><strong>Go deeper:</strong> <a class="strong-link" style="font-size: inherit" href={libraryUrl(roleId(deeper))}>{deeper.data.title} library</a></p>}
   <LastUpdated file={lesson.filePath} />
   <nav class="pager" aria-label="Previous and next lessons">
     {before ? <a class="btn plain" href={libraryLessonUrl(before)}>Previous: {before.data.title}</a> : <a class="btn plain" href={libraryUrl(id)}>Previous: About this library</a>}

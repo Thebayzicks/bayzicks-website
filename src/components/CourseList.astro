@@ -1,0 +1,34 @@
+---
+// A list of free courses. Each one shows who it is from and what kind of certificate it gives.
+import { newTabLinks } from '../lib/content';
+interface Props { courses: { course: string; from: string; time?: string; certificate: string }[]; numbered?: boolean }
+const { courses, numbered } = Astro.props;
+// "Paid (the course is free)" becomes the tag "Paid certificate" and the note "the course is free".
+const tag = (text: string) => /badge/.test(text) ? 'Free badge' : text === 'Free courses' || text.startsWith('None') ? 'No certificate' : text.startsWith('Paid') ? 'Paid certificate' : 'Free certificate';
+const note = (text: string) => text.replace(/^(Free (digital |skill )?badges?|Free courses|Free|Paid|None)\s*/, '').replace(/exam \(/, 'exam, ').replace(/[()]/g, '');
+---
+<ol class:list={['card', { numbered }]}>
+  {courses.map((c, i) => (
+    <li>
+      {numbered && <span class="step" aria-hidden="true">{i + 1}</span>}
+      <div><span set:html={newTabLinks(c.course)} /><span class="small">{[c.from, c.time].filter(Boolean).join(' · ')}</span></div>
+      <div class="cert"><span class:list={['tag', { free: tag(c.certificate).startsWith('Free') }]}>{tag(c.certificate)}</span>{note(c.certificate) && <span class="small">{note(c.certificate)}</span>}</div>
+    </li>
+  ))}
+</ol>
+<style>
+  ol { list-style: none; margin: 0 0 16px; padding-block: 4px; line-height: 1.5; }
+  li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .numbered li { grid-template-columns: 28px minmax(0, 1fr) auto; }
+  li:last-child { border-bottom: 0; }
+  li .small { display: block; }
+  li :global(a) { font-weight: 600; text-decoration: underline; }
+  .step { font-weight: 700; color: var(--quiet); }
+  .cert { max-width: 190px; text-align: right; }
+  @media (max-width: 560px) {
+    li { grid-template-columns: minmax(0, 1fr); }
+    .numbered li { grid-template-columns: 22px minmax(0, 1fr); }
+    .cert { max-width: none; margin-top: 4px; text-align: left; }
+    .numbered .cert { grid-column: 2; }
+  }
+</style>
