@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ThankYou from '../components/ThankYou.astro';
-import { BOOKING_URL, SESSION_PRICE } from '../lib/site';
+import { BOOKING_URL } from '../lib/site';
 // The questions. The first part of each option is used for matching; the second is what people see.
 const steps = [
   { name: 'likes', many: true, ask: 'What are you good at, or enjoy doing?', hint: 'Pick all that fit.', options: [['talk', 'Talking to people'], ['write', 'Writing'], ['create', 'Creative work'], ['numbers', 'Numbers and logic'], ['organise', 'Organising things'], ['sell', 'Selling'], ['trade', 'Making or selling things (baking, fashion, crafts, trading)'], ['teach', 'Teaching or explaining'], ['tech', 'Tech and computers'], ['unsure', 'Not sure yet']] },
@@ -54,7 +54,7 @@ const steps = [
       <div class="grid">
         <div class="card"><h3>Start learning today</h3><p class="card-text" id="learn-text"></p><a class="btn plain" id="learn-link" href="/roles/">Start the free lessons</a></div>
         <div class="card soft"><h3>Get the free kit</h3><p class="card-text">The Remote-Ready Kit 2027, with a 4-week start plan. We’ll send it to the email you just gave.</p><button class="btn" type="button" id="send-kit">Email me the kit</button><p class="form-note" id="kit-note" role="status" hidden></p></div>
-        <div class="card"><h3>Talk it through</h3><p class="card-text">A paid 1-on-1 session ({SESSION_PRICE}). We go through your answers, and after the call you get a personal roadmap.</p><a class="btn plain" href={BOOKING_URL} target="_blank" rel="noopener">Book a session</a></div>
+        <div class="card"><h3>Talk it through</h3><p class="card-text">A paid 1-on-1 session. We go through your answers, and after the call you get a personal roadmap. You’ll see the price when you book.</p><a class="btn plain" href={BOOKING_URL} target="_blank" rel="noopener">Book a session</a></div>
       </div>
     </section>
   </div>
@@ -130,6 +130,7 @@ const steps = [
       add('p', '', why + (m.role.needs === 'phone' ? 'You can start with just a phone.' : 'You will need a laptop.'));
       add('p', 'small', ['Good for beginners', 'Needs some preparation', 'Best with some experience'][m.role.level - 1]);
       if (m.role.path) (add('a', 'strong-link', linkText(m.role.path)) as HTMLAnchorElement).href = m.role.path;
+      if (!m.role.path?.startsWith('/roles/')) add('p', 'small', 'No lessons on Bayzicks for this role yet. You can research it, or contact us at hello@bayzicks.com for help.');
       $('#matches').append(card);
     }
     $('#learn-text').textContent = taught.path!.startsWith('/roles/')

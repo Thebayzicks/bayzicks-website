@@ -1,6 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import GuideRows from '../../components/GuideRows.astro';
+import { getCollection } from 'astro:content';
+import { MIN_TOOLS } from '../../lib/site';
+const showTools = (await getCollection('tools')).length >= MIN_TOOLS;
 ---
 <Base title="Guides" description="Free explainers and classes about remote work and the digital economy.">
   <section class="band"><div class="wrap"><h1>Guides</h1><p class="lede">Free explainers and classes about remote work and the digital economy.</p></div></section>
@@ -8,7 +11,7 @@ import GuideRows from '../../components/GuideRows.astro';
     <GuideRows />
     <aside class="stack">
       <div class="card soft"><h3>The Remote-Ready Kit 2027</h3><p class="card-text">A free guide to remote careers, getting paid from abroad, and a 4-week start plan.</p><p><a class="strong-link" href="/kit.html">Get the free kit</a></p></div>
-      <div class="card"><h3>Recommended tools</h3><p class="card-text">Tools we think are useful when you work online.</p><p><a class="strong-link" href="/tools">See the tools</a></p></div>
+      {showTools && <div class="card"><h3>Recommended tools</h3><p class="card-text">Tools we think are useful when you work online.</p><p><a class="strong-link" href="/tools">See the tools</a></p></div>}
     </aside>
   </div>
 </Base>

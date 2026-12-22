@@ -3,7 +3,10 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/source-serif-4';
 import '../styles/global.css';
-import { MENU, SITE_URL } from '../lib/site';
+import { getCollection } from 'astro:content';
+import { MENU, MIN_TOOLS, SITE_URL } from '../lib/site';
+const showTools = (await getCollection('tools')).length >= MIN_TOOLS;
+const menu = MENU.filter((m) => showTools || m.url !== '/tools');
 
 interface Props { title: string; description: string; hideFromGoogle?: boolean }
 const { title, description, hideFromGoogle } = Astro.props;
@@ -34,7 +37,7 @@ const isHere = (url: string) => path === url || path.startsWith(url.replace(/\/$
         <a class="logo" href="/">Bayzicks</a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
         <nav id="menu" aria-label="Main menu">
-          {MENU.map((m) => <a href={m.url} aria-current={isHere(m.url) ? 'true' : undefined}>{m.name}</a>)}
+          {menu.map((m) => <a href={m.url} aria-current={isHere(m.url) ? 'true' : undefined}>{m.name}</a>)}
           <a class="btn" href="/kit.html">Get the free kit</a>
         </nav>
       </div>
@@ -44,7 +47,7 @@ const isHere = (url: string) => path === url || path.startsWith(url.replace(/\/$
       <div class="wrap bar">
         <span><strong>Bayzicks</strong> · Lagos, Nigeria</span>
         <nav aria-label="Footer">
-          <a href="/tools">Recommended tools</a>
+          {showTools && <a href="/tools">Recommended tools</a>}
           <a href="/contact">Contact</a>
           <a href="/collaborate">Collaborate</a>
           <a href="/privacy">Privacy</a>

@@ -1,11 +1,11 @@
 ---
 // Small cards on the homepage: a colourful icon, a name and one short line.
+// Only topics with real lessons get a card. E-commerce comes back once its lessons exist.
 // The icons are Microsoft Fluent Emoji (MIT License), saved in public/icons.
 const tiles = [
   { icon: 'globe', name: 'Remote Work', line: 'How remote jobs work', url: '/libraries#remote-work' },
   { icon: 'coin', name: 'Digital Economy', line: 'Every way people earn online', url: '/libraries/digital-economy/' },
   { icon: 'robot', name: 'AI for Work', line: 'Use AI tools at work, safely', url: '/libraries/ai-for-work/' },
-  { icon: 'cart', name: 'E-commerce', line: 'Coming soon' },
   { icon: 'calendar', name: 'Virtual Assistant', line: 'The most common first remote role', url: '/roles/virtual-assistant/' },
   { icon: 'headphone', name: 'Customer Support', line: 'Help customers by chat, email and calls', url: '/roles/customer-support-rep/' },
   { icon: 'phone', name: 'Appointment Setter', line: 'Book sales calls for a team', url: '/roles/appointment-setter/' },
@@ -26,7 +26,8 @@ const tiles = [
   })}
 </ul>
 <style>
-  .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 1000px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .tile { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; height: 100%; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s; }
   a.tile:hover { border-color: var(--green); transform: translateY(-2px); }
   a.tile:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
