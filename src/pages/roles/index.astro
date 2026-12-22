@@ -1,6 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import RoleCards from '../../components/RoleCards.astro';
+import { getRoles } from '../../lib/content';
+// Roles are shown under their group. A group with no roles yet stays hidden.
+const groups = ['Operations', 'Sales', 'Marketing', 'Partnerships'];
+const used = new Set((await getRoles()).map((r) => r.data.group));
 ---
 <Base title="Roles" description="What each remote role does, the skills it needs, and free lessons in order.">
   <section class="band"><div class="wrap">
@@ -8,7 +12,7 @@ import RoleCards from '../../components/RoleCards.astro';
     <p class="lede">What each role does, the skills it needs, and lessons in order.</p>
   </div></section>
   <div class="wrap page stack">
-    <RoleCards />
+    {groups.filter((g) => used.has(g)).map((g) => <section><h2 style="margin-bottom: 16px">{g}</h2><RoleCards group={g} /></section>)}
     <p>Not sure which one fits you? <a class="strong-link" href="/find-your-path">Find your path</a></p>
   </div>
 </Base>

@@ -1,6 +1,8 @@
 ---
 import { getLessons, getRoles, roleId } from '../lib/content';
-const roles = await Promise.all((await getRoles()).map(async (r) => ({ r, n: (await getLessons(roleId(r))).length })));
+// With a group, shows only the roles in that group.
+const { group } = Astro.props as { group?: string };
+const roles = await Promise.all((await getRoles()).filter((r) => !group || r.data.group === group).map(async (r) => ({ r, n: (await getLessons(roleId(r))).length })));
 ---
 <div class="grid">
   {roles.map(({ r, n }) => (

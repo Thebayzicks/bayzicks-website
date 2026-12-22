@@ -34,7 +34,7 @@ const parts = headings.filter((h) => h.depth === 2);
     </nav>
   )}
   {d.quiz && <div class="questions" style="margin-top: 28px">{d.quiz.map((q, i) => <Question question={`${i + 1}. ${q.question}`} answer={q.answer} />)}</div>}
-  <div class="prose" style="margin-top: 28px" set:html={dressUp(lesson.rendered?.html)} />
+  <div class="prose" style="margin-top: 28px" set:html={dressUp(lesson.rendered?.html, d.stackTables)} />
   {d.words.length > 0 && <div class="card" style="margin-top: 32px"><p class="question">Words in this lesson</p><WordPills words={d.words} /></div>}
   <LastUpdated file={lesson.filePath} />
   <nav class="pager" aria-label="Previous and next lessons">

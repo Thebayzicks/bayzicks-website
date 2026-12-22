@@ -27,7 +27,7 @@ Setting is one of the fastest ways into sales. Many closers and sales managers s
 
 | If you enjoy... | You can grow into... | Next skills to learn |
 | --- | --- | --- |
-| Talking people through decisions | Closer or Account Executive | Running sales calls, handling objections, closing |
+| Talking people through decisions | [Closer or Account Executive](/roles/remote-sales-closer/) | Running sales calls, handling objections, closing |
 | Outbound and finding leads | Sales Development Rep at a software company | Cold email, cold calling, SaaS basics |
 | Building scripts and training others | Setter Team Lead | Coaching, KPIs, reporting |
 | CRM set-up and automations | Sales Operations | CRM admin, automation, pipeline reports |

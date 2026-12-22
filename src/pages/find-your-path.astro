@@ -6,6 +6,7 @@ import { BOOKING_URL, SESSION_PRICE } from '../lib/site';
 const steps = [
   { name: 'likes', many: true, ask: 'What are you good at, or enjoy doing?', hint: 'Pick all that fit.', options: [['talk', 'Talking to people'], ['write', 'Writing'], ['create', 'Creative work'], ['numbers', 'Numbers and logic'], ['organise', 'Organising things'], ['sell', 'Selling'], ['trade', 'Making or selling things (baking, fashion, crafts, trading)'], ['teach', 'Teaching or explaining'], ['tech', 'Tech and computers'], ['unsure', 'Not sure yet']] },
   { name: 'goal', ask: 'What is your main goal?', options: [['side', 'Earn some side income'], ['job', 'Get a remote job'], ['biz', 'Build my own online business'], ['explore', 'Not sure, just exploring']] },
+  { name: 'way', many: true, most: 2, ask: 'How would you like to work?', hint: 'Pick up to 2.', options: [['job', 'A remote job on a team'], ['freelance', 'Freelancing for clients'], ['products', 'Selling products online'], ['content', 'Creating content'], ['affiliate', 'Affiliate marketing'], ['ai', 'Working with AI tools or automation'], ['unsure', 'Not sure yet']] },
   { name: 'budget', ask: 'How much can you spend to get started?', hint: 'On a course, tools or data.', options: [['0', 'Almost nothing (free only)'], ['1', 'Under ₦50,000'], ['2', '₦50,000 to ₦200,000'], ['3', 'More than ₦200,000']] },
   { name: 'device', ask: 'What do you have to work with right now?', options: [['phone', 'A phone only'], ['both', 'A phone and a laptop'], ['laptop', 'A laptop']] },
   { name: 'experience', ask: 'How much work experience do you have, in any kind of work?', options: [['none', 'Complete beginner'], ['some', 'Some experience or training'], ['pro', 'Experienced professional']] },
@@ -25,7 +26,7 @@ const steps = [
         <fieldset>
           <legend>{s.ask}</legend>
           {s.hint && <p class="small">{s.hint}</p>}
-          <div class="options">{s.options.map(([value, label]) => <label><input type={s.many ? 'checkbox' : 'radio'} name={s.name} value={value} data-label={label} /><span>{label}</span></label>)}</div>
+          <div class="options">{s.options.map(([value, label]) => <label><input type={s.many ? 'checkbox' : 'radio'} data-most={s.most} name={s.name} value={value} data-label={label} /><span>{label}</span></label>)}</div>
         </fieldset>
       ))}
       <fieldset>
@@ -47,7 +48,7 @@ const steps = [
     </form>
     <section id="results" hidden>
       <h2 class="big" tabindex="-1" id="results-title">Your best matches</h2>
-      <p class="lede" style="margin: 12px 0 24px">These 3 roles fit your answers best. This is guidance, not a promise of income.</p>
+      <p class="lede" style="margin: 12px 0 24px">These 3 fit your answers best. This is guidance, not a promise of income.</p>
       <div id="matches" class="stack"></div>
       <h2 style="margin: 48px 0 20px">Your next step</h2>
       <div class="grid">
@@ -69,6 +70,8 @@ const steps = [
   const problem = $('#problem');
   const next = $<HTMLButtonElement>('#next');
   const NAMES: Record<string, string> = { trade: 'making or selling things', talk: 'talking to people', write: 'writing', create: 'creative work', numbers: 'numbers and logic', organise: 'organising', sell: 'selling', teach: 'teaching', tech: 'tech' };
+  const library = (path: string) => (path.includes('ai-for-work') ? 'AI for Work' : 'Digital Economy');
+  const linkText = (path: string) => (path.startsWith('/roles/') ? 'Start the free lessons' : `Read it in the ${library(path)} library`);
   let at = 0;
   let email = '';
   const text = (name: string) => String(new FormData(form).get(name) ?? '').trim();
@@ -89,6 +92,8 @@ const steps = [
     e.preventDefault();
     const step = steps[at];
     if (step.querySelector('.options') && !step.querySelector('input:checked')) return fail('Please pick an answer.');
+    const most = Number(step.querySelector<HTMLInputElement>('[data-most]')?.dataset.most);
+    if (most && step.querySelectorAll('input:checked').length > most) return fail(`Please pick up to ${most}.`);
     if (at < steps.length - 1) { at++; return show(); }
     const field = form.querySelector<HTMLInputElement>('[name=email]')!;
     if (!field.value.trim() || !field.checkValidity()) { field.focus(); return fail('Please type a valid email address.'); }
@@ -96,10 +101,11 @@ const steps = [
     const ranked = match({
       likes: new FormData(form).getAll('likes').map(String).filter((l) => l !== 'unsure'),
       goal: text('goal') === 'explore' ? 'side' : text('goal'),
+      ways: new FormData(form).getAll('way').map(String).filter((w) => w !== 'unsure'),
       budget: text('budget'), device: text('device'), experience: text('experience'), time: text('time'), extra: text('extra'), background: text('background'),
     });
     const found = ranked.slice(0, 3);
-    // The best-fitting role that has lessons on this site.
+    // The best match that has free lessons on this site: a role, or a library lesson.
     const taught = ranked.find((m) => m.role.path)!.role;
     problem.hidden = true;
     next.disabled = true;
@@ -107,7 +113,7 @@ const steps = [
     email = field.value.trim();
     const ok = await saveQuiz({
       email, name: text('name'), company_website: text('company_website'),
-      answers: { strengths: labels('likes'), strengthsExtra: text('extra'), goal: labels('goal'), budget: labels('budget'), device: labels('device'), time: labels('time'), experience: labels('experience'), background: text('background') },
+      answers: { strengths: labels('likes'), strengthsExtra: text('extra'), goal: [labels('goal'), labels('way') && `(ways: ${labels('way')})`].filter(Boolean).join(' '), budget: labels('budget'), device: labels('device'), time: labels('time'), experience: labels('experience'), background: text('background') },
       matches: found.map((m) => m.role.name),
     });
     next.disabled = false;
@@ -117,16 +123,21 @@ const steps = [
       const card = document.createElement('div');
       card.className = 'card';
       const add = (tag: string, cls: string, value: string) => { const el = document.createElement(tag); el.className = cls; el.textContent = value; card.append(el); return el; };
+      if (m.role.group) add('p', 'eyebrow green', `${m.role.group} role`);
       add('h3', 'card-title', `${i + 1}. ${m.role.name}`);
       add('p', 'card-text', m.role.about);
       const why = m.shared.length ? `You said you enjoy ${m.shared.slice(0, 2).map((s) => NAMES[s]).join(' and ')}. ` : '';
       add('p', '', why + (m.role.needs === 'phone' ? 'You can start with just a phone.' : 'You will need a laptop.'));
       add('p', 'small', ['Good for beginners', 'Needs some preparation', 'Best with some experience'][m.role.level - 1]);
-      if (m.role.path) (add('a', 'strong-link', 'Start the free lessons') as HTMLAnchorElement).href = m.role.path;
+      if (m.role.path) (add('a', 'strong-link', linkText(m.role.path)) as HTMLAnchorElement).href = m.role.path;
       $('#matches').append(card);
     }
-    $('#learn-text').textContent = `${taught.name} is the closest match with free lessons on Bayzicks. ${taught.about}`;
-    $<HTMLAnchorElement>('#learn-link').href = taught.path!;
+    $('#learn-text').textContent = taught.path!.startsWith('/roles/')
+      ? `${taught.name} is the closest match with free lessons on Bayzicks. ${taught.about}`
+      : `${taught.name} is the closest match with free lessons on Bayzicks. Start with the ${library(taught.path!)} library.`;
+    const learn = $<HTMLAnchorElement>('#learn-link');
+    learn.href = taught.path!;
+    learn.textContent = linkText(taught.path!);
     form.hidden = true;
     $('#results').hidden = false;
     $('#results-title').focus();

@@ -54,12 +54,17 @@ export const newTabLinks = (text: string) => text.replace(/&/g, '&amp;').replace
 
 // Puts practice sections in a green box, lets wide tables scroll on phones, and
 // keeps each line of a quoted example (lines that start with >) on its own line.
-export function dressUp(html = '') {
+// With stack, each table cell remembers its column name so phones can show one card per row.
+export function dressUp(html = '', stack = false) {
+  if (stack) html = html.replace(/<table>([\s\S]*?)<\/table>/g, (t) => {
+    const names = [...t.split('</thead>')[0].matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/"/g, '&quot;'));
+    return t.replace('<table>', '<table class="cards-on-phone">').replace(/<tr>([\s\S]*?)<\/tr>/g, (row) => { let i = 0; return row.replace(/<td([^>]*)>/g, (m, a) => `<td${a} data-label="${names[i++] ?? ''}">`); });
+  });
   return html
     .replace(/<blockquote>[\s\S]*?<\/blockquote>/g, (quote) =>
       quote.replace(/<p>[\s\S]*?<\/p>/g, (p) => p.replace(/(?:<br\s*\/?>)?\n/g, '<br>\n')))
     .replace(/<input type="checkbox"[^>]*>/g, '<span aria-hidden="true">☐</span>')
-    .replace(/<table>/g, '<div class="table-scroll" tabindex="0" role="region" aria-label="Table"><table>')
+    .replace(/<table( class="cards-on-phone")?>/g, (m) => '<div class="table-scroll' + (m.length > 7 ? ' stacked' : '') + '" tabindex="0" role="region" aria-label="Table">' + m)
     .replace(/<\/table>/g, '</table></div>')
     .split(/(?=<h2)/)
     .map((part) => (/^<h2[^>]*>(Practise for free|Practice task|Your task|Your first step|Try it now)<\/h2>/.test(part) ? `<section class="practice">${part}</section>` : part))

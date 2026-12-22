@@ -120,6 +120,13 @@ span.pill { color: var(--quiet); }
 .table-scroll th, .table-scroll td { padding: 13px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid #eeece6; min-width: 130px; }
 .table-scroll th { font-size: 14px; color: var(--quiet); }
 .table-scroll tr:last-child td { border-bottom: 0; }
+@media (max-width: 600px) {
+  .stacked { overflow: visible; border: 0; background: none; }
+  .stacked thead { display: none; }
+  .stacked tr { display: block; margin-bottom: 12px; padding: 6px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+  .stacked td { display: block; min-width: 0; padding: 8px 16px; border: 0; }
+  .stacked td::before { content: attr(data-label); display: block; font-size: 13px; font-weight: 600; color: var(--quiet); }
+}
 
 .one-line { margin: 24px 0 36px; }
 .one-line p:last-child { font-family: var(--serif); font-size: clamp(20px, 3.4vw, 24px); line-height: 1.4; color: var(--ink); }

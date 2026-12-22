@@ -28,6 +28,7 @@ const { path, heading, id } = Astro.props;
       <p><strong>Why take it:</strong> {c.why}</p>
     </div>
   ))}
+  {path.after && <p class="after" set:html={path.after.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')} />}
   <p class="small">{path.note} Last checked: {path.checked}</p>
 </section>
 <style>
@@ -40,5 +41,6 @@ const { path, heading, id } = Astro.props;
   .paid p { margin-bottom: 8px; }
   .paid p:last-child { margin-bottom: 0; }
   .paid .small { color: var(--muted); }
+  .after { margin: 20px 0 12px; }
   .paid-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 </style>

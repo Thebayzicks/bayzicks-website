@@ -16,6 +16,7 @@ const learningPath = z.object({
   steps: z.array(z.object({ name: z.string(), free: z.array(course) })).default([]), // for a lesson that is all about courses
   paidOption: z.string().optional(), // one line, used in the libraries
   paid: z.array(z.object({ course: z.string(), from: z.string(), pay: z.string(), why: z.string() })).default([]),
+  after: z.string().optional(), // a warning shown after the paid courses
 }).optional();
 
 const dictionary = defineCollection({
@@ -45,6 +46,7 @@ const lessons = defineCollection({
     lesson: z.number(),
     words: z.array(z.string()).default([]),
     quiz: z.array(question).optional(),
+    stackTables: z.boolean().default(false), // on phones, wide tables become one card per row
   }),
 });
 

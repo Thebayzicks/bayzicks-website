@@ -50,6 +50,7 @@ const isHere = (url: string) => path === url || path.startsWith(url.replace(/\/$
           <a href="/privacy">Privacy</a>
         </nav>
       </div>
+      <p class="wrap small credits">Icons: <a href="https://github.com/microsoft/fluentui-emoji" rel="noopener">Fluent Emoji</a> by Microsoft, <a href="/icons/LICENSE.txt">MIT License</a>.</p>
     </footer>
     <script>
       const button = document.querySelector<HTMLButtonElement>('.menu-button')!;
@@ -79,6 +80,8 @@ const isHere = (url: string) => path === url || path.startsWith(url.replace(/\/$
   .site-footer .bar { flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-block: 28px; }
   .site-footer strong { font-family: var(--serif); font-size: 18px; color: var(--ink); }
   .site-footer nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .site-footer .credits { margin-block: 0; padding-bottom: 24px; font-size: 13px; }
+  .site-footer .credits a { color: var(--muted); text-decoration: underline; }
   .site-footer nav a { color: var(--muted); padding-block: 8px; }
   @media (max-width: 1140px) {
     .bar { flex-wrap: wrap; }

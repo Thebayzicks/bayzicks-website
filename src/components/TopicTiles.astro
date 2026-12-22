@@ -1,0 +1,46 @@
+---
+// Small cards on the homepage: a colourful icon, a name and one short line.
+// The icons are Microsoft Fluent Emoji (MIT License), saved in public/icons.
+const tiles = [
+  { icon: 'globe', name: 'Remote Work', line: 'How remote jobs work', url: '/libraries#remote-work' },
+  { icon: 'coin', name: 'Digital Economy', line: 'Every way people earn online', url: '/libraries/digital-economy/' },
+  { icon: 'robot', name: 'AI for Work', line: 'Use AI tools at work, safely', url: '/libraries/ai-for-work/' },
+  { icon: 'cart', name: 'E-commerce', line: 'Coming soon' },
+  { icon: 'calendar', name: 'Virtual Assistant', line: 'The most common first remote role', url: '/roles/virtual-assistant/' },
+  { icon: 'headphone', name: 'Customer Support', line: 'Help customers by chat, email and calls', url: '/roles/customer-support-rep/' },
+  { icon: 'phone', name: 'Appointment Setter', line: 'Book sales calls for a team', url: '/roles/appointment-setter/' },
+  { icon: 'handshake', name: 'Remote Sales Closer', line: 'Run the sales call and close the deal', url: '/roles/remote-sales-closer/' },
+  { icon: 'books', name: 'Dictionary', line: 'Words of the digital economy, made simple', url: '/dictionary/' },
+];
+---
+<ul class="tiles">
+  {tiles.map((t) => {
+    const Tag = t.url ? 'a' : 'div';
+    return (
+      <li><Tag class:list={['tile', { soon: !t.url }]} href={t.url}>
+        <img src={`/icons/${t.icon}.png`} alt="" width="56" height="56" loading="lazy" decoding="async" />
+        <span class="name">{t.name}</span>
+        <span class="line">{t.line}</span>
+      </Tag></li>
+    );
+  })}
+</ul>
+<style>
+  .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .tile { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; height: 100%; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s; }
+  a.tile:hover { border-color: var(--green); transform: translateY(-2px); }
+  a.tile:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  .tile img { width: 56px; height: 56px; margin-bottom: 6px; }
+  .name { font-weight: 700; font-size: 18px; line-height: 1.3; }
+  .line { font-size: 15px; line-height: 1.45; color: var(--muted); }
+  .soon { background: transparent; border-style: dashed; }
+  .soon img { opacity: .4; filter: grayscale(.6); }
+  .soon .name, .soon .line { color: var(--quiet); }
+  @media (max-width: 700px) {
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .tile { padding: 16px 14px; }
+    .tile img { width: 44px; height: 44px; }
+    .name { font-size: 16px; }
+    .line { font-size: 14px; }
+  }
+</style>
